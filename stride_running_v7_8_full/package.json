@@ -1,9 +1,0 @@
-{
-  "name": "stride-running-web",
-  "version": "7.8.0",
-  "private": true,
-  "description": "STRIDE browser-based PWA running tracker",
-  "scripts": {
-    "check": "node --check app.js"
-  }
-}
