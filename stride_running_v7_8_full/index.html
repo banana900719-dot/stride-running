@@ -1,0 +1,1895 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="GPS running, structured workouts and training insights." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <title>STRIDE — Running Companion</title>
+  <style>
+    :root{--bg:#101411;--panel:#19211c;--panel2:#202a23;--line:#303d33;--text:#f3f6f0;--muted:#9ba89d;--lime:#c8f36a;--lime2:#a8d84e;--red:#ff776f;--amber:#f4c96b;--radius:20px;--shadow:0 12px 32px rgba(0,0,0,.22)}
+    *{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#263629 0%,transparent 38%),var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+    button,input,select{font:inherit}button{cursor:pointer} .app{width:min(100%,760px);margin:0 auto;padding:20px 18px 30px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:8px 0 22px}.brand{display:flex;align-items:center;gap:11px}.brand-mark{width:37px;height:37px;border-radius:12px;background:var(--lime);display:grid;place-items:center;color:#11180f;font-size:21px;font-weight:900;transform:rotate(-7deg)}.brand-name{font-weight:850;letter-spacing:.12em;font-size:16px}.brand-sub{font-size:10px;color:var(--muted);letter-spacing:.13em;margin-top:3px}.top-actions{display:flex;gap:8px}.icon-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;width:40px;height:40px;font-size:17px}
+    .eyebrow{color:var(--lime);text-transform:uppercase;font-size:10px;letter-spacing:.17em;font-weight:800}.page-title{font-size:28px;letter-spacing:-.04em;margin:5px 0 4px;font-weight:850}.sub{color:var(--muted);font-size:13px;line-height:1.5;margin:0}
+    .hero{background:linear-gradient(145deg,#202d23,#172019 72%);border:1px solid #344538;border-radius:26px;padding:19px;margin-top:20px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:180px;height:180px;border:1px solid rgba(200,243,106,.11);border-radius:50%;right:-65px;top:-76px;box-shadow:0 0 0 22px rgba(200,243,106,.025),0 0 0 48px rgba(200,243,106,.02);pointer-events:none}.hero-top{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative;z-index:1}.gps-status{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted)}.dot{width:7px;height:7px;border-radius:50%;background:#839087}.dot.good{background:var(--lime);box-shadow:0 0 0 4px rgba(200,243,106,.12)}.dot.bad{background:var(--red)}.session-select{background:#121a14;border:1px solid #3a493c;color:var(--text);padding:9px 11px;border-radius:11px;max-width:65%;font-size:12px;outline:none}
+    .main-metric{text-align:center;padding:28px 0 20px;position:relative;z-index:1}.distance{font-size:clamp(64px,18vw,92px);font-weight:850;letter-spacing:-.075em;line-height:.95;font-variant-numeric:tabular-nums}.unit{font-size:14px;color:var(--muted);font-weight:650;letter-spacing:.08em;margin-left:7px}.metric-caption{font-size:11px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase;margin-top:11px}.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #344238;padding-top:16px;position:relative;z-index:1}.metric-cell{text-align:center;padding:2px 5px}.metric-cell+.metric-cell{border-left:1px solid #344238}.metric-value{font-size:23px;font-weight:780;font-variant-numeric:tabular-nums;letter-spacing:-.04em}.metric-label{font-size:10px;color:var(--muted);margin-top:5px;letter-spacing:.1em;text-transform:uppercase}.unit-small{font-size:10px;color:var(--muted);margin-left:3px;font-weight:600}
+    .run-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.btn{border:0;border-radius:15px;padding:15px 16px;font-weight:800;font-size:14px;transition:transform .12s,filter .12s}.btn:active{transform:scale(.98)}.btn-primary{background:var(--lime);color:#15200f}.btn-secondary{background:#29352c;color:var(--text);border:1px solid #3b4a3d}.btn-danger{background:#402725;color:#ffd2cd;border:1px solid #70403b}.btn:disabled{opacity:.35;cursor:not-allowed}.wide{grid-column:1/-1}
+    .section-head{display:flex;align-items:center;justify-content:space-between;margin:25px 2px 12px}.section-head h2{font-size:16px;margin:0;letter-spacing:-.02em}.text-link{border:0;background:none;color:var(--lime);font-size:11px;font-weight:750;padding:5px}.mini-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.mini-card,.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px}.mini-label{font-size:10px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}.mini-value{font-size:23px;font-weight:800;margin-top:8px;letter-spacing:-.04em}.mini-note{font-size:11px;color:var(--muted);margin-top:3px}
+    .notice{display:flex;gap:10px;background:#22291f;border:1px solid #3a4633;color:#c9d2c4;padding:12px;border-radius:13px;font-size:11px;line-height:1.5;margin-top:14px}.notice strong{color:var(--lime)}
+    .tabs{position:fixed;z-index:5;bottom:0;left:0;right:0;background:rgba(17,23,19,.94);backdrop-filter:blur(18px);border-top:1px solid #2c382f;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);max-width:760px;margin:auto}.tab{background:none;border:0;color:#849187;padding:8px 3px 4px;font-size:10px;font-weight:750;letter-spacing:.06em;display:flex;flex-direction:column;align-items:center;gap:5px}.tab .tab-icon{font-size:19px;line-height:1}.tab.active{color:var(--lime)}
+    .view{display:none}.view.active{display:block}.form-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:15px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}.field input,.field select{width:100%;background:#111813;border:1px solid #39463b;border-radius:11px;padding:12px;color:var(--text);outline:none;min-width:0}.field input:focus,.field select:focus{border-color:var(--lime)}.form-actions{display:flex;gap:9px;margin-top:14px}.form-actions .btn{flex:1}.empty{border:1px dashed #3b493e;border-radius:16px;padding:22px;text-align:center;color:var(--muted);font-size:12px;line-height:1.6;margin-top:12px}.workout-list,.history-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}.workout,.run-item{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;gap:12px;align-items:center}.date-chip{width:48px;min-width:48px;height:52px;border-radius:12px;background:#29352c;display:flex;flex-direction:column;align-items:center;justify-content:center}.date-chip b{font-size:18px;line-height:1.1}.date-chip span{font-size:9px;color:var(--muted);text-transform:uppercase;margin-top:3px}.item-main{flex:1;min-width:0}.item-title{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.item-meta{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.45}.item-actions{display:flex;align-items:center;gap:6px}.small-btn{background:#29352c;border:1px solid #3c4a3d;color:var(--text);border-radius:10px;padding:8px 9px;font-size:10px;font-weight:750}.small-btn.lime{background:var(--lime);border-color:var(--lime);color:#13200e}.small-btn.delete{color:#ff9b92}.tag{display:inline-block;color:var(--lime);background:#2b3827;border-radius:6px;padding:3px 6px;font-size:9px;font-weight:800;margin-top:6px;letter-spacing:.05em}.history-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:17px}.history-stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 9px;text-align:center}.history-stat strong{display:block;font-size:19px}.history-stat span{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.run-icon{width:43px;height:43px;display:grid;place-items:center;background:#29352c;border-radius:12px;font-size:18px}.run-item .item-title{font-size:14px}.run-value{text-align:right;min-width:69px}.run-value strong{font-size:16px;display:block}.run-value span{font-size:10px;color:var(--muted)}.muted{color:var(--muted)}.hidden{display:none!important}.subhead{font-size:12px;color:var(--muted);margin:20px 0 8px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+    .toast{position:fixed;z-index:20;bottom:calc(90px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,15px);background:#e9f4dd;color:#182116;border-radius:12px;padding:11px 15px;font-size:12px;font-weight:750;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.2s;max-width:calc(100% - 28px);text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+    .route-wrap{margin-top:14px;background:#121a14;border:1px solid #344238;border-radius:16px;padding:10px}.route-head{font-size:10px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;padding:1px 3px 7px}.route-canvas{width:100%;height:110px;display:block}.footnote{color:#829085;font-size:10px;line-height:1.5;margin:13px 2px 0}
+
+    .lap-panel{margin-top:14px;padding:15px;background:#111813;border:1px solid #46543f;border-radius:17px}.lap-top,.lap-meta{display:flex;justify-content:space-between;align-items:center;gap:8px}.lap-top{font-size:11px}.lap-top span,.lap-meta{font-size:10px;color:var(--muted)}.lap-current{padding:15px 2px 12px}.lap-kicker{font-size:9px;color:var(--lime);font-weight:850;letter-spacing:.15em}.lap-stage{font-size:25px;font-weight:850;letter-spacing:-.04em;margin-top:5px}.lap-target{font-size:11px;color:var(--muted);margin-top:5px}.lap-progress{height:6px;background:#2a352c;border-radius:9px;overflow:hidden}.lap-progress span{display:block;height:100%;width:0;background:var(--lime);border-radius:9px;transition:width .2s}.lap-meta{margin-top:7px}.lap-meta span:last-child{font-size:25px;color:var(--lime);font-weight:850}.lap-next{font-size:11px;color:#cbd5c7;margin-top:13px;padding-top:11px;border-top:1px solid #2b382e}.lap-actions{display:flex;gap:8px;margin-top:12px}.lap-actions button{flex:1}
+    .builder-group{background:#172119;border:1px solid #526148;border-radius:14px;padding:11px}.builder-group-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.builder-group-title{font-size:12px;font-weight:850;color:var(--lime)}.builder-child{display:flex;align-items:center;gap:8px;padding:8px;margin-top:5px;background:#111813;border-radius:9px}.builder-child .builder-stage-main{flex:1;min-width:0}.builder-child .builder-stage-title{font-size:11px}.builder-child .builder-stage-actions button{min-width:26px;padding:6px}.builder-repeat-hint{font-size:10px;color:var(--muted);margin:4px 0 8px}.builder-active{border-color:var(--lime);box-shadow:0 0 0 1px rgba(200,243,106,.15)}
+    .builder-stage{display:flex;align-items:center;gap:8px;background:#111813;border:1px solid var(--line);border-radius:12px;padding:10px}.builder-stage-main{flex:1;min-width:0}.builder-stage-title{font-size:12px;font-weight:800}.builder-stage-meta{font-size:10px;color:var(--muted);margin-top:4px}.builder-stage-actions{display:flex;gap:4px}.builder-stage-actions button{padding:7px 8px;min-width:30px}.builder-empty{font-size:11px;color:var(--muted);padding:14px;border:1px dashed var(--line);border-radius:12px;text-align:center}
+    @media(min-width:600px){.app{padding:28px 24px 34px}.hero{padding:24px 28px}.main-metric{padding:34px 0 25px}.mini-grid{grid-template-columns:repeat(4,1fr)}.tabs{border:1px solid #2c382f;border-bottom:0;border-radius:18px 18px 0 0}.form-card{padding:20px}}
+
+    /* STRIDE integrated calendar, home, voice and five-tab layout */
+    .tabs{grid-template-columns:repeat(5,1fr);padding-left:6px;padding-right:6px}
+    .tab{font-size:9px;letter-spacing:0;gap:4px}.tab .tab-icon{font-size:18px}
+    .calendar-shell{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:14px;margin-top:16px}
+    .calendar-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px;flex-wrap:wrap}.calendar-head-actions{display:flex;align-items:center;gap:7px}.calendar-add-btn{border:0;border-radius:10px;padding:9px 11px;background:var(--lime);color:#15200f;font-size:11px;font-weight:850;white-space:nowrap}
+    .calendar-month{font-size:17px;font-weight:850;letter-spacing:-.03em}
+    .calendar-arrows{display:flex;gap:7px}.calendar-arrows button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:17px}
+    .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+    .calendar-weekday{text-align:center;color:var(--muted);font-size:9px;font-weight:800;padding:4px 0}
+    .calendar-day{position:relative;min-height:48px;border:1px solid transparent;background:#141b16;color:var(--text);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:5px 2px;font-size:12px;font-weight:700}
+    .calendar-day.empty{visibility:hidden}.calendar-day.selected{border-color:var(--lime);background:#2a3826;color:var(--lime)}.calendar-day.today:before{content:"";position:absolute;top:5px;right:6px;width:4px;height:4px;border-radius:50%;background:var(--lime)}
+    .day-dots{height:5px;display:flex;gap:3px;align-items:center}.day-dot{width:5px;height:5px;border-radius:50%;background:var(--lime)}.day-dot.planned{background:#80b8f2}.day-dot.run{background:#f4c96b}
+    .calendar-legend{display:flex;gap:13px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:10px}.legend-item{display:flex;align-items:center;gap:5px}
+    .calendar-detail{background:#111813;border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:14px;min-height:82px}.calendar-detail h3{font-size:13px;margin:0 0 10px}.calendar-event{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid #2b382e}.calendar-event:first-of-type{border-top:0}.calendar-event-main{min-width:0;flex:1}.calendar-event-title{font-size:12px;font-weight:800}.calendar-event-meta{font-size:10px;color:var(--muted);line-height:1.5;margin-top:4px}.voice-panel{margin-top:14px;padding:13px 14px;border:1px solid #394735;background:#192319;border-radius:15px}.voice-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.voice-title{font-size:12px;font-weight:800}.voice-desc{font-size:10px;color:var(--muted);line-height:1.5;margin-top:5px}.voice-toggle{accent-color:var(--lime);width:18px;height:18px}.voice-actions{display:flex;gap:8px;margin-top:10px}.voice-actions .small-btn{flex:1}
+    .home-hero{background:linear-gradient(145deg,#263829,#172019 78%);border:1px solid #3b4c3a;border-radius:24px;padding:19px;margin-top:17px;box-shadow:var(--shadow)}.home-greeting{font-size:25px;font-weight:850;letter-spacing:-.045em;margin:6px 0}.home-highlight{font-size:36px;font-weight:850;letter-spacing:-.06em;color:var(--lime);margin:8px 0 2px}.home-card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px}.progress-track{height:7px;background:#344137;border-radius:20px;overflow:hidden;margin-top:8px}.progress-fill{height:100%;background:var(--lime);border-radius:20px}
+    .coach-callout{border:1px solid #3e4b35;background:#20291f;padding:14px;border-radius:15px;line-height:1.65;font-size:12px;color:#d7e0d1}.coach-callout strong{color:var(--lime)}
+
+    /* Minimal STRIDE visual hierarchy: remove labels that repeat what the layout shows. */
+    .brand-sub,.eyebrow,.mini-note,.voice-desc,.route-head,.footnote:not([style*="display:block"]){display:none!important}
+    .page-title{font-size:25px;margin:0 0 10px;letter-spacing:-.045em}
+    .home-hero{margin-top:10px}
+    .hero{margin-top:12px}
+    .section-head{margin-top:21px}
+    .metric-caption{display:none}
+    .calendar-shell{margin-top:8px}
+    .calendar-legend{margin-top:9px}
+    .voice-panel{padding:12px 13px}
+    .run-controls{margin-top:13px}
+    .form-card{margin-top:12px}
+    #homeDateLabel{display:block;margin-top:-3px;margin-bottom:8px;font-size:12px}
+    #homeTodayMeta{display:none}
+    .home-highlight{margin-top:10px}
+    .tag{margin-top:0}
+
+    .my-plan-workspace{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:15px;margin-top:16px}
+    .my-plan-workspace>.section-head{margin:0 0 12px}
+    .my-plan-group{display:flex;flex-direction:column;gap:9px}
+    .my-plan-group+.my-plan-group{margin-top:16px}
+    .my-plan-group-title{font-size:12px;font-weight:850;letter-spacing:.04em;margin:0 0 2px;color:var(--text)}
+    .my-plan-empty{font-size:11px;color:var(--muted);border:1px dashed var(--line);border-radius:12px;padding:12px}
+    .my-plan-workspace .workout-list{margin-top:0}
+    .create-plan-details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:13px;padding:12px 0}
+    .create-plan-details summary{font-size:12px;font-weight:800;color:var(--lime);cursor:pointer;list-style:none}
+    .create-plan-details summary::-webkit-details-marker{display:none}
+    .create-plan-form{padding-top:14px}
+    .plan-editor{margin-top:15px;padding-top:15px;border-top:1px solid var(--line)}
+    .plan-editor[hidden]{display:none!important}
+    .plan-editor-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+    .plan-editor-head h3,.interval-quick-settings h3{font-size:14px;margin:0}
+    .plan-editor-meta{font-size:10px;color:var(--muted);margin-top:4px}
+    .interval-quick-settings{margin-top:15px;padding:13px;background:#111813;border:1px solid var(--line);border-radius:14px}
+    .advanced-lap-editor{margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+    .my-plan-workspace .workout{background:#111813}
+    .my-plan-workspace .workout .item-actions{display:flex;flex-direction:column;gap:5px}
+    .my-plan-heading{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+    .my-plan-heading h2{font-size:16px;margin:0;letter-spacing:-.02em}
+    .my-plan-heading #planCount{margin-left:auto;font-size:10px;white-space:nowrap}
+    .add-workout-btn{border:0;border-radius:11px;padding:9px 12px;background:var(--lime);color:#15200f;font-weight:850;font-size:11px;white-space:nowrap}.setting-panel{background:#111813;border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:10px}.setting-panel h3{font-size:13px;margin:0 0 12px}.setting-label{font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;font-weight:750;margin:0 0 8px}.setting-segment{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#242c26;border:1px solid #3a493c;border-radius:12px;padding:4px}.setting-segment button{border:0;border-radius:9px;background:transparent;color:var(--muted);padding:10px;font-size:12px;font-weight:850}.setting-segment button.active{background:#85858a;color:white}.setting-row{display:grid;grid-template-columns:1fr minmax(120px,44%);align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #2d382f}.setting-row:last-child{border-bottom:0;padding-bottom:0}.setting-row label{font-size:13px;font-weight:700}.setting-row input{width:100%;background:#202923;border:1px solid #3c493e;border-radius:9px;padding:10px;color:var(--text);text-align:right;font-weight:750;min-width:0}.setting-row small{display:block;color:var(--muted);font-size:9px;font-weight:500;margin-top:3px}.setting-row input:focus{outline:none;border-color:var(--lime)}.setting-row[hidden]{display:none!important}
+    .run-type-wrap{min-width:58%;max-width:70%}
+    .run-type-selector{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#111813;border:1px solid #3a493c;border-radius:12px;padding:4px}
+    .run-type-btn{border:0;background:transparent;color:var(--muted);border-radius:8px;padding:8px 9px;font-size:10px;font-weight:800;white-space:nowrap}
+    .run-type-btn.active{background:var(--lime);color:#15200f}
+    .run-type-btn:disabled{opacity:.6}
+    .run-selected-plan{font-size:9px;color:var(--muted);text-align:right;margin-top:5px;min-height:12px;line-height:1.35}
+    .create-plan-dialog{width:min(92%,500px);max-height:88vh;overflow:auto;border:1px solid #39463b;border-radius:20px;background:#19211c;color:#f3f6f0;padding:18px;box-shadow:0 20px 60px #0008}
+    .create-plan-dialog::backdrop{background:rgba(0,0,0,.68);backdrop-filter:blur(3px)}
+    .create-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
+    .create-dialog-head h2{font-size:18px;margin:0}
+    .dialog-close{width:34px;height:34px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;font-size:18px}
+    .plan-type-choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 15px}
+    .plan-type-choice{border:1px solid #3b4a3d;border-radius:12px;background:#111813;color:var(--muted);padding:12px 8px;font-size:12px;font-weight:800}
+    .plan-type-choice.active{border-color:var(--lime);background:#2a3826;color:var(--lime)}
+    .create-params{background:#111813;border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:10px}
+    .create-params[hidden]{display:none!important}
+    .create-params h3{font-size:13px;margin:0 0 12px}
+    .create-dialog-actions{display:flex;gap:8px;margin:12px -18px -18px;padding:12px 18px calc(10px + env(safe-area-inset-bottom));position:sticky;bottom:-18px;z-index:3;background:linear-gradient(180deg,rgba(25,33,28,.92),#19211c 28%)}
+    .create-dialog-actions .btn{flex:1}
+    .run-type-wrap[hidden]{display:none!important}
+
+    @media(max-width:380px){.calendar-grid{gap:3px}.calendar-day{min-height:43px;font-size:11px}.tab{font-size:8px}}
+
+
+    /* V6.7: weekly home overview and Run-page workout setup. */
+    .home-week-shell{margin:4px -4px 21px;padding:15px 10px 12px;background:#151b17;border:1px solid #263229;border-radius:20px;box-shadow:var(--shadow)}
+    .home-week-head{display:flex;align-items:center;justify-content:space-between;margin:0 4px 13px}
+    .home-week-head h1{font-size:11px;letter-spacing:.14em;color:var(--muted);margin:0;font-weight:850}
+    .home-week-head span{font-size:10px;color:var(--muted)}
+    .home-week-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+    .home-week-day{border:0;background:transparent;color:var(--muted);min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px;padding:2px 0 1px}
+    .home-week-weekday{font-size:9px;font-weight:850;letter-spacing:.04em}
+    .home-week-number{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:750;color:#b3bec0}
+    .home-week-day.today .home-week-number{background:#e2e8ef;color:#19211c}
+    .home-week-dots{height:7px;display:flex;align-items:center;justify-content:center;gap:4px}
+    .home-week-dot{width:7px;height:7px;border-radius:3px;background:var(--lime)}
+    .home-week-dot.completed{background:#62bd68}
+    .home-week-dot.run{background:#8b9aab}
+    .home-today-section{margin-top:0}
+    .home-section-head{margin:0 2px 11px;align-items:baseline}
+    .home-section-head h2{font-size:20px;letter-spacing:-.03em}
+    .home-section-head #homeDateLabel{font-size:11px;color:var(--muted);margin:0}
+    .home-today-card{background:linear-gradient(145deg,#202b23,#171f1a 75%);border:1px solid #354438;border-radius:22px;padding:18px;box-shadow:var(--shadow)}
+    .home-today-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .home-today-source{font-size:9px;letter-spacing:.1em;color:var(--muted);font-weight:800}
+    .home-greeting{font-size:25px;font-weight:850;letter-spacing:-.045em;margin:13px 0 3px}
+    .home-today-meta{font-size:11px;color:var(--muted);line-height:1.45;min-height:16px}
+    .home-highlight{font-size:32px;font-weight:850;letter-spacing:-.055em;color:var(--lime);margin:12px 0 3px}
+    .home-extra-summary{font-size:10px;color:#c8d5c6;margin-top:8px}
+    .home-extra-summary[hidden]{display:none!important}
+    .home-today-actions{margin-top:15px}
+    .home-today-actions .btn{font-size:12px;padding:13px 10px}
+    .home-progress-section{margin-top:24px}
+    .home-progress-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+    .home-progress-head{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--muted);font-weight:750}
+    .home-progress-head strong{font-size:13px;color:var(--text);font-variant-numeric:tabular-nums}
+    .home-progress-card .progress-track{margin-top:10px;height:8px}
+    .home-progress-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+    .home-progress-metrics>div{display:flex;flex-direction:column;gap:5px;min-width:0}
+    .home-progress-metrics span{font-size:9px;color:var(--muted);white-space:nowrap}
+    .home-progress-metrics strong{font-size:16px;font-weight:800;white-space:nowrap;letter-spacing:-.03em}
+    #homeWeekDistance{font-variant-numeric:tabular-nums}
+    .calendar-week-plan{display:flex;flex-direction:column;gap:8px}
+    .calendar-week-row{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;color:var(--text);min-height:66px}
+    .calendar-week-row.selected{border-color:var(--lime);background:#202b23}
+    .calendar-week-row.today .calendar-week-date strong{color:var(--lime)}
+    .calendar-week-date{width:43px;min-width:43px;display:flex;flex-direction:column;align-items:center;gap:3px}
+    .calendar-week-date span{font-size:8px;font-weight:850;letter-spacing:.08em;color:var(--muted)}
+    .calendar-week-date strong{font-size:20px;line-height:1.1}
+    .calendar-week-body{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+    .calendar-week-session{display:flex;flex-direction:column;gap:2px}
+    .calendar-week-session strong{font-size:11px;font-weight:850}
+    .calendar-week-session span,.calendar-week-rest,.calendar-week-actual{font-size:9px;color:var(--muted);line-height:1.4}
+    .calendar-week-actual{color:#b5c3d0}
+    .calendar-week-indicator{width:7px;height:7px;border-radius:50%;background:transparent;flex:none}
+    .calendar-week-indicator.planned{background:var(--lime)}
+    .calendar-week-indicator.completed{background:#62bd68}
+    .calendar-legend .day-dot.completed{background:#62bd68}
+    .run-setup-date,.run-setup-type,.plan-type-choices{display:none!important}
+    .create-plan-dialog{max-height:min(88vh,760px)}
+    @media(max-width:380px){.home-week-number{width:32px;height:32px;font-size:14px}.home-week-weekday{font-size:8px}.home-today-card{padding:15px}.home-greeting{font-size:23px}.home-progress-metrics strong{font-size:14px}}
+
+
+    /* V6.8: declutter pre-run view and keep weekly summary on Home. */
+    .home-week-summary-grid{margin-top:15px;gap:8px}
+    .home-week-summary-grid .mini-card{padding:12px}
+    .home-week-summary-grid .mini-label{font-size:9px;letter-spacing:.08em}
+    .home-week-summary-grid .mini-value{font-size:21px;margin-top:6px}
+    .home-progress-head{font-size:11px}
+    .lap-panel[hidden]{display:none!important}
+    .run-selected-plan{display:none!important}
+    @media(max-width:380px){.home-week-summary-grid .mini-value{font-size:19px}}
+
+
+    /* V6.9: complete month calendar with the selected week's plan beneath. */
+    .calendar-grid{margin-top:2px}
+    .calendar-day{min-height:45px;gap:5px}
+    .calendar-day.empty{background:transparent}
+    .calendar-day.selected{box-shadow:inset 0 0 0 1px var(--lime)}
+    .calendar-week-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:19px 2px 10px}
+    .calendar-week-head h2{font-size:17px;margin:0;letter-spacing:-.03em}
+    .calendar-week-head span{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
+    .calendar-week-plan{gap:7px}
+    .selected-day-panel{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+    .selected-day-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 10px}
+    .selected-day-head h2{font-size:16px;margin:0;letter-spacing:-.03em}
+    .selected-day-head span{font-size:10px;color:var(--muted)}
+    .selected-day-group{margin-top:12px}
+    .selected-day-group-title{font-size:10px;color:var(--muted);font-weight:800;letter-spacing:.08em;margin:0 2px 7px;text-transform:uppercase}
+    .selected-day-card{background:#111813;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:8px}
+    .selected-day-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+    .selected-day-card-head strong{font-size:13px;font-weight:850}
+    .selected-day-card-head span{display:block;font-size:9px;color:var(--muted);margin-top:3px}
+    .selected-day-stage-list{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+    .selected-day-stage{display:flex;justify-content:space-between;gap:12px;font-size:11px;padding-top:7px;border-top:1px solid #263129}
+    .selected-day-stage span:first-child{color:#dbe2dc}
+    .selected-day-stage span:last-child{color:var(--muted);text-align:right}
+    .selected-day-note{font-size:10px;color:var(--muted);line-height:1.5;margin-top:8px;overflow-wrap:anywhere}
+    .selected-day-record-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}
+    .selected-day-record-metrics div{background:#1a241d;border-radius:9px;padding:8px}
+    .selected-day-record-metrics span{display:block;font-size:8px;color:var(--muted)}
+    .selected-day-record-metrics strong{display:block;font-size:13px;margin-top:3px;font-variant-numeric:tabular-nums}
+    .selected-day-empty{font-size:11px;color:var(--muted);padding:12px;border:1px dashed #344238;border-radius:12px;text-align:center}
+    .small-btn.delete{white-space:nowrap}
+    @media(max-width:380px){.selected-day-record-metrics strong{font-size:11px}}
+
+    .calendar-week-row{min-height:61px;padding:9px 10px}
+    .calendar-week-session+.calendar-week-session{margin-top:4px;padding-top:4px;border-top:1px solid #2b382e}
+    .calendar-detail{display:none!important}
+    .day-dot.completed{background:#62bd68}
+    @media(max-width:380px){.calendar-grid{gap:3px}.calendar-day{min-height:42px;padding:4px 1px}.calendar-week-date{width:38px;min-width:38px}}
+
+
+    /* V7.1 — Apple Fitness-inspired black minimal system. */
+    :root{--bg:#000000;--panel:#111113;--panel2:#1c1c1e;--line:#2c2c2e;--text:#f5f5f7;--muted:#8e8e93;--lime:#30d158;--lime2:#30d158;--red:#ff453a;--amber:#ff9f0a;--radius:22px;--shadow:0 8px 28px rgba(0,0,0,.42)}
+    html,body{background:#000!important;color:var(--text)}
+    body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",sans-serif;background:#000!important;letter-spacing:-.01em}
+    .app{max-width:720px;padding:calc(14px + env(safe-area-inset-top)) 18px calc(30px + env(safe-area-inset-bottom))}
+    header{padding:5px 0 18px}
+    .brand-mark{transform:none;border-radius:50%;background:#1c1c1e;color:var(--lime);border:1px solid #303034;font-size:20px}
+    .brand-name{font-size:15px;letter-spacing:.14em}
+    .brand-sub,.sub,.home-today-source{display:none!important}
+    .icon-btn{background:#1c1c1e;border:1px solid #303034;border-radius:50%;color:#f5f5f7}
+    .page-title{font-size:31px;font-weight:800;letter-spacing:-.055em;margin:6px 0 10px}
+    .hero,.home-today-card,.home-progress-card,.home-week-shell,.form-card,.mini-card,.card,.workout,.run-item,.calendar-week-row,.selected-day-card,.history-stat,.lap-panel,.route-wrap,.create-params{background:#111113!important;border:1px solid #262629!important;border-radius:22px!important;box-shadow:none!important}
+    .hero{padding:20px;border-radius:28px!important;margin-top:15px}
+    .hero:after{display:none}
+    .main-metric{padding:30px 0 23px}
+    .distance{font-weight:760;letter-spacing:-.085em}
+    .metric-grid{border-color:#303034!important}
+    .metric-cell+.metric-cell{border-color:#303034!important}
+    .metric-value{font-weight:730;letter-spacing:-.045em}
+    .metric-label,.mini-label,.calendar-week-date span,.selected-day-group-title{color:#8e8e93!important;letter-spacing:.075em}
+    .btn{border-radius:999px;font-weight:750;min-height:50px}
+    .btn-primary,.small-btn.lime{background:#30d158!important;color:#000!important;border:0!important}
+    .btn-secondary,.small-btn{background:#242428!important;border:1px solid #343438!important;color:#f5f5f7!important}
+    .btn-danger,.small-btn.delete{background:rgba(255,69,58,.12)!important;border-color:rgba(255,69,58,.28)!important;color:#ff6961!important}
+    .section-head{margin-top:27px}
+    .section-head h2,.home-section-head h2{font-size:20px;font-weight:760;letter-spacing:-.04em}
+    .mini-grid{gap:9px}
+    .mini-card,.card{padding:16px}
+    .mini-value{font-size:24px;font-weight:760}
+    .tag{background:rgba(48,209,88,.14)!important;color:#30d158!important;border-radius:999px;padding:5px 9px}
+    .dot.good{background:#30d158;box-shadow:0 0 0 4px rgba(48,209,88,.14)}
+    .home-week-shell{padding:15px 10px 13px;margin-bottom:23px}
+    .home-week-head h1{font-size:10px;letter-spacing:.14em}
+    .home-week-number{color:#d1d1d6}
+    .home-week-day.today .home-week-number{background:#f5f5f7;color:#111113}
+    .home-week-dot{background:#30d158;border-radius:50%}
+    .home-week-dot.completed{background:#30d158}
+    .home-week-dot.run{background:#8e8e93}
+    .home-today-card{padding:20px}
+    .home-greeting{font-size:28px;font-weight:780;letter-spacing:-.055em}
+    .home-highlight{color:#30d158;font-size:36px;font-weight:780}
+    .home-extra-summary{color:#8e8e93}
+    .home-progress-card{padding:17px}
+    .progress-track,.lap-progress{background:#303034!important;border-radius:999px}
+    .progress-track span,.lap-progress span{background:#30d158!important;border-radius:999px}
+    .tabs{grid-template-columns:repeat(5,minmax(0,1fr));max-width:720px;background:rgba(12,12,14,.94);backdrop-filter:blur(24px);border-top:1px solid #252528;padding:9px 7px calc(9px + env(safe-area-inset-bottom))}
+    .tab{color:#8e8e93;font-size:10px;letter-spacing:0;font-weight:650;gap:5px}
+    .tab.active{color:#30d158}
+    .tab .tab-icon{font-size:20px}
+    .calendar-shell{background:transparent;border:0}
+    .calendar-day{background:#111113!important;border:1px solid #262629!important;border-radius:13px!important;color:#f5f5f7}
+    .calendar-day.selected{border-color:#30d158!important;box-shadow:inset 0 0 0 1px #30d158!important;color:#30d158}
+    .calendar-day.today:before{background:#30d158}
+    .calendar-day.empty{background:transparent!important;border:0!important}
+    .calendar-week-row.selected{border-color:#30d158!important;background:#17191a!important}
+    .calendar-week-row.today .calendar-week-date strong{color:#30d158}
+    .calendar-week-indicator.planned,.calendar-week-indicator.completed,.calendar-legend .day-dot.completed{background:#30d158}
+    .day-dot{background:#30d158}
+    .day-dot.run{background:#8e8e93}
+    .calendar-month{font-size:20px;font-weight:760}
+    .calendar-arrows button{background:#1c1c1e;color:#f5f5f7;border:1px solid #303034;border-radius:50%}
+    .selected-day-panel{border-color:#2c2c2e}
+    .selected-day-record-metrics div{background:#1c1c1e}
+    .selected-day-stage{border-color:#2c2c2e}
+    .field input,.field select{background:#1c1c1e;border:1px solid #343438;border-radius:13px;color:#f5f5f7}
+    .field input:focus,.field select:focus{border-color:#30d158}
+    .setting-segment{background:#242428;border-radius:999px;padding:4px}
+    .setting-segment button{border-radius:999px}
+    .setting-segment button.active{background:#636366;color:#fff}
+    .plan-type-choice{background:#1c1c1e;border-color:#343438;border-radius:14px}
+    .plan-type-choice.active{background:rgba(48,209,88,.14);border-color:#30d158;color:#30d158}
+    .create-plan-dialog{background:#111113!important;border:1px solid #303034!important;color:#f5f5f7!important;border-radius:26px!important}
+    .create-plan-dialog .footnote{display:none!important}
+    .create-dialog-actions{background:linear-gradient(180deg,rgba(17,17,19,.93),#111113 28%)!important}
+    .notice{background:#171719;border-color:#303034;color:#bfc0c5}
+    .lap-panel{border-color:#303034!important}
+    .lap-kicker{color:#30d158}
+    .route-wrap{background:#0c0c0e!important}
+    .toast{background:#30d158;color:#000;border-radius:999px}
+    .footnote{color:#8e8e93}
+    .home-today-meta{display:none!important}
+    .home-today-source{display:none!important}
+    .home-today-top{justify-content:flex-end}
+    @media(max-width:380px){.page-title{font-size:28px}.home-greeting{font-size:25px}.home-highlight{font-size:32px}.tab{font-size:9px}}
+
+
+    /* V7.1: Apple Fitness-inspired minimal surfaces. */
+    .create-params{background:#171719!important;border-color:#303034!important}
+    .setting-panel{background:#1c1c1e!important;border-color:#303034!important}
+    .setting-label{color:#8e8e93!important}
+    .setting-segment{background:#2c2c2e!important;border-color:#3a3a3c!important}
+    .setting-segment button{color:#c7c7cc!important}
+    .setting-segment button.active{background:#636366!important;color:#fff!important}
+    .setting-row{border-bottom-color:#38383a!important}
+    .setting-row input{background:#2c2c2e!important;border-color:#48484a!important;color:#f5f5f7!important}
+    .setting-row input:focus{border-color:#30d158!important}
+    .setting-row label{color:#f5f5f7!important}
+    .create-dialog-head h2{font-size:19px;font-weight:750;letter-spacing:-.025em}
+    .dialog-close{background:#2c2c2e!important;border-color:#3a3a3c!important}
+    .create-dialog-actions .btn{border-radius:999px!important;min-height:48px}
+    .create-dialog-actions .btn-secondary{background:#2c2c2e!important;border-color:#3a3a3c!important}
+    .create-dialog-actions .btn-primary{background:#30d158!important}
+    .create-plan-dialog .field label{color:#8e8e93!important}
+
+  
+
+    /* V7.2 — UI/UX Pro Max: dark OLED running UI, restrained Swiss-minimal layout. */
+    :root{
+      --bg:#080A0D;--panel:#12161C;--panel2:#1C222A;--line:#2B333E;
+      --text:#F4F6F8;--muted:#A1AAB5;--lime:#FF7A3D;--lime2:#E76832;
+      --accent:#FF7A3D;--map-accent:#69B7E3;--success:#42C58A;
+      --amber:#F2BD55;--red:#FF625A;--radius:20px;--shadow:0 16px 42px rgba(0,0,0,.28);
+    }
+    html,body{background:var(--bg)!important;color:var(--text)}
+    body{background:var(--bg)!important;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",sans-serif}
+    .brand-mark{background:var(--accent)!important;color:#111!important;border:0!important}
+    .brand-name,.page-title,.section-head h2,.home-section-head h2{color:var(--text)}
+    .eyebrow,.text-link,.home-highlight,.lap-kicker{color:var(--accent)!important}
+    .hero,.home-today-card,.home-progress-card,.home-week-shell,.form-card,.mini-card,.card,.workout,.run-item,.calendar-week-row,.selected-day-card,.history-stat,.lap-panel,.route-wrap,.create-params,.setting-panel{
+      background:var(--panel)!important;border-color:var(--line)!important;box-shadow:none!important;color:var(--text)
+    }
+    .hero{background:linear-gradient(160deg,#171C23,#101318 78%)!important;border-radius:28px!important}
+    .home-today-card{background:linear-gradient(155deg,#171C23,#11151A 78%)!important}
+    .home-week-shell{background:#0E1217!important;border-color:#222A34!important}
+    .calendar-shell{background:transparent!important}
+    .calendar-day{background:#12161C!important;border-color:#2B333E!important;color:var(--text)}
+    .calendar-day.selected{border-color:var(--accent)!important;box-shadow:inset 0 0 0 1px var(--accent)!important;color:var(--accent)!important}
+    .calendar-day.today:before{background:var(--accent)!important}
+    .calendar-week-row{background:#12161C!important;border-color:#262E38!important}
+    .calendar-week-row.selected{background:#191D23!important;border-color:var(--accent)!important}
+    .calendar-week-date strong{color:var(--text)}
+    .calendar-week-row.today .calendar-week-date strong{color:var(--accent)!important}
+    .calendar-week-workout{display:flex;align-items:center;gap:9px;width:100%;min-height:44px;padding:7px 8px;border:0;border-radius:10px;background:transparent;color:var(--text);text-align:left;touch-action:manipulation}
+    .calendar-week-workout:active{background:#20262E}
+    .calendar-week-workout.selected{background:rgba(255,122,61,.12);color:var(--accent)}
+    .calendar-week-workout-name{font-size:12px;font-weight:750;flex:1;min-width:0}
+    .calendar-week-workout-status{width:7px;height:7px;border-radius:50%;background:var(--amber);flex:none}
+    .calendar-week-workout-status.completed{background:var(--success)}
+    .calendar-week-workout-chevron{font-size:20px;line-height:1;color:var(--muted);font-weight:400}
+    .calendar-week-empty{border:1px dashed var(--line);color:var(--muted)}
+    .calendar-week-indicator{display:none!important}
+    .selected-day-panel{border-color:var(--line)!important}
+    .selected-day-panel[hidden]{display:none!important}
+    .selected-day-count,#selectedDayCount{display:none!important}
+    .selected-day-stage{border-color:#2B333E!important}
+    .selected-day-stage span:first-child{color:var(--text)}
+    .selected-day-record-metrics div{background:#1B2129!important}
+    .btn{min-height:52px;border-radius:999px!important;font-size:14px;font-weight:760}
+    .btn-primary,.small-btn.lime{background:var(--accent)!important;color:#15100D!important;border-color:var(--accent)!important}
+    .btn-secondary,.small-btn{background:#252B33!important;border:1px solid #343D48!important;color:var(--text)!important}
+    .btn-danger,.small-btn.delete{background:rgba(255,98,90,.12)!important;border-color:rgba(255,98,90,.32)!important;color:var(--red)!important}
+    .tab{color:#8F99A5!important}
+    .tab.active{color:var(--accent)!important}
+    .dot.good{background:var(--success)!important;box-shadow:0 0 0 4px rgba(66,197,138,.14)!important}
+    .dot.bad{background:var(--red)!important}
+    .day-dot{background:var(--accent)!important}
+    .day-dot.completed,.calendar-legend .day-dot.completed{background:var(--success)!important}
+    .day-dot.run{background:var(--map-accent)!important}
+    .home-week-dot{background:var(--accent)!important}
+    .home-week-dot.completed{background:var(--success)!important}
+    .home-week-dot.run{background:var(--map-accent)!important}
+    .home-week-day.today .home-week-number{background:#F4F6F8!important;color:#111318!important}
+    .progress-track,.lap-progress{background:#303844!important}
+    .progress-track span,.lap-progress span{background:var(--accent)!important}
+    .tag{background:rgba(255,122,61,.14)!important;color:var(--accent)!important}
+    .field input,.field select,.setting-row input{background:#1C222A!important;border-color:#343D48!important;color:var(--text)!important}
+    .field input:focus,.field select:focus,.setting-row input:focus{border-color:var(--accent)!important}
+    .setting-segment{background:#252B33!important;border-color:#343D48!important}
+    .setting-segment button.active{background:#6B7078!important;color:#fff!important}
+    .plan-type-choice.active{background:rgba(255,122,61,.14)!important;border-color:var(--accent)!important;color:var(--accent)!important}
+    .create-plan-dialog{background:#12161C!important;border-color:#333C47!important;color:var(--text)!important}
+    .create-dialog-actions{background:linear-gradient(180deg,rgba(18,22,28,.94),#12161C 28%)!important}
+    .notice{background:#171D25!important;border-color:#2E3946!important;color:#B8C3CE!important}
+    .toast{background:var(--accent)!important;color:#15100D!important}
+    .route-wrap,.voice-panel,#backgroundNotice{display:none!important}
+    .progress-voice-panel{display:block!important;background:var(--panel)!important;border-color:var(--line)!important}
+
+    /* Focus the Run view on only the live essentials. */
+    .run-hero{padding:18px!important;margin-top:12px!important}
+    #backgroundNotice{display:block!important;background:transparent!important;border:0!important;padding:0 2px!important;margin:10px 0 0!important;color:var(--muted)!important;font-size:9px!important;line-height:1.4!important}
+    #backgroundNotice>span{display:none!important}
+    .gps-status span:not(.dot){display:none!important}
+    .run-type-wrap{min-width:0;max-width:none;width:100%}
+    .run-type-selector{background:#20262E!important;border:1px solid #343D48!important;border-radius:999px!important;padding:4px!important}
+    .run-type-btn{min-height:44px;border-radius:999px!important;color:#A1AAB5!important;font-size:12px!important}
+    .run-type-btn.active{background:var(--accent)!important;color:#15100D!important}
+    .run-active-metrics[hidden]{display:none!important}
+    .run-active-metrics{display:block}
+    .run-active-metrics .main-metric{padding:34px 0 26px!important}
+    .run-active-metrics .distance{font-size:clamp(76px,22vw,112px)!important;font-weight:780!important;letter-spacing:-.09em!important}
+    .run-secondary-metrics{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);padding-top:18px;gap:10px}
+    .run-secondary-metric{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+    .run-secondary-metric+ .run-secondary-metric{border-left:1px solid var(--line)}
+    .run-secondary-metric strong{font-size:25px;font-weight:760;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+    .run-secondary-metric span{font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+    .run-controls-minimal{display:grid;grid-template-columns:1fr;gap:9px;margin-top:14px}
+    .run-controls-minimal [hidden]{display:none!important}
+    .hold-finish-btn{position:relative;isolation:isolate;overflow:hidden;min-height:54px;border-radius:999px;border:1px solid rgba(255,98,90,.38);background:rgba(255,98,90,.12);color:var(--red);font-size:13px;font-weight:800;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+    .hold-finish-btn::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform 1.1s linear}
+    .hold-finish-btn.holding::before{transform:scaleX(1)}
+    .hold-finish-btn.holding{color:#140909;border-color:var(--red)}
+    .hold-finish-btn:focus-visible{outline:3px solid var(--map-accent);outline-offset:3px}
+    .run-active .run-type-wrap{display:none!important}
+    .run-active .gps-status{min-height:8px}
+    .run-active .lap-panel{margin-top:14px;padding:14px;background:#151B22!important;border-color:#2D3742!important}
+    .run-active .lap-kicker{color:var(--accent)!important}
+    .run-active .lap-stage{font-size:23px}
+    .run-active .lap-next,.run-active .lap-actions{display:none!important}
+    .run-hidden-metrics{display:none!important}
+    /* Reduce the live stage panel to the current workout step and remaining target. */
+    .run-active .lap-top,.run-active .lap-kicker,.run-active .lap-target,.run-active #lapProgressText{display:none!important}
+    .run-active .lap-current{padding:4px 0 10px!important}
+    .run-active .lap-stage{font-size:20px!important;margin-top:0!important}
+    .run-active .lap-meta{margin-top:9px}
+    .run-active .lap-meta span:last-child{font-size:23px!important}
+    /* Consistent iOS touch sizes and visible focus treatment. */
+    .calendar-arrows button,.icon-btn,.tab{min-width:44px;min-height:44px}
+    .selected-day-card .small-btn{min-height:44px;padding:9px 12px}
+    .calendar-week-workout:focus-visible,.calendar-day:focus-visible,.btn:focus-visible,.small-btn:focus-visible{outline:3px solid var(--map-accent);outline-offset:2px}
+    .create-dialog-actions .btn-primary{background:var(--accent)!important;color:#15100D!important}
+    @media(max-width:380px){.run-active-metrics .distance{font-size:78px!important}.run-secondary-metric strong{font-size:23px}.run-type-btn{font-size:11px!important}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+    /* V7.3 — explicit calendar Today control and dependable manual-run dialog. */
+    .calendar-head-actions{display:flex;align-items:center;gap:8px}
+    .calendar-today{min-width:58px;min-height:44px;padding:0 13px;border:1px solid rgba(255,122,61,.42);border-radius:999px;background:rgba(255,122,61,.12);color:var(--accent);font-size:12px;font-weight:800;touch-action:manipulation}
+    .calendar-today:active{background:rgba(255,122,61,.22)}
+    .manual-dialog{width:min(92vw,420px);max-width:420px;max-height:min(88dvh,720px);overflow:auto;overscroll-behavior:contain;margin:auto;padding:20px;border:1px solid var(--line);border-radius:24px;background:#12161C;color:var(--text);box-shadow:0 24px 70px rgba(0,0,0,.55);color-scheme:dark;pointer-events:auto}
+    .manual-dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
+    .manual-dialog h2{font-size:19px;font-weight:780;letter-spacing:-.03em;margin:0 0 18px}
+    .manual-dialog .field{min-width:0}
+    .manual-dialog .field input{min-height:48px;width:100%;font-size:16px;line-height:1.2;padding:12px 13px;touch-action:manipulation;-webkit-appearance:none;appearance:none}
+    .manual-dialog .field input:focus{outline:2px solid var(--map-accent);outline-offset:1px}
+    .manual-dialog .form-actions{position:sticky;bottom:-20px;margin:16px -20px -20px;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(18,22,28,.9),#12161C 28%)}
+    .manual-dialog .form-actions .btn{min-height:50px;flex:1}
+    @media(max-width:380px){.calendar-head-actions{gap:5px}.calendar-today{min-width:54px;padding:0 10px}.manual-dialog{width:94vw;padding:17px}.manual-dialog .form-actions{margin-left:-17px;margin-right:-17px;padding-left:17px;padding-right:17px}}
+  
+    /* V7.4 — swipe left on the live lap card to request a confirmed stage advance. */
+    .lap-panel{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+    .lap-confirm-dialog{width:min(88vw,360px);max-width:360px;margin:auto;padding:0;border:1px solid var(--line);border-radius:24px;background:var(--panel);color:var(--text);box-shadow:0 24px 70px rgba(0,0,0,.6);color-scheme:dark}
+    .lap-confirm-dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
+    .lap-confirm-content{padding:22px}
+    .lap-confirm-content h2{font-size:19px;line-height:1.2;letter-spacing:-.03em;margin:0 0 16px;font-weight:800}
+    .lap-confirm-next{display:flex;flex-direction:column;gap:5px;padding:14px;border-radius:15px;background:var(--panel2);border:1px solid var(--line)}
+    .lap-confirm-next strong{font-size:16px;color:var(--accent,var(--lime))}
+    .lap-confirm-next span{font-size:12px;color:var(--muted)}
+    .lap-confirm-copy{font-size:12px;line-height:1.5;color:var(--muted);margin:14px 0 18px}
+    .lap-confirm-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    .lap-confirm-actions .btn{min-height:48px;padding:12px 10px;border-radius:14px}
+    .lap-confirm-actions .btn-primary{background:var(--accent,var(--lime));color:#15100D}
+    @media(prefers-reduced-motion:no-preference){.lap-panel{transition:transform .16s ease-out}.lap-panel.swipe-armed{transform:translateX(-5px)}}
+    @media(max-width:380px){.lap-confirm-content{padding:18px}.lap-confirm-actions{gap:8px}.lap-confirm-actions .btn{font-size:12px}}
+  
+    /* V7.5 — show the GPS route only after a run is saved. */
+    .run-complete-panel{margin-top:14px;padding:20px;background:linear-gradient(155deg,#171C23,#101318 78%);border:1px solid var(--line);border-radius:26px;box-shadow:none}
+    .run-complete-panel[hidden],.completed-route-section[hidden],.completed-route-unavailable[hidden]{display:none!important}
+    .run-hero[hidden]{display:none!important}
+    .run-complete-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:20px}
+    .run-complete-eyebrow{font-size:9px;letter-spacing:.14em;color:var(--success);font-weight:850}
+    .run-complete-header h2{font-size:25px;letter-spacing:-.055em;margin:5px 0 2px;font-weight:800}
+    .run-complete-subtitle{font-size:11px;color:var(--muted)}
+    .run-complete-done{min-height:44px;min-width:64px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:12px;font-weight:750}
+    .run-complete-metrics{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px;padding:16px 0 19px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .run-complete-metrics>div{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+    .run-complete-metrics strong{font-size:21px;font-weight:780;letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .run-complete-distance strong{font-size:29px;color:var(--accent);letter-spacing:-.065em}
+    .run-complete-metrics label{font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+    .completed-route-section{margin-top:18px}
+    .completed-route-heading{font-size:14px;font-weight:780;margin-bottom:10px}
+    .completed-route-map,#completedRouteCanvas{display:block;width:100%;height:clamp(260px,64vw,390px);background:#0A0E13;border:1px solid #27313C;border-radius:17px;overflow:hidden;touch-action:pan-y}
+    #completedRouteCanvas{height:auto;aspect-ratio:2/1;object-fit:cover}
+    .completed-route-map[hidden],.completed-route-map-status[hidden],#completedRouteCanvas[hidden]{display:none!important}
+    .completed-route-map-status{font-size:11px;color:var(--muted);margin:0 0 8px;padding:8px 10px;background:var(--panel2);border-radius:10px}
+    .completed-route-map .maplibregl-ctrl-attrib{font-size:9px}
+    .completed-route-map .maplibregl-ctrl-group{background:#171D25;border:1px solid #34404B;box-shadow:none}
+    .completed-route-map .maplibregl-ctrl-group button{filter:invert(1)}
+    .completed-route-map .maplibregl-ctrl-attrib a{color:#aeb8c4}
+    .completed-route-legend{display:flex;justify-content:flex-end;gap:16px;margin-top:9px;color:var(--muted);font-size:9px}
+    .completed-route-legend span{display:flex;align-items:center;gap:5px}
+    .completed-route-legend i{display:inline-block;width:7px;height:7px;border-radius:50%}
+    .route-start-dot{background:#F4F6F8}.route-end-dot{background:var(--map-accent)}
+    .completed-route-unavailable{margin-top:16px;padding:16px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:12px;text-align:center}
+    @media(max-width:380px){.run-complete-panel{padding:16px}.run-complete-metrics{gap:6px}.run-complete-metrics strong{font-size:18px}.run-complete-distance strong{font-size:25px}}
+
+    /* V7.8 — Apple-inspired scroll wheel controls for workout parameters. */
+    .setting-row-wheel{grid-template-columns:minmax(92px,1fr) minmax(136px,48%);min-height:132px;gap:8px}
+    .setting-row-wheel>label{align-self:center;line-height:1.35}
+    .setting-control{min-width:0;display:flex;align-items:center;justify-content:flex-end}
+    .setting-row-wheel .setting-control>input[type="hidden"]{display:none!important}
+    .wheel-picker{position:relative;display:flex;align-items:flex-start;justify-content:flex-end;gap:5px;width:100%;height:132px;overflow:hidden;isolation:isolate}
+    .wheel-picker::before{content:"";position:absolute;z-index:2;left:0;right:0;top:39px;height:34px;border-top:1px solid rgba(255,255,255,.19);border-bottom:1px solid rgba(255,255,255,.19);background:rgba(255,255,255,.045);border-radius:7px;pointer-events:none}
+    .wheel-column-wrap{position:relative;z-index:1;display:flex;flex:0 1 78px;min-width:0;flex-direction:column;align-items:center;gap:2px}
+    .wheel-column{width:100%;height:112px;padding-block:39px;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-y;mask-image:linear-gradient(to bottom,transparent 0%,#000 24%,#000 76%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 24%,#000 76%,transparent 100%);outline:none}
+    .wheel-column::-webkit-scrollbar{display:none}
+    .wheel-option{height:34px;min-height:34px;display:flex;align-items:center;justify-content:center;padding:0 4px;color:#8e98a5;font-size:14px;font-weight:550;font-variant-numeric:tabular-nums;line-height:1;scroll-snap-align:center;user-select:none;-webkit-user-select:none;cursor:pointer;transition:color .12s,font-size .12s,font-weight .12s}
+    .wheel-option.selected{color:#F4F6F8;font-size:17px;font-weight:800}
+    .wheel-unit{min-height:15px;color:#8e98a5;font-size:9px;font-weight:650;letter-spacing:.02em;white-space:nowrap}
+    .wheel-picker:focus-within .wheel-column:focus-visible{outline:2px solid var(--accent);outline-offset:-3px;border-radius:8px}
+    @media(max-width:380px){.setting-row-wheel{grid-template-columns:minmax(84px,1fr) minmax(128px,50%);gap:5px}.wheel-column-wrap{flex-basis:72px}.wheel-option{font-size:13px}.wheel-option.selected{font-size:16px}}
+    @media(prefers-reduced-motion:reduce){.wheel-option{transition:none}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand"><div class="brand-mark">↗</div><div><div class="brand-name">STRIDE</div></div></div>
+    <div class="top-actions"><button class="icon-btn" id="exportBtn" aria-label="Export data" title="Export data">⇩</button></div>
+  </header>
+
+  <main>
+    <section class="view active" id="homeView">
+      <div class="home-week-shell">
+        <div class="home-week-head"><h1>THIS WEEK</h1><span id="homeWeekRange"></span></div>
+        <div class="home-week-days" id="homeWeekDays" aria-label="Monday to Sunday"></div>
+      </div>
+
+      <section class="home-today-section">
+        <div class="section-head home-section-head"><h2>Today's Plan</h2><span id="homeDateLabel"></span></div>
+        <div class="home-today-card">
+          <div class="home-today-top"><span class="tag" id="homeTodayStatus">PLANNED</span><span class="home-today-source" id="homeTodaySource"></span></div>
+          <div class="home-greeting" id="homeTodayTitle">Loading today's plan…</div>
+          <div class="home-today-meta" id="homeTodayMeta"></div>
+          <div class="home-highlight" id="homeTodayDistance">-- km</div>
+          <div class="home-extra-summary" id="homeTodayExtraSummary" hidden></div>
+          <div class="run-controls home-today-actions">
+            <button class="btn btn-primary" id="homeStartBtn">Start Today’s Plan</button>
+            <button class="btn btn-secondary" id="homeCalendarBtn">Week Plan</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-progress-section">
+        <div class="section-head home-section-head"><h2>This Week</h2></div>
+        <div class="home-progress-card">
+          <div class="home-progress-head"><span>Fixed plan</span><strong id="homeWeekProgressText">0 / 0</strong></div>
+          <div class="progress-track"><div class="progress-fill" id="homeWeekProgressBar" style="width:0%"></div></div>
+          <div class="mini-grid home-week-summary-grid">
+            <div class="mini-card"><div class="mini-label">This Week</div><div class="mini-value" id="weekDistance">0.0 km</div></div>
+            <div class="mini-card"><div class="mini-label">Runs</div><div class="mini-value" id="weekRuns">0</div></div>
+            <div class="mini-card"><div class="mini-label">Total Distance</div><div class="mini-value" id="totalDistance">0.0 km</div></div>
+            <div class="mini-card"><div class="mini-label">Average Pace</div><div class="mini-value" id="overallPace">--:--</div></div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="view" id="runView">
+      <h1 class="page-title">Run</h1>
+      <div class="hero run-hero" id="runHero">
+        <div class="hero-top">
+          <div class="gps-status" aria-label="GPS status"><span class="dot" id="gpsDot"></span><span id="gpsText">GPS not started</span></div>
+          <div class="run-type-wrap" id="runTypeWrap"><div class="run-type-selector" role="group" aria-label="Run type"><button class="run-type-btn active" id="runTypeEasy" type="button">Easy Run</button><button class="run-type-btn" id="runTypeInterval" type="button">Interval Run</button></div></div>
+        </div>
+        <div class="run-active-metrics" id="runActiveMetrics" hidden>
+          <div class="main-metric"><div><span class="distance" id="distance">0.00</span><span class="unit">KM</span></div></div>
+          <div class="run-secondary-metrics">
+            <div class="run-secondary-metric"><strong id="elapsed">00:00</strong><span>Time</span></div>
+            <div class="run-secondary-metric"><strong id="currentPace">--:--</strong><span>Pace /km</span></div>
+          </div>
+        </div>
+        <div class="run-hidden-metrics" hidden>
+          <span id="avgPace">--:--</span><span id="speed">0.0</span><span id="maxSpeed">0.0</span><span id="accuracy">--</span>
+        </div>
+        <div class="run-controls run-controls-minimal">
+          <button class="btn btn-primary wide" id="startBtn" type="button">Start Run</button>
+          <button class="btn btn-secondary wide" id="pauseBtn" type="button" disabled hidden>Pause</button>
+          <button class="hold-finish-btn wide" id="holdFinishBtn" type="button" aria-label="Press and hold to finish and save the run" hidden><span>Hold to Finish &amp; Save</span></button>
+        </div>
+        <div class="lap-panel" id="lapPanel" hidden>
+          <div class="lap-top"><strong id="lapHeading">Workout Stage</strong><span id="lapCount">Not Started</span></div>
+          <div class="lap-current"><div class="lap-kicker" id="lapType">READY</div><div class="lap-stage" id="lapStage">Select a workout to begin</div><div class="lap-target" id="lapTarget">Stages advance by distance or time</div></div>
+          <div class="lap-progress"><span id="lapProgressBar"></span></div>
+          <div class="lap-meta"><span id="lapProgressText">—</span><span id="lapRemaining">—</span></div>
+          <div class="lap-next" id="lapNext">Next stage appears here</div>
+          <div class="lap-actions"><button class="small-btn" id="prevLapBtn" type="button" disabled>Previous</button><button class="small-btn lime" id="nextLapBtn" type="button" disabled>Next →</button></div>
+        </div>
+        <div class="notice" id="backgroundNotice" role="status"><span>ⓘ</span><div>Checking background support…</div></div>
+      </div>
+      <section class="run-complete-panel" id="runCompletePanel" hidden aria-live="polite">
+        <div class="run-complete-header">
+          <div><div class="run-complete-eyebrow">WORKOUT SAVED</div><h2>Run Complete</h2><div class="run-complete-subtitle" id="completedRunLabel"></div></div>
+          <button type="button" class="run-complete-done" id="completedRunDone">Done</button>
+        </div>
+        <div class="run-complete-metrics">
+          <div class="run-complete-distance"><strong id="completedDistance">0.00</strong><span>KM</span><label>Distance</label></div>
+          <div><strong id="completedDuration">00:00</strong><label>Duration</label></div>
+          <div><strong id="completedPace">--:--</strong><label>Average Pace</label></div>
+        </div>
+        <section class="completed-route-section" id="completedRouteSection" hidden>
+          <div class="completed-route-heading">Route</div>
+          <div id="completedRouteMap" class="completed-route-map" role="region" aria-label="Street map showing the completed GPS route" hidden></div>
+          <div id="completedRouteMapStatus" class="completed-route-map-status" hidden>Loading street map…</div>
+          <canvas id="completedRouteCanvas" width="720" height="360" aria-label="GPS route trace fallback" hidden></canvas>
+          <div class="completed-route-legend"><span><i class="route-start-dot"></i>Start</span><span><i class="route-end-dot"></i>Finish</span></div>
+        </section>
+        <div class="completed-route-unavailable" id="completedRouteUnavailable" hidden>No GPS route was recorded for this run.</div>
+      </section>
+    </section>
+    <section class="view" id="planView">
+      <h1 class="page-title">Calendar</h1>
+      <div class="calendar-shell">
+        <div class="calendar-head">
+          <div class="calendar-month" id="calendarMonthLabel">November 2026</div>
+          <div class="calendar-head-actions">
+            <button type="button" class="calendar-today" id="calendarToday" aria-label="Go to today">Today</button>
+            <div class="calendar-arrows"><button type="button" id="calendarPrev" aria-label="Previous month">‹</button><button type="button" id="calendarNext" aria-label="Next month">›</button></div>
+          </div>
+        </div>
+        <div class="calendar-grid" id="calendarGrid" aria-label="Training calendar"></div>
+        <div class="calendar-legend"><span class="legend-item"><i class="day-dot"></i>Scheduled</span><span class="legend-item"><i class="day-dot completed"></i>Completed</span><span class="legend-item"><i class="day-dot run"></i>Run History</span></div>
+        <div class="calendar-week-head"><h2>Week Plan</h2><span id="calendarWeekRange"></span></div>
+        <div class="calendar-week-plan" id="calendarWeekPlan" aria-label="Week Plan"></div>
+        <section class="selected-day-panel" id="selectedDayPanel" aria-live="polite">
+          <div class="selected-day-head"><h2 id="selectedDayTitle">Selected Day</h2><span id="selectedDayCount"></span></div>
+          <div id="selectedDayPlans"></div>
+          <div id="selectedDayRuns"></div>
+        </section>
+      </div>
+
+
+    </section>
+
+    <section class="view" id="progressView">
+      <h1 class="page-title">Progress</h1>
+      <div class="hero" style="margin-top:16px;padding:17px 18px">
+
+        <div class="metric-grid" style="margin-top:14px">
+          <div class="metric-cell"><div class="metric-value" id="analysisRuns">0</div><div class="metric-label">Runs · 28 days</div></div>
+          <div class="metric-cell"><div class="metric-value" id="analysisKm">0 km</div><div class="metric-label">Distance · 28 days</div></div>
+          <div class="metric-cell"><div class="metric-value" id="analysisPace">--:--</div><div class="metric-label">Avg Pace · 28 days</div></div>
+        </div>
+      </div>
+      <div class="section-head"><h2>Training Analysis</h2></div>
+      <div class="mini-grid">
+        <div class="mini-card"><div class="mini-label">Run Frequency</div><div class="mini-value" id="analysisFrequency">--</div></div>
+        <div class="mini-card"><div class="mini-label">Volume Change</div><div class="mini-value" id="analysisVolumeChange">--</div></div>
+        <div class="mini-card"><div class="mini-label">Pace Trend</div><div class="mini-value" id="analysisPaceChange">--</div></div>
+        <div class="mini-card"><div class="mini-label">Plan Completion</div><div class="mini-value" id="analysisAdherence">--</div></div>
+      </div>
+
+      <div class="voice-panel progress-voice-panel">
+        <div class="voice-row"><div class="voice-title">Voice Guidance</div><input class="voice-toggle" type="checkbox" id="voiceEnabled" checked aria-label="Enable voice guidance"></div>
+        <div class="voice-actions"><button class="small-btn" id="voiceTestBtn" type="button">Test Voice</button><span class="muted" style="font-size:10px;align-self:center">Every 1 km</span></div>
+      </div>
+      <div class="section-head"><h2>Weekly Distance</h2></div><div class="card" id="weeklyChart" style="padding:12px"></div>
+      <p class="footnote">Pace is affected by terrain, weather, GPS accuracy, fatigue and the run-walk ratio. Pace changes alone do not establish a change in fitness. Heart-rate zones and VO₂max are not estimated because no heart-rate data is connected.</p>
+
+      <div class="section-head"><h2>Run History</h2><button class="text-link" id="manualAddBtn">＋ Add Manually</button></div>
+      <div class="history-stats">
+        <div class="history-stat"><strong id="historyTotalKm">0.0</strong><span>Total km</span></div>
+        <div class="history-stat"><strong id="historyTotalRuns">0</strong><span>Runs</span></div>
+        <div class="history-stat"><strong id="historyTotalTime">0h</strong><span>Time</span></div>
+      </div>
+      <div class="section-head"><h2>All Runs</h2></div>
+      <div class="history-list" id="historyList"></div>
+      <p class="footnote">Your data is stored on this device. Export a backup before clearing browser data or changing devices.</p>
+
+    </section>
+
+
+    <section class="view" id="aiCoachView">
+      <h1 class="page-title">AI Coach</h1>
+      <div class="hero" style="margin-top:16px;padding:17px 18px"><div style="font-size:20px;font-weight:850;margin:6px 0">Recent Training Insights</div><div id="analysisInsights" class="item-meta" style="font-size:13px;line-height:1.7;margin-top:10px">Insights will appear as you build your run history.</div></div>
+      <div class="form-card"><h2 style="font-size:15px;margin:0 0 8px">Analyse with ChatGPT</h2>
+        <div class="form-actions"><button class="btn btn-primary" id="copyAnalysisBtn">Copy Training Data</button></div>
+        <div class="form-actions"><button class="btn btn-secondary" id="openChatGPTBtn">Open ChatGPT ↗</button></div>
+        <p class="footnote" style="display:block">Your data is shared only when you choose to copy and send it.</p>
+      </div>
+      <div class="coach-callout" style="margin-top:14px"><strong>Training Note</strong><br>Easy Runs should feel sustainable and conversational. If RPE is unusually high, return to a comfortable effort on your next run rather than chasing pace.</div>
+    </section>
+  </main>
+</div>
+
+<nav class="tabs" aria-label="Main navigation">
+  <button class="tab active" data-view="homeView"><span class="tab-icon">⌂</span><span>Today</span></button>
+  <button class="tab" data-view="planView"><span class="tab-icon">▦</span><span>Calendar</span></button>
+  <button class="tab" data-view="runView"><span class="tab-icon">◉</span><span>Run</span></button>
+  <button class="tab" data-view="progressView"><span class="tab-icon">▥</span><span>Progress</span></button>
+  <button class="tab" data-view="aiCoachView"><span class="tab-icon">✦</span><span>AI Coach</span></button>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+
+<dialog id="createPlanDialog" class="create-plan-dialog">
+  <form id="planForm">
+    <div class="create-dialog-head"><h2 id="createDialogTitle">Easy Run Setup</h2><button class="dialog-close" id="closeCreatePlan" type="button" aria-label="Close">×</button></div>
+    <div class="form-grid">
+      <div class="field full run-setup-date"><label for="planDate">Workout Date</label><input id="planDate" type="date" required /></div>
+    </div>
+    <div class="field run-setup-type" style="margin-top:12px"><label>Workout Type</label></div>
+    <div class="plan-type-choices" role="group" aria-label="Choose workout type">
+      <button class="plan-type-choice active" type="button" data-plan-type="Easy Run">Easy Run</button>
+      <button class="plan-type-choice" type="button" data-plan-type="Interval Training">Interval Training</button>
+    </div>
+    <input id="planType" type="hidden" value="Easy Run" />
+    <input id="createRunMode" type="hidden" value="distance" />
+    <section class="create-params" id="easyRunFields">
+      <div class="setting-panel" style="margin-top:0">
+        <div class="setting-label">Run Mode</div>
+        <div class="setting-segment" role="group" aria-label="Easy Run Mode">
+          <button id="easyDistanceModeBtn" type="button" class="active" data-run-mode="distance">Distance</button>
+          <button id="easyTimedModeBtn" type="button" data-run-mode="time">Timed</button>
+        </div>
+      </div>
+      <div class="setting-panel">
+        <h3>Easy Run</h3>
+        <div class="setting-row setting-row-wheel"><label id="easyRunTargetLabel" for="easyRunTarget">Run Distance (m)</label><div class="setting-control"><div class="wheel-picker" data-wheel-for="easyRunTarget" data-wheel-kind="distance" aria-label="Run distance picker"></div><input id="easyRunTarget" type="hidden" value="3000" /></div></div>
+        <div class="setting-row setting-row-wheel"><label for="easyWarmup">Warm-Up (min)</label><div class="setting-control"><div class="wheel-picker" data-wheel-for="easyWarmup" data-wheel-kind="number" aria-label="Warm-up minutes picker"></div><input id="easyWarmup" type="hidden" min="0" max="60" step="1" value="0" /></div></div>
+        <div class="setting-row setting-row-wheel"><label for="easyCooldown">Cool-Down (min)</label><div class="setting-control"><div class="wheel-picker" data-wheel-for="easyCooldown" data-wheel-kind="number" aria-label="Cool-down minutes picker"></div><input id="easyCooldown" type="hidden" min="0" max="60" step="1" value="0" /></div></div>
+      </div>
+    </section>
+    <section class="create-params" id="intervalFields" hidden>
+      <div class="setting-panel" style="margin-top:0">
+        <div class="setting-label">Run Mode</div>
+        <div class="setting-segment" role="group" aria-label="Run Mode">
+          <button id="intervalDistanceModeBtn" type="button" class="active" data-run-mode="distance">Distance</button>
+          <button id="intervalTimedModeBtn" type="button" data-run-mode="time">Timed</button>
+        </div>
+        <input id="intervalRunMode" type="hidden" value="distance" />
+      </div>
+      <div class="setting-panel">
+        <h3>Intervals</h3>
+        <div class="setting-row setting-row-wheel"><label for="intervalRepeatCount">Rounds</label><div class="setting-control"><div class="wheel-picker" data-wheel-for="intervalRepeatCount" data-wheel-kind="number" aria-label="Interval rounds picker"></div><input id="intervalRepeatCount" type="hidden" min="1" max="50" step="1" value="5" /></div></div>
+        <div class="setting-row setting-row-wheel"><label id="intervalRunTargetLabel" for="intervalRunTarget">Run Distance (m)</label><div class="setting-control"><div class="wheel-picker" data-wheel-for="intervalRunTarget" data-wheel-kind="distance" aria-label="Interval run target picker"></div><input id="intervalRunTarget" type="hidden" value="400" /></div></div>
+        <div class="setting-row setting-row-wheel"><label id="intervalRestTargetLabel" for="intervalRestTarget">Rest Distance (m)</label><div class="setting-control"><div class="wheel-picker" data-wheel-for="intervalRestTarget" data-wheel-kind="distance" aria-label="Interval rest target picker"></div><input id="intervalRestTarget" type="hidden" value="200" /></div></div>
+        <div class="setting-row setting-row-wheel"><label for="intervalWarmup">Warm-Up (min)</label><div class="setting-control"><div class="wheel-picker" data-wheel-for="intervalWarmup" data-wheel-kind="number" aria-label="Warm-up minutes picker"></div><input id="intervalWarmup" type="hidden" min="0" max="60" step="1" value="0" /></div></div>
+        <div class="setting-row setting-row-wheel"><label for="intervalCooldown">Cool-Down (min)</label><div class="setting-control"><div class="wheel-picker" data-wheel-for="intervalCooldown" data-wheel-kind="number" aria-label="Cool-down minutes picker"></div><input id="intervalCooldown" type="hidden" min="0" max="60" step="1" value="0" /></div></div>
+      </div>
+    </section>
+    <div class="field" style="margin-top:12px"><label for="planNotes">Notes</label><input id="planNotes" maxlength="180" placeholder="Optional" /></div>
+    <div class="create-dialog-actions"><button class="btn btn-secondary" id="cancelCreatePlan" type="button">Cancel</button><button class="btn btn-primary" id="createPlanSubmit" type="submit">Save & Start</button></div>
+    <p class="footnote" style="display:block">This creates an extra workout and does not change your fixed plan.</p>
+  </form>
+</dialog>
+
+<dialog id="manualDialog" class="manual-dialog" aria-labelledby="manualDialogTitle">
+  <form id="manualForm" autocomplete="off">
+    <h2 id="manualDialogTitle">Add Run Manually</h2>
+    <div class="form-grid">
+      <div class="field full"><label for="manualDate">Date & Time</label><input id="manualDate" name="date" type="datetime-local" required /></div>
+      <div class="field"><label for="manualDistance">Distance (km)</label><input id="manualDistance" name="distance" type="number" inputmode="decimal" min="0.01" max="300" step="0.01" required /></div>
+      <div class="field"><label for="manualTime">Time (minutes)</label><input id="manualTime" name="duration" type="number" inputmode="decimal" min="0.1" max="2000" step="0.1" required /></div>
+      <div class="field full"><label for="manualNote">Notes</label><input id="manualNote" name="note" maxlength="100" placeholder="Optional" /></div>
+    </div>
+    <div class="form-actions"><button class="btn btn-secondary" id="manualCancelBtn" type="button">Cancel</button><button class="btn btn-primary" id="manualSaveBtn" type="submit">Save Run</button></div>
+  </form>
+</dialog>
+
+<dialog id="nextLapConfirmDialog" class="lap-confirm-dialog" aria-labelledby="nextLapConfirmTitle">
+  <div class="lap-confirm-content">
+    <h2 id="nextLapConfirmTitle">Move to the next lap?</h2>
+    <div class="lap-confirm-next">
+      <strong id="nextLapConfirmName">Lap 2</strong>
+      <span id="nextLapConfirmDetail">Run · 400 m</span>
+    </div>
+    <p class="lap-confirm-copy">The current lap will end and the next lap will begin.</p>
+    <div class="lap-confirm-actions">
+      <button type="button" class="btn btn-secondary" id="cancelNextLapBtn">Stay here</button>
+      <button type="button" class="btn btn-primary" id="confirmNextLapBtn">Next lap</button>
+    </div>
+  </div>
+</dialog>
+
+<script>(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  let toastTimer = null;
+  const STORE_KEY = 'stride-runlog-v1';
+  let data = loadData();
+  const RUNNA_PLAN_ID = 'runna-return-to-running-2026';
+  const RUNNA_V6_VERSION = 6;
+  // Source: Return To Running Plan.pdf, pages 5-6 and 7-26.
+  // Distances below are the prescribed running distance only; warm-up/cool-down walks are time-based.
+  const RUNNA_PDF_SESSIONS = [
+    ['2026-11-13',1,'Interval Training',1.00,'4×250m run / 90s walk',[[250,90],[250,90],[250,90],[250,null]]],
+    ['2026-11-14',1,'Interval Training',1.50,'6×250m run / 90s walk',[[250,90],[250,90],[250,90],[250,90],[250,90],[250,null]]],
+    ['2026-11-16',2,'Easy Run',0.50,'500m easy run at conversational pace',null],
+    ['2026-11-18',2,'Interval Training',1.00,'2×500m run / 90s walk',[[500,90],[500,null]]],
+    ['2026-11-20',2,'Interval Training',1.25,'500m run / 90s walk; 250m run / 60s walk; 500m run',[[500,90],[250,60],[500,null]]],
+    ['2026-11-22',2,'Interval Training',1.75,'2 reps: 250m run / 60s walk + 500m run / 90s walk; then 250m run',[[250,60],[500,90],[250,60],[500,90],[250,null]]],
+    ['2026-11-23',3,'Easy Run',1.00,'1km easy run at conversational pace',null],
+    ['2026-11-25',3,'Interval Training',2.00,'2×1km run / 90s walk',[[1000,90],[1000,null]]],
+    ['2026-11-27',3,'Easy Run',1.50,'1.5km easy run at conversational pace',null],
+    ['2026-11-29',3,'Interval Training',2.25,'1km run / 90s walk; 250m run / 60s walk; 1km run',[[1000,90],[250,60],[1000,null]]],
+    ['2026-11-30',4,'Easy Run',2.25,'2.25km easy run at conversational pace',null],
+    ['2026-12-02',4,'Interval Training',2.50,'2×1.25km run / 60s walk',[[1250,60],[1250,null]]],
+    ['2026-12-04',4,'Interval Training',2.50,'2×1.25km run / 60s walk',[[1250,60],[1250,null]]],
+    ['2026-12-06',4,'Interval Training',2.75,'1.25km run / 60s walk; 1.5km run',[[1250,60],[1500,null]]],
+    ['2026-12-07',5,'Easy Run',2.25,'2.25km easy run at conversational pace',null],
+    ['2026-12-09',5,'Interval Training',2.00,'2×1km run / 60s walk',[[1000,60],[1000,null]]],
+    ['2026-12-11',5,'Interval Training',2.00,'2×1km run / 60s walk',[[1000,60],[1000,null]]],
+    ['2026-12-13',5,'Interval Training',2.50,'2×1.25km run / 60s walk',[[1250,60],[1250,null]]],
+    ['2026-12-14',6,'Easy Run',2.00,'2km easy run at conversational pace',null],
+    ['2026-12-16',6,'Easy Run',2.50,'2.5km easy run at conversational pace',null],
+    ['2026-12-18',6,'Interval Training',3.25,'1.5km run / 60s walk; 250m run / 30s walk; 1.5km run',[[1500,60],[250,30],[1500,null]]],
+    ['2026-12-20',6,'Easy Run',2.75,'2.75km easy run at conversational pace',null],
+    ['2026-12-21',7,'Easy Run',2.25,'2.25km easy run at conversational pace',null],
+    ['2026-12-23',7,'Easy Run',3.00,'3km easy run at conversational pace',null],
+    ['2026-12-25',7,'Interval Training',3.75,'1.75km run / 60s walk; 250m run / 30s walk; 1.75km run',[[1750,60],[250,30],[1750,null]]],
+    ['2026-12-27',7,'Easy Run',3.25,'3.25km easy run at conversational pace',null],
+    ['2026-12-28',8,'Easy Run',2.75,'2.75km easy run at conversational pace',null],
+    ['2026-12-30',8,'Interval Training',4.00,'2×2km run / 60s walk',[[2000,60],[2000,null]]],
+    ['2027-01-01',8,'Interval Training',4.25,'2km run / 60s walk; 2.25km run',[[2000,60],[2250,null]]],
+    ['2027-01-03',8,'Easy Run',3.75,'3.75km easy run at conversational pace',null],
+    ['2027-01-04',9,'Easy Run',3.00,'3km easy run at conversational pace',null],
+    ['2027-01-06',9,'Easy Run',4.00,'4km easy run at conversational pace',null],
+    ['2027-01-08',9,'Interval Training',5.00,'2×2.5km run / 60s walk',[[2500,60],[2500,null]]],
+    ['2027-01-10',9,'Easy Run',4.25,'4.25km easy run at conversational pace',null],
+    ['2027-01-11',10,'Easy Run',3.50,'3.5km easy run at conversational pace',null],
+    ['2027-01-13',10,'Easy Run',4.25,'4.25km easy run at conversational pace',null],
+    ['2027-01-15',10,'Interval Training',5.00,'2×2.5km run / 60s walk',[[2500,60],[2500,null]]],
+    ['2027-01-17',10,'Easy Run',5.00,'5km easy run at conversational pace · Your Final Run',null]
+  ];
+  function makeRunnaStages(distanceKm, intervals){
+    const stages=[{name:'Warm-up',kind:'time',target:300,detail:'5-minute walking warm-up',cue:'Start a 5-minute walking warm-up.'}];
+    if(intervals){
+      intervals.forEach(([metres,rest],i)=>{
+        stages.push({name:`Run ${i+1}`,kind:'distance',target:metres,detail:`${metres>=1000?(metres/1000)+' km':metres+' m'} · Easy, conversational pace`,cue:`Start run segment ${i+1} at a conversational effort.`});
+        if(rest!=null) stages.push({name:`Rest ${i+1}`,kind:'time',target:rest,detail:`${rest}-second walk recovery`,cue:`Run segment complete. Walk for ${rest} seconds.`});
+      });
+    } else {
+      stages.push({name:'Easy Run',kind:'distance',target:Math.round(distanceKm*1000),detail:`${distanceKm} km · conversational pace`,cue:'Start your Easy Run at a conversational effort. Do not chase pace.'});
+    }
+    stages.push({name:'Cool-down',kind:'time',target:300,detail:'5-minute walking cool-down',cue:'Main running stage complete. Start a 5-minute walking cool-down.'});
+    return stages;
+  }
+  const LEGACY_NOV29_V5_STAGES = [
+    {name:'Warm-up',kind:'time',target:300,detail:'5-minute walking warm-up',cue:'Start a 5-minute walking warm-up.'},
+    {name:'Run 1',kind:'distance',target:1000,detail:'1 km · conversational pace',cue:'Start the first 1 km run at a conversational effort.'},
+    {name:'Walk 1',kind:'time',target:90,detail:'90-second walk recovery',cue:'First segment complete. Walk for 90 seconds.'},
+    {name:'Run 2',kind:'distance',target:250,detail:'250 m · conversational pace',cue:'Start a 250 m easy run.'},
+    {name:'Walk 2',kind:'time',target:60,detail:'60-second walk recovery',cue:'Walk for 60 seconds.'},
+    {name:'Run 3',kind:'distance',target:1000,detail:'1 km · conversational pace',cue:'Start the final 1 km run.'},
+    {name:'Cool-down',kind:'time',target:300,detail:'5-minute walking cool-down',cue:'Run segment complete. Start a 5-minute walking cool-down.'}
+  ];
+  function importRunnaPlan(){
+    data.settings=data.settings||{};
+    const byDate=new Map(data.plans.filter(p=>p.programId===RUNNA_PLAN_ID).map(p=>[p.date,p]));
+    RUNNA_PDF_SESSIONS.forEach(([date,week,type,distance,description,intervals],i)=>{
+      let p=byDate.get(date);
+      if(!p){
+        p={id:RUNNA_PLAN_ID+'-'+(i+1),programId:RUNNA_PLAN_ID,source:'Runna PDF',completed:false};
+        data.plans.push(p);
+      }
+      const oldV=p.runnaStructuredVersion||0;
+      const isUntouchedLegacyNov29=date==='2026-11-29' && data.settings.runnaNov29StructuredV1 && JSON.stringify(p.customStages||[])===JSON.stringify(LEGACY_NOV29_V5_STAGES);
+      const mayRefresh=!p.customStages || (isUntouchedLegacyNov29 && oldV<6);
+      p.week=week;p.title=`Week ${week} · ${type}`;p.date=date;p.type=type;p.distance=distance;p.pace='';p.notes=`PDF workout: ${description}. Include a 5-minute walking warm-up; ${type==='Easy Run'?'keep the main run conversational': 'complete each run and walking recovery segment in order'}; finish with a 5-minute walking cool-down.`;
+      if(mayRefresh) p.customStages=makeRunnaStages(distance,intervals);
+      p.runnaStructuredVersion=6;
+    });
+    data.settings.runnaStructuredVersion=RUNNA_V6_VERSION;
+    saveData();
+  }
+  importRunnaPlan();
+  data.settings = data.settings || {};
+  if(typeof data.settings.voiceEnabled!=='boolean') data.settings.voiceEnabled=true;
+  data.settings.voiceLanguage='en-AU';
+  function importInitialTrainingLog(){
+    if(data.settings.initialLogImported) return;
+    const rows=[
+      ['2026-11-13','Your First Walk Run Back',2.30,20*60+36,61.5,''],
+      ['2026-11-14','Walk Run',3.04,25*60+37,63.5,''],
+      ['2026-11-16','Your First Easy Run Back',1.14,10*60+43,59.9,''],
+      ['2026-11-18','Walk Run',1.76,15*60+48,63.0,''],
+      ['2026-11-20','Walk Run',2.14,17*60+8,64.6,''],
+      ['2026-11-22','Walk Run',2.94,22*60+29,66.0,''],
+      ['2026-11-23','Easy Run',1.60,12*60+41,66.1,''],
+      ['2026-11-25','Walk Run',2.96,24*60+19,68.5,''],
+      ['2026-11-27','Easy Run · Cardiorespiratory Rehab',2.01,13*60+14,null,'RPE 8/10; ran continuously for about 1.7 km; fastest kilometre 5:05/km.']
+    ];
+    rows.forEach(([date,title,km,elapsed,cadence,note])=>{
+      const existing=data.runs.some(r=>r.source==='Strava import' && String(r.date).slice(0,10)===date);
+      if(existing) return;
+      const plan=data.plans.find(p=>p.date===date);
+      const dateObj=new Date(date+'T08:00:00');
+      data.runs.push({id:uid(),date:dateObj.toISOString(),distanceKm:km,elapsed,paceSec:elapsed/km,maxSpeed:0,planTitle:title,planId:plan?plan.id:null,note:[note,cadence?`Strava cadence ${cadence} (single-leg)`:'', 'Includes walking warm-up and cool-down'].filter(Boolean).join('; '),source:'Strava import',rpe:date==='2026-11-27'?8:null});
+      if(plan) plan.completed=true;
+    });
+    data.settings.initialLogImported=true;
+    saveData();
+  }
+  importInitialTrainingLog();
+  data.runs.forEach(r=>{if(r.source==='Strava import'){r.planTitle=(r.planTitle||'').replace('Cardiorespiratory Rehab','Cardiorespiratory Rehab');r.note=(r.note||'').replace('Includes walking warm-up and cool-down','Includes walking warm-up and cool-down').replace('RPE 8/10；ran continuously for about 1.7 km; fastest kilometre 5:05/km.','RPE 8/10; ran continuously for about 1.7 km; fastest kilometre 5:05/km.').replace(/；/g,'; ');}});saveData();
+  function findWorkoutById(id){
+    if(!id)return null;
+    return data.plans.find(p=>p.id===id)||data.extraWorkouts.find(p=>p.id===id)||null;
+  }
+  function getTodayExtraWorkout(type,preferredId=null){
+    if(preferredId){
+      const preferred=data.extraWorkouts.find(p=>p.id===preferredId&&!p.completed&&p.type===type&&p.date===dateKey(new Date()));
+      if(preferred)return preferred;
+    }
+    const today=dateKey(new Date());
+    return data.extraWorkouts
+      .filter(p=>p.date===today&&!p.completed&&p.type===type)
+      .sort((a,b)=>(a.createdAt||'').localeCompare(b.createdAt||''))[0]||null;
+  }
+  function parseMmSs(value){
+    const match=String(value||'').trim().match(/^(\d{1,3}):([0-5]\d)$/);
+    return match?Number(match[1])*60+Number(match[2]):NaN;
+  }
+  function makeIntervalStages(settings){
+    const mode=settings.runMode==='time'?'time':'distance';
+    const runTarget=mode==='time'?Number(settings.runTargetSeconds):Number(settings.runTargetMetres);
+    const restTarget=mode==='time'?Number(settings.restTargetSeconds):Number(settings.restTargetMetres);
+    const rounds=Math.max(1,Math.min(50,Number(settings.rounds)||1));
+    const warm=Math.max(0,Math.min(60,Number(settings.warmupMinutes)||0));
+    const cool=Math.max(0,Math.min(60,Number(settings.cooldownMinutes)||0));
+    const stages=[];
+    if(warm)stages.push({name:'Warm-up',kind:'time',target:warm*60,detail:`${warm}-minute warm-up`,cue:`Start a ${warm}-minute warm-up.`});
+    const runStage={name:'Run',kind:mode,target:runTarget,detail:mode==='time'?`Run ${formatClock(runTarget)}`:`Run ${runTarget>=1000?(runTarget/1000)+' km':runTarget+' m'}`,cue:'Start running.'};
+    const restStage={name:'Rest',kind:mode,target:restTarget,detail:mode==='time'?`Rest ${formatClock(restTarget)}`:`Rest ${restTarget>=1000?(restTarget/1000)+' km':restTarget+' m'}`,cue:mode==='time'?'Start time-based recovery.':'Start distance-based recovery.'};
+    stages.push({type:'repeat',name:'Intervals',repetitions:rounds,skipLastStageOnFinal:true,stages:[runStage,restStage]});
+    if(cool)stages.push({name:'Cool-down',kind:'time',target:cool*60,detail:`${cool}-minute cool-down`,cue:`Intervals complete. Start a ${cool}-minute cool-down.`});
+    return stages;
+  }
+  function getDefaultIntervalStages(){
+    const preset=data.settings.intervalDefaults||{runMode:'distance',rounds:5,runTargetMetres:400,restTargetMetres:200,runTargetSeconds:1800,restTargetSeconds:120,warmupMinutes:0,cooldownMinutes:0};
+    return makeIntervalStages(preset);
+  }
+  const ACTIVE_RUN_KEY='stride-active-run-v1';
+  let watchId = null, timerId = null, running = false, paused = false;
+  let finishingRun=false, lastActivePersistAt=0;
+  function loadActiveRun(){
+    try{const raw=localStorage.getItem(ACTIVE_RUN_KEY);if(!raw)return null;const saved=JSON.parse(raw);if(!saved||!saved.run||!Array.isArray(saved.run.points)||!Array.isArray(saved.run.stages))return null;saved.run.activeSince=null;return saved.run;}catch(e){return null;}
+  }
+  let run = loadActiveRun();
+  function persistActiveRun(force=false){
+    try{
+      if(!run){localStorage.removeItem(ACTIVE_RUN_KEY);lastActivePersistAt=0;return;}
+      const now=Date.now();if(!force&&now-lastActivePersistAt<5000)return;
+      localStorage.setItem(ACTIVE_RUN_KEY,JSON.stringify({savedAt:now,run:{...run,activeSince:null}}));lastActivePersistAt=now;
+    }catch(e){console.warn('Unable to persist active run',e);}
+  }
+  function syncElapsed(){
+    if(!run||!running||paused||!run.activeSince)return;
+    const now=Date.now(),delta=Math.max(0,Math.floor((now-run.activeSince)/1000));
+    if(delta>0){run.elapsed+=delta;run.activeSince+=delta*1000;persistActiveRun();}
+  }
+  async function stopWatch(){
+    if(watchId!==null && navigator.geolocation){navigator.geolocation.clearWatch(watchId);watchId=null;}
+  }
+  let calendarCursor = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+  let selectedCalendarDate = dateKey(new Date());
+  let selectedCalendarWorkoutId = null;
+
+  function loadData(){
+    try { const d = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); return {plans:Array.isArray(d.plans)?d.plans:[], extraWorkouts:Array.isArray(d.extraWorkouts)?d.extraWorkouts:[], runs:Array.isArray(d.runs)?d.runs:[], settings: d.settings && typeof d.settings==='object' ? d.settings : {}}; }
+    catch(e){ return {plans:[],extraWorkouts:[],runs:[],settings:{}}; }
+  }
+  function saveData(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch(e){ toast('Storage is full. Export your data first.'); } }
+  function uid(){ return (crypto.randomUUID ? crypto.randomUUID() : Date.now()+'-'+Math.random().toString(16).slice(2)); }
+  // Keep the PDF plan immutable. Any sessions created by earlier app versions are migrated to the separate calendar-workout collection.
+  data.extraWorkouts = Array.isArray(data.extraWorkouts) ? data.extraWorkouts : [];
+  const legacyCustomWorkouts = data.plans.filter(p => !p.programId && p.source !== 'Runna PDF');
+  legacyCustomWorkouts.forEach(p => { if (!data.extraWorkouts.some(x => x.id === p.id)) data.extraWorkouts.push(p); });
+  data.plans = data.plans.filter(p => !!p.programId || p.source === 'Runna PDF');
+  function toast(msg){ const el=$('toast'); el.textContent=msg; el.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove('show'),2600); }
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function formatClock(seconds){ seconds=Math.max(0,Math.floor(seconds||0)); const h=Math.floor(seconds/3600),m=Math.floor((seconds%3600)/60),s=seconds%60; return h?`${pad(h)}:${pad(m)}:${pad(s)}`:`${pad(m)}:${pad(s)}`; }
+  function formatPace(secondsPerKm){ if(!isFinite(secondsPerKm)||secondsPerKm<=0) return '--:--'; const v=Math.round(secondsPerKm); return `${Math.floor(v/60)}:${pad(v%60)}`; }
+  function formatDate(iso){ const d=new Date(iso); return d.toLocaleDateString('en-AU',{day:'2-digit',month:'short'}); }
+  function weekStart(d=new Date()){ const x=new Date(d); x.setHours(0,0,0,0); const day=(x.getDay()+6)%7; x.setDate(x.getDate()-day); return x; }
+  function haversine(a,b){ const R=6371000,rad=x=>x*Math.PI/180; const dLat=rad(b.lat-a.lat),dLon=rad(b.lon-a.lon); const v=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLon/2)**2; return 2*R*Math.atan2(Math.sqrt(v),Math.sqrt(1-v)); }
+  function setGps(text,mode=''){ $('gpsText').textContent=text; $('gpsDot').className='dot '+mode; }
+  function currentElapsed(){ return run ? run.elapsed : 0; }
+  function resetMetrics(){ $('distance').textContent='0.00';$('currentPace').textContent='--:--';$('avgPace').textContent='--:--';$('speed').textContent='0.0';$('maxSpeed').textContent='0.0';$('elapsed').textContent='00:00';$('accuracy').textContent='--'; }
+
+  function spokenDuration(totalSeconds){
+    const n=Math.max(0,Math.floor(totalSeconds||0)),h=Math.floor(n/3600),m=Math.floor((n%3600)/60),sec=n%60;
+    return h?`${h} hours ${m} minutes ${sec} seconds`:`${m} minutes ${sec} seconds`;
+  }
+  function spokenPace(pace){
+    if(!pace||pace==='--:--'||/not available/i.test(String(pace))) return 'not available';
+    const [m,sec]=pace.split(':').map(Number);
+    return `${m} minutes ${sec} seconds`;
+  }
+  const voiceQueue=[]; let voiceBusy=false;
+  function speakEnglish(text,priority='normal'){
+    if(!('speechSynthesis' in window) || !data.settings.voiceEnabled || !text) return;
+    try{
+      if(priority==='urgent'){voiceQueue.length=0;window.speechSynthesis.cancel();voiceBusy=false;}
+      voiceQueue.push(text); if(!voiceBusy) playNextVoice();
+    }catch(e){ console.warn('Browser speech synthesis unavailable',e); }
+  }
+  function playNextVoice(){
+    if(!voiceQueue.length || !data.settings.voiceEnabled){voiceBusy=false;return;}
+    if(!('speechSynthesis' in window)){voiceQueue.length=0;voiceBusy=false;return;}
+    voiceBusy=true;
+    const utterance=new SpeechSynthesisUtterance(voiceQueue.shift());
+    utterance.lang='en-AU'; utterance.rate=0.92; utterance.pitch=0.98;
+    const voices=window.speechSynthesis.getVoices();
+    const englishVoice=voices.filter(v=>/^en[-_]AU/i.test(v.lang)).sort((a,b)=>String(b.name).localeCompare(String(a.name)))[0]||voices.find(v=>/^en[-_]GB/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));
+    if(englishVoice) utterance.voice=englishVoice;
+    utterance.onend=()=>{voiceBusy=false;playNextVoice();};
+    utterance.onerror=()=>{voiceBusy=false;playNextVoice();};
+    window.speechSynthesis.speak(utterance);
+  }
+  function announceKilometre(currentSpeed){
+    if(!run || !running || paused || !data.settings.voiceEnabled) return;
+    const completed=Math.floor(run.distance/1000);
+    if(!run.lastAnnouncedKm) run.lastAnnouncedKm=0;
+    if(completed<=run.lastAnnouncedKm) return;
+    run.lastAnnouncedKm=completed;
+    const average=run.distance>0?formatPace(run.elapsed/(run.distance/1000)):'not available';
+    const current=currentSpeed>=1?formatPace(3600/currentSpeed):'not available';
+    const msg=`Distance update. ${completed} kilometres completed. Elapsed time: ${spokenDuration(run.elapsed)}. Current pace: ${spokenPace(current)} per kilometre. Average pace: ${spokenPace(average)} per kilometre.`;
+    speakEnglish(msg);
+    toast(`${completed} km completed · Voice update`);
+  }
+  function dateKey(date){const d=new Date(date);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;}
+  function localDateFromKey(key){const [y,m,d]=key.split('-').map(Number);return new Date(y,m-1,d,12,0,0);}
+
+  function updateMetrics(){
+    if(!run) return;
+    syncElapsed();
+    $('distance').textContent=(run.distance/1000).toFixed(2);
+    $('elapsed').textContent=formatClock(run.elapsed);
+    $('avgPace').textContent=run.distance>0?formatPace(run.elapsed/(run.distance/1000)):'--:--';
+    const recent=run.points.filter(p=>Date.now()-p.t<=25000);
+    let currentSpeed=0;
+    if(recent.length>=2){ const first=recent[0],last=recent[recent.length-1],dt=(last.t-first.t)/1000,dist=haversine(first,last); if(dt>0&&dist>3) currentSpeed=dist/dt*3.6; }
+    if(!currentSpeed && run.lastSpeed && Date.now()-run.lastFixTime<6000) currentSpeed=run.lastSpeed*3.6;
+    if(!running || paused || currentSpeed<1) currentSpeed=0;
+    $('speed').textContent=currentSpeed.toFixed(1);
+    $('currentPace').textContent=currentSpeed>0?formatPace(3600/currentSpeed):'--:--';
+    $('maxSpeed').textContent=run.maxSpeed.toFixed(1);
+    checkLapProgress();
+    announceKilometre(currentSpeed);
+    persistActiveRun();
+  }
+  function onPosition(pos){
+    if(!run || !running || paused) return;
+    const c=pos.coords, point={lat:c.latitude,lon:c.longitude,t:pos.timestamp||Date.now(),accuracy:c.accuracy||999};
+    $('accuracy').textContent=Math.round(point.accuracy);
+    if(point.accuracy>35){ setGps(`Weak GPS signal · ±${Math.round(point.accuracy)}m`,'bad');syncElapsed();persistActiveRun();return; }
+    setGps(`GPS active · ±${Math.round(point.accuracy)}m`,'good');
+    if(!run.points.length){ run.points.push(point); run.lastFixTime=point.t; if(c.speed!=null&&c.speed>=0)run.lastSpeed=c.speed; updateMetrics(); return; }
+    const prev=run.points[run.points.length-1], dt=(point.t-prev.t)/1000, dist=haversine(prev,point);
+    if(dt<=0 || dt>30){ run.points.push(point); run.lastFixTime=point.t;syncElapsed();persistActiveRun();return; }
+    const speed=dist/dt;
+    // Reject implausible GPS jumps and tiny jitter. Kept thresholds conservative for phone GPS.
+    if(dist>2.5 && speed<10 && point.accuracy<=35){ run.distance+=dist; run.points.push(point); run.lastSpeed=c.speed!=null&&c.speed>0?c.speed:speed; run.maxSpeed=Math.max(run.maxSpeed,run.lastSpeed*3.6); }
+    run.lastFixTime=point.t;
+    updateMetrics();
+  }
+  function onGeoError(err){ let msg='GPS signal lost'; if(err.code===1)msg='Location access denied. Allow location access in your browser settings.'; else if(err.code===2)msg='Unable to get a GPS signal'; else if(err.code===3)msg='GPS timed out. Move outdoors and try again.'; setGps(msg,'bad'); toast(msg); }
+  async function startWatch(){
+    if(!window.isSecureContext){ toast('GPS requires an HTTPS connection'); setGps('HTTPS required for location','bad'); return false; }
+    if(!('geolocation' in navigator)){ toast('This browser does not support GPS location.'); return false; }
+    setGps('Acquiring GPS…');
+    watchId=navigator.geolocation.watchPosition(onPosition,onGeoError,{enableHighAccuracy:true,maximumAge:1000,timeout:20000});
+    return true;
+  }
+  let selectedRunType='Easy Run';
+  let selectedRunPlanId=null;
+  function renderRunControls(){
+    const hasRun=!!run;
+    $('runView').classList.toggle('run-active',hasRun);
+    $('runActiveMetrics').hidden=!hasRun;
+    $('startBtn').hidden=hasRun;
+    $('pauseBtn').hidden=!hasRun;
+    $('pauseBtn').disabled=!hasRun;
+    $('pauseBtn').textContent=paused?'Resume':'Pause';
+    $('holdFinishBtn').hidden=!hasRun||!paused;
+    $('runTypeWrap').hidden=hasRun;
+  }
+  function renderRunTypeSelector(){
+    const easy=$('runTypeEasy'),interval=$('runTypeInterval');
+    if(!easy||!interval)return;
+    easy.classList.toggle('active',selectedRunType==='Easy Run');
+    interval.classList.toggle('active',selectedRunType==='Interval Training');
+    easy.disabled=!!run;interval.disabled=!!run;
+    $('runTypeWrap').hidden=!!run;
+    renderRunControls();
+  }
+  function selectRunType(type,preferredId=null){
+    if(run)return;
+    selectedRunType=type==='Interval Training'?'Interval Training':'Easy Run';
+    const extra=preferredId?findWorkoutById(preferredId):null;
+    selectedRunPlanId=extra?extra.id:null;
+    renderRunTypeSelector();renderLap();
+  }
+  function openRunForPlan(plan,autoStart=false){
+    if(!plan||plan.completed||plan.cancelled)return;
+    $('runCompletePanel').hidden=true;$('runHero').hidden=false;
+    if(plan.programId){
+      selectedRunType=plan.type;selectedRunPlanId=plan.id;renderRunTypeSelector();renderLap();
+    } else {
+      selectRunType(plan.type,plan.id);
+    }
+    showView('runView');
+    if(autoStart)startRun();else toast(plan.programId?'Today’s fixed workout loaded':'Calendar workout loaded');
+  }
+
+  function buildWorkoutStages(plan){
+    if(!plan) return [];
+    if(Array.isArray(plan.customStages)&&plan.customStages.length){
+      const flattened=[];
+      plan.customStages.forEach(item=>{
+        if(item.type==='repeat'){
+          const reps=Math.max(1,Math.min(50,Number(item.repetitions)||1));
+          for(let rep=1;rep<=reps;rep++) (item.stages||[]).forEach((st,j)=>{
+            if(item.skipLastStageOnFinal && rep===reps && j===item.stages.length-1)return;
+            flattened.push({...st,name:`${st.name} · ${rep}/${reps}`,groupName:item.name,repIndex:rep,repTotal:reps,roundCue:true});
+          });
+        } else flattened.push({...item});
+      });
+      return flattened;
+    }
+    // Safe fallback for newly created plans; imported PDF sessions always carry explicit stages.
+    return makeRunnaStages(Number(plan.distance)||1,null);
+  }
+  function renderLap(){
+    const panel=$('lapPanel'); if(!panel)return;
+    const hasStarted=!!run&&(running||paused);
+    panel.hidden=!hasStarted;
+    if(!hasStarted)return;
+    const stages=run.stages||[]; const idx=run.stageIndex??0; const stage=stages[idx]; const activeRun=run;
+    if(!stage){panel.hidden=true;return;}
+    const elapsed=activeRun.elapsed-(activeRun.stageStartElapsed||0),dist=activeRun.distance-(activeRun.stageStartDistance||0),progress=stage.kind==='time'?elapsed/stage.target:dist/stage.target;
+    const remaining=stage.kind==='time'?Math.max(0,stage.target-elapsed):Math.max(0,stage.target-dist);
+    $('lapHeading').textContent=stage.repIndex?`ROUND ${stage.repIndex} OF ${stage.repTotal}`:`LAP ${idx+1}`;$('lapCount').textContent=stage.repIndex?`Round ${stage.repIndex} of ${stage.repTotal}`:`${idx+1} / ${stages.length}`;$('lapType').textContent=stage.name.startsWith('Run')?'RUN':stage.name.startsWith('Rest')?'REST':stage.kind.toUpperCase();$('lapStage').textContent=stage.name;$('lapTarget').textContent=stage.detail;$('lapProgressBar').style.width=`${Math.min(100,Math.max(0,progress*100))}%`;
+    $('lapProgressText').textContent=stage.kind==='time'?`${formatClock(elapsed)} / ${formatClock(stage.target)}`:`${dist<1000?Math.floor(dist)+' m':(dist/1000).toFixed(2)+' km'} / ${stage.target<1000?stage.target+' m':(stage.target/1000).toFixed(2)+' km'}`;
+    $('lapRemaining').textContent=stage.kind==='time'?`${formatClock(remaining)} remaining`:`${remaining<1000?Math.ceil(remaining)+' m':(remaining/1000).toFixed(2)+' km'} remaining`;
+    const next=stages[idx+1];$('lapNext').textContent=next?`Next · ${next.name} — ${next.detail}`:'Final stage';$('prevLapBtn').disabled=idx<=0;$('nextLapBtn').disabled=idx>=stages.length-1;
+  }
+  function stageVoiceCue(stage){
+    if(!stage)return '';
+    if(stage.repIndex){
+      const phase=stage.name.startsWith('Run')?'Start running':'Start recovery';
+      return `Round ${stage.repIndex} of ${stage.repTotal}. ${stage.repIndex===stage.repTotal?'Final round. ':''}${phase}.`;
+    }
+    return stage.cue||`Start ${stage.name}.`;
+  }
+  function advanceLap(manual=false){
+    if(!run?.stages?.length)return;
+    const previous=run.stages[run.stageIndex];
+    if(!previous)return;
+    run.lapRecords=run.lapRecords||[];
+    if(run.stageIndex>=run.stages.length-1){speakEnglish('All workout stages complete. Great work.');finishRun();return;}
+    run.lapRecords.push({name:previous.name,kind:previous.kind,distanceKm:(run.distance-run.stageStartDistance)/1000,elapsed:run.elapsed-run.stageStartElapsed});
+    run.stageIndex++;run.stageStartDistance=run.distance;run.stageStartElapsed=run.elapsed;renderLap();persistActiveRun(true);
+    const stage=run.stages[run.stageIndex];speakEnglish(stageVoiceCue(stage));toast(stage.repIndex?`Round ${stage.repIndex} of ${stage.repTotal} · ${stage.name.split(' · ')[0]}`:`Starting ${stage.name}`);
+  }
+  function retreatLap(){if(!run?.stages?.length||run.stageIndex<=0)return;run.stageIndex--;run.stageStartDistance=run.distance;run.stageStartElapsed=run.elapsed;renderLap();speakEnglish(`Back to ${run.stages[run.stageIndex].name}`);}
+  let lapSwipeStart=null;
+  function requestNextLap(){
+    if(!run?.stages?.length||!running||paused)return;
+    if($('nextLapConfirmDialog')?.open)return;
+    const nextIndex=(run.stageIndex||0)+1;
+    const next=run.stages[nextIndex];
+    if(!next){toast('You are already on the final lap.');return;}
+    $('nextLapConfirmName').textContent=next.repIndex?`Round ${next.repIndex} of ${next.repTotal} · ${next.name.split(' · ')[0]}`:`Lap ${nextIndex+1} · ${next.name}`;
+    $('nextLapConfirmDetail').textContent=next.detail||formatStageTarget(next);
+    $('nextLapConfirmDialog').dataset.fromStage=String(run.stageIndex||0);
+    $('nextLapConfirmDialog').showModal();
+  }
+  function bindLapSwipe(){
+    const surface=$('lapPanel');if(!surface)return;
+    surface.addEventListener('pointerdown',event=>{
+      if(!run||!running||paused||event.button!==0||event.target.closest('button,a,input,select')){lapSwipeStart=null;return;}
+      if(event.clientX<24){lapSwipeStart=null;return;}
+      lapSwipeStart={x:event.clientX,y:event.clientY,pointerId:event.pointerId};
+      try{surface.setPointerCapture(event.pointerId);}catch(error){}
+    });
+    surface.addEventListener('pointerup',event=>{
+      if(!lapSwipeStart)return;
+      const dx=event.clientX-lapSwipeStart.x,dy=event.clientY-lapSwipeStart.y;
+      lapSwipeStart=null;
+      if(dx<=-64&&Math.abs(dy)<=72){
+        surface.classList.add('swipe-armed');
+        window.setTimeout(()=>surface.classList.remove('swipe-armed'),180);
+        requestNextLap();
+      }
+    });
+    surface.addEventListener('pointercancel',()=>{lapSwipeStart=null;});
+    surface.addEventListener('lostpointercapture',()=>{lapSwipeStart=null;});
+  }
+  function checkLapProgress(){if(!run?.stages?.length||!running||paused)return;if($('nextLapConfirmDialog')?.open){renderLap();return;}const st=run.stages[run.stageIndex];const done=st.kind==='time'?(run.elapsed-(run.stageStartElapsed||0))>=st.target:(run.distance-(run.stageStartDistance||0))>=st.target;if(done)advanceLap();else renderLap();}
+
+  async function startRun(){
+    if(running) return;
+    const newlyPrepared=!run;
+    if(!run){
+      const plan=selectedRunPlanId?findWorkoutById(selectedRunPlanId):null;
+      if(!plan || plan.completed || plan.cancelled){toast(`Set up today’s ${selectedRunType} first.`);return;}
+      const stages=buildWorkoutStages(plan);
+      if(!stages.length){toast('This workout has no usable stages. Please set it up again.');return;}
+      run={id:uid(),startTime:new Date().toISOString(),planId:plan.id,planTitle:plan.title,workoutCategory:plan.programId?'fixed':'extra',distance:0,elapsed:0,maxSpeed:0,points:[],lastSpeed:0,lastFixTime:0,lastAnnouncedKm:0,stages,stageIndex:0,stageStartDistance:0,stageStartElapsed:0,lapRecords:[]};
+    }
+    if(!await startWatch()){
+      if(newlyPrepared){run=null;persistActiveRun();renderRunTypeSelector();renderLap();}
+      return;
+    }
+    running=true;paused=false;run.activeSince=Date.now();renderRunTypeSelector();
+    if(timerId===null)timerId=setInterval(()=>{if(running&&!paused){syncElapsed();updateMetrics();}},1000);
+    renderLap();persistActiveRun(true);if(run.stageIndex===0&&run.elapsed===0&&run.stages.length)speakEnglish(stageVoiceCue(run.stages[0]));toast('Run started. Have a great run!');
+  }
+  async function pauseRun(){
+    if(!run||!running)return;
+    if(!paused){syncElapsed();paused=true;run.activeSince=null;await stopWatch();setGps('Paused','');toast('Paused');}
+    else {if(!await startWatch())return;paused=false;run.activeSince=Date.now();toast('Resumed');}
+    renderRunControls();updateMetrics();persistActiveRun(true);
+  }
+  let completedRouteMapInstance=null;
+  let mapLibreLoadPromise=null;
+  function loadMapLibre(){
+    if(window.maplibregl?.Map)return Promise.resolve(window.maplibregl);
+    if(mapLibreLoadPromise)return mapLibreLoadPromise;
+    mapLibreLoadPromise=Promise.all([
+      new Promise((resolve,reject)=>{
+        const id='maplibre-gl-css-v620';
+        if(document.getElementById(id)){resolve();return;}
+        const link=document.createElement('link');link.id=id;link.rel='stylesheet';link.href='https://unpkg.com/maplibre-gl@6.20.0/dist/maplibre-gl.css';
+        link.onload=resolve;link.onerror=()=>reject(new Error('MapLibre stylesheet could not be loaded'));document.head.appendChild(link);
+      }),
+      import('https://unpkg.com/maplibre-gl@6.20.0/dist/maplibre-gl.mjs')
+    ]).then(([,lib])=>{
+      window.maplibregl=lib;
+      if(typeof lib.Map!=='function')throw new Error('MapLibre GL JS did not expose a Map constructor');
+      return lib;
+    }).catch(error=>{mapLibreLoadPromise=null;throw error;});
+    return mapLibreLoadPromise;
+  }
+  function routeFeatureCollection(points){
+    const coordinates=points.map(p=>[Number(p.lon),Number(p.lat)]);
+    return {type:'FeatureCollection',features:[
+      {type:'Feature',properties:{kind:'route'},geometry:{type:'LineString',coordinates}},
+      {type:'Feature',properties:{kind:'start'},geometry:{type:'Point',coordinates:coordinates[0]}},
+      {type:'Feature',properties:{kind:'finish'},geometry:{type:'Point',coordinates:coordinates[coordinates.length-1]}}
+    ]};
+  }
+  async function showStreetRoute(points){
+    const container=$('completedRouteMap');
+    const status=$('completedRouteMapStatus');
+    const canvas=$('completedRouteCanvas');
+    container.hidden=false;canvas.hidden=true;status.hidden=false;status.textContent='Loading street map…';
+    if(completedRouteMapInstance){try{completedRouteMapInstance.remove();}catch(e){}completedRouteMapInstance=null;}
+    const lib=await loadMapLibre();
+    const coords=points.map(p=>[Number(p.lon),Number(p.lat)]);
+    const bounds=new lib.LngLatBounds();coords.forEach(c=>bounds.extend(c));
+    const map=new lib.Map({
+      container,
+      style:'https://tiles.openfreemap.org/styles/dark',
+      center:coords[0],zoom:16,
+      attributionControl:true,
+      pitchWithRotate:false,dragRotate:false,touchPitch:false,maxPitch:0,
+      cooperativeGestures:false,
+      fadeDuration:0
+    });
+    completedRouteMapInstance=map;
+    let settled=false;
+    await new Promise((resolve,reject)=>{
+      const timeout=window.setTimeout(()=>fail(new Error('Street map timed out')) ,12000);
+      const fail=error=>{if(settled)return;settled=true;clearTimeout(timeout);reject(error);};
+      map.on('error',event=>{if(event?.error)console.warn('Map tile/style error:',event.error);});
+      map.once('load',()=>{
+        if(settled)return;
+        try{
+          map.addSource('stride-completed-route',{type:'geojson',data:routeFeatureCollection(points)});
+          map.addLayer({id:'stride-route-casing',type:'line',source:'stride-completed-route',filter:['==',['get','kind'],'route'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#111820','line-width':10,'line-opacity':0.96}});
+          map.addLayer({id:'stride-route-line',type:'line',source:'stride-completed-route',filter:['==',['get','kind'],'route'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#FF7A3D','line-width':5,'line-opacity':1}});
+          map.addLayer({id:'stride-start-marker',type:'circle',source:'stride-completed-route',filter:['==',['get','kind'],'start'],paint:{'circle-radius':7,'circle-color':'#42C58A','circle-stroke-color':'#081015','circle-stroke-width':3}});
+          map.addLayer({id:'stride-finish-marker',type:'circle',source:'stride-completed-route',filter:['==',['get','kind'],'finish'],paint:{'circle-radius':8,'circle-color':'#FF7A3D','circle-stroke-color':'#081015','circle-stroke-width':3}});
+          if(coords.length>1){
+            const first=coords[0],last=coords[coords.length-1];
+            const sw=bounds.getSouthWest(),ne=bounds.getNorthEast();
+            if(Math.abs(ne.lng-sw.lng)<0.000001&&Math.abs(ne.lat-sw.lat)<0.000001)map.jumpTo({center:first,zoom:16});
+            else map.fitBounds(bounds,{padding:{top:38,bottom:48,left:34,right:34},maxZoom:17,duration:0});
+          }
+          settled=true;clearTimeout(timeout);status.hidden=true;canvas.hidden=true;map.resize();resolve();
+        }catch(error){fail(error);}
+      });
+    });
+    window.setTimeout(()=>{if(completedRouteMapInstance===map)map.resize();},100);
+  }
+  async function showCompletedRun(record){
+    if(!record)return;
+    $('runHero').hidden=true;
+    $('runCompletePanel').hidden=false;
+    $('completedRunLabel').textContent=`${record.planTitle||'Run'} · ${formatDate(record.date)}`;
+    $('completedDistance').textContent=Number(record.distanceKm||0).toFixed(2);
+    $('completedDuration').textContent=formatClock(record.elapsed);
+    $('completedPace').textContent=formatPace(record.paceSec);
+    const points=Array.isArray(record.routePoints)?record.routePoints.filter(p=>Number.isFinite(Number(p.lat))&&Number.isFinite(Number(p.lon))&&Math.abs(Number(p.lat))<=90&&Math.abs(Number(p.lon))<=180):[];
+    const hasRoute=points.length>=2;
+    const map=$('completedRouteMap'),canvas=$('completedRouteCanvas'),status=$('completedRouteMapStatus');
+    map.hidden=true;status.hidden=true;canvas.hidden=true;
+    $('completedRouteSection').hidden=!hasRoute;
+    $('completedRouteUnavailable').hidden=hasRoute;
+    if(!hasRoute)return;
+    try{
+      await showStreetRoute(points);
+    }catch(error){
+      console.warn('OpenFreeMap unavailable; showing the saved GPS trace instead.',error);
+      if(completedRouteMapInstance){try{completedRouteMapInstance.remove();}catch(e){}completedRouteMapInstance=null;}
+      map.hidden=true;status.hidden=false;status.textContent='Street map unavailable. Showing your saved GPS route.';
+      canvas.hidden=false;drawRoute(points,'completedRouteCanvas');
+    }
+  }
+  function closeCompletedRun(){
+    if(completedRouteMapInstance){try{completedRouteMapInstance.remove();}catch(e){}completedRouteMapInstance=null;}
+    $('completedRouteMap').hidden=true;$('completedRouteMapStatus').hidden=true;$('completedRouteCanvas').hidden=true;
+    $('runCompletePanel').hidden=true;
+    $('runHero').hidden=false;
+    selectedRunPlanId=null;
+    renderRunTypeSelector();renderRunControls();renderLap();resetMetrics();
+  }
+
+  async function finishRun(){
+    if(!run||finishingRun)return;
+    syncElapsed();finishingRun=true;running=false;paused=false;run.activeSince=null;persistActiveRun(true);
+    if('speechSynthesis' in window) window.speechSynthesis.cancel();
+    voiceQueue.length=0;voiceBusy=false;
+    await stopWatch();clearInterval(timerId);timerId=null;
+    let savedRun=null;
+    if(run.distance>=30 && run.elapsed>0){
+      const rpeInput=window.prompt('RPE for this run (0–10, optional). For example, 3 = easy and 8 = very hard.','');
+      const rpeValue=rpeInput===null||rpeInput.trim()===''?null:Math.max(0,Math.min(10,Number(rpeInput)));
+      const noteInput=window.prompt('How did you feel? Any symptoms or talk-test notes? (Optional)','');
+      const completedStages=(run.lapRecords||[]).concat(run.stageIndex<run.stages.length?[{name:run.stages[run.stageIndex].name,kind:run.stages[run.stageIndex].kind,distanceKm:(run.distance-run.stageStartDistance)/1000,elapsed:run.elapsed-run.stageStartElapsed}]:[]);
+      const routePoints=(run.points||[]).filter(p=>Number.isFinite(Number(p.lat))&&Number.isFinite(Number(p.lon))&&Math.abs(Number(p.lat))<=90&&Math.abs(Number(p.lon))<=180).map(p=>({lat:Number(p.lat),lon:Number(p.lon),t:Number(p.t)||0}));
+      const saved={id:run.id,date:run.startTime,distanceKm:run.distance/1000,elapsed:run.elapsed,paceSec:run.elapsed/(run.distance/1000),maxSpeed:run.maxSpeed,planTitle:run.planTitle,planId:run.planId,workoutCategory:run.workoutCategory||'extra',note:noteInput||'',source:'GPS',rpe:Number.isFinite(rpeValue)?rpeValue:null,stages:completedStages,routePoints};
+      data.runs.unshift(saved);savedRun=saved;
+      const p=findWorkoutById(run.planId);if(p)p.completed=true;
+      saveData();toast('Run saved.');
+    } else { toast('Run was too short to save.'); }
+    run=null;finishingRun=false;persistActiveRun();selectedRunPlanId=null;renderRunTypeSelector();renderRunControls();setGps('GPS not started');resetMetrics();renderLap();renderAll();
+    if(savedRun)await showCompletedRun(savedRun);
+  }
+  function drawRoute(points,canvasId='completedRouteCanvas'){
+    const canvas=$(canvasId);if(!canvas)return;
+    const ctx=canvas.getContext('2d');if(!ctx)return;
+    const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);
+    ctx.fillStyle='#0A0E13';ctx.fillRect(0,0,w,h);
+    if(!points||points.length<2)return;
+    const lats=points.map(p=>Number(p.lat)),lons=points.map(p=>Number(p.lon));
+    const minLat=Math.min(...lats),maxLat=Math.max(...lats),minLon=Math.min(...lons),maxLon=Math.max(...lons);
+    const meanLat=(minLat+maxLat)/2,lonScale=Math.max(.15,Math.cos(meanLat*Math.PI/180));
+    const dx=Math.max(.00001,(maxLon-minLon)*lonScale),dy=Math.max(.00001,maxLat-minLat),pad=30;
+    const scale=Math.min((w-pad*2)/dx,(h-pad*2)/dy);
+    const drawW=dx*scale,drawH=dy*scale,offsetX=(w-drawW)/2,offsetY=(h-drawH)/2;
+    const coords=points.map(p=>({x:offsetX+(Number(p.lon)-minLon)*lonScale*scale,y:h-offsetY-(Number(p.lat)-minLat)*scale}));
+    ctx.strokeStyle='rgba(105,183,227,.16)';ctx.lineWidth=12;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();
+    coords.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();
+    ctx.strokeStyle='#69B7E3';ctx.lineWidth=5;ctx.beginPath();coords.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();
+    const first=coords[0],last=coords[coords.length-1];
+    ctx.fillStyle='#F4F6F8';ctx.beginPath();ctx.arc(first.x,first.y,7,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#69B7E3';ctx.beginPath();ctx.arc(last.x,last.y,8,0,Math.PI*2);ctx.fill();
+  }
+
+  function renderPlans(){
+    // The fixed PDF plan is shown in the Home Today's Plan card and Calendar week view.
+  }
+  function renderHistory(){
+    const list=$('historyList');list.innerHTML='';const runs=[...data.runs].sort((a,b)=>new Date(b.date)-new Date(a.date));
+    const totalKm=runs.reduce((s,r)=>s+r.distanceKm,0),totalTime=runs.reduce((s,r)=>s+r.elapsed,0);
+    $('historyTotalKm').textContent=totalKm.toFixed(1);$('historyTotalRuns').textContent=runs.length;$('historyTotalTime').textContent=(totalTime/3600).toFixed(1)+'h';
+    if(!runs.length){list.innerHTML='<div class="empty">No runs yet.<br>Record a GPS run or add one manually.</div>';return;}
+    runs.forEach(r=>{const item=document.createElement('div');item.className='run-item';item.innerHTML=`<div class="run-icon">↗</div><div class="item-main"><div class="item-title"></div><div class="item-meta"></div></div><div class="run-value"><strong>${r.distanceKm.toFixed(2)} km</strong><span>${formatPace(r.paceSec)} /km</span></div>`;
+      item.querySelector('.item-title').textContent=r.planTitle||'Free run';item.querySelector('.item-meta').textContent=`${formatDate(r.date)} · ${formatClock(r.elapsed)} · ${r.source||'Manual'}${r.note?' · '+r.note:''}`;
+      item.title='Tap to delete this run';item.style.cursor='pointer';item.addEventListener('click',()=>{if(confirm(`Delete the ${r.distanceKm.toFixed(2)} km run from ${formatDate(r.date)}?`)){data.runs=data.runs.filter(x=>x.id!==r.id);saveData();renderAll();}});list.appendChild(item);
+    });
+  }
+  function renderSummary(){
+    const runs=data.runs,week=weekStart(),weekEnd=new Date(week.getTime()+7*86400000);const weekly=runs.filter(r=>{const d=new Date(r.date);return d>=week&&d<weekEnd;});const weekKm=weekly.reduce((s,r)=>s+r.distanceKm,0);const totalKm=runs.reduce((s,r)=>s+r.distanceKm,0);const totalSec=runs.reduce((s,r)=>s+r.elapsed,0);
+    $('weekDistance').textContent=weekKm.toFixed(1)+' km';$('weekRuns').textContent=weekly.length;$('totalDistance').textContent=totalKm.toFixed(1)+' km';$('overallPace').textContent=totalKm?formatPace(totalSec/totalKm):'--:--';
+  }
+  function renderHome(){
+    const now=new Date(),today=dateKey(now),start=weekStart(now),end=new Date(start.getTime()+7*86400000);
+    $('homeDateLabel').textContent=now.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'short'});
+    $('homeWeekRange').textContent=`${start.toLocaleDateString('en-AU',{day:'numeric',month:'short'})} – ${new Date(end.getTime()-86400000).toLocaleDateString('en-AU',{day:'numeric',month:'short'})}`;
+    const weekDays=$('homeWeekDays');weekDays.innerHTML='';
+    const weekdayLabels=['MON','TUE','WED','THU','FRI','SAT','SUN'];
+    for(let i=0;i<7;i++){
+      const d=new Date(start.getTime()+i*86400000),key=dateKey(d),fixed=data.plans.filter(p=>p.programId===RUNNA_PLAN_ID&&!p.cancelled&&p.date===key),extras=data.extraWorkouts.filter(p=>p.date===key),runs=data.runs.filter(r=>dateKey(r.date)===key);
+      const hasPlan=fixed.length+extras.length>0,done=fixed.some(p=>p.completed)||extras.some(p=>p.completed),isToday=key===today;
+      const day=document.createElement('button');day.type='button';day.className='home-week-day'+(isToday?' today':'')+(hasPlan?' has-plan':'');day.setAttribute('aria-label',`${weekdayLabels[i]} ${d.getDate()}${hasPlan?' · workout scheduled':''}${runs.length?' · run recorded':''}`);
+      day.innerHTML=`<span class="home-week-weekday">${weekdayLabels[i]}</span><span class="home-week-number">${d.getDate()}</span><span class="home-week-dots">${hasPlan?`<i class="home-week-dot ${done?'completed':''}"></i>`:''}${runs.length?'<i class="home-week-dot run"></i>':''}</span>`;
+      day.addEventListener('click',()=>{calendarCursor=new Date(d.getFullYear(),d.getMonth(),1);selectedCalendarDate=key;renderCalendar();showView('planView');});
+      weekDays.appendChild(day);
+    }
+
+    const fixedToday=data.plans.filter(p=>p.programId===RUNNA_PLAN_ID&&!p.cancelled&&p.date===today);
+    const extraToday=data.extraWorkouts.filter(p=>p.date===today);
+    const todayRuns=data.runs.filter(r=>dateKey(r.date)===today);
+    const plan=fixedToday.find(p=>!p.completed)||extraToday.find(p=>!p.completed)||fixedToday[0]||extraToday[0]||null;
+    const hasIncomplete=!!plan&&!plan.completed;
+    $('homeTodayTitle').textContent=plan?plan.type:(todayRuns.length?'Run completed':'Rest day');
+    $('homeTodaySource').textContent='';
+    $('homeTodayMeta').textContent=plan
+      ? (plan.programId?`Week ${plan.week||'—'} · Return to Running`:'Extra workout · Added to this week')
+      : (todayRuns.length?'You completed a run today.':'No fixed workout today. Take a rest day or add an extra run.');
+    const mainStage=plan?.customStages?.find(s=>s.name==='Easy Run');
+    const repeat=plan?.customStages?.find(s=>s.type==='repeat'),runStage=repeat?.stages?.[0];
+    const target=plan?.programId?Number(plan.distance||0)>0?`${Number(plan.distance).toFixed(2)} km`:'Complete by stages'
+      : mainStage?(mainStage.kind==='time'?formatClock(mainStage.target):`${mainStage.target>=1000?(mainStage.target/1000).toFixed(2)+' km':mainStage.target+' m'}`)
+      : runStage?(runStage.kind==='time'?formatClock(runStage.target):`${runStage.target>=1000?(runStage.target/1000).toFixed(2)+' km':runStage.target+' m'} × ${repeat.repetitions||1}`):'Extra workout';
+    $('homeTodayDistance').textContent=plan?(plan.completed?'COMPLETED':target):(todayRuns.length?todayRuns.reduce((a,r)=>a+r.distanceKm,0).toFixed(2)+' km':'REST');
+    $('homeTodayStatus').textContent=plan?(plan.completed?'COMPLETED':'PLANNED'):(todayRuns.length?'COMPLETED':'REST DAY');
+    $('homeTodayExtraSummary').hidden=extraToday.length===0;
+    $('homeTodayExtraSummary').textContent=extraToday.length?`${extraToday.length} extra workout(s) today` : '';
+    $('homeStartBtn').textContent=hasIncomplete?(plan.programId?'Start Today’s Plan':'Start Extra Workout'):'Go to Run';
+
+    const fixedWeek=data.plans.filter(p=>p.programId===RUNNA_PLAN_ID&&!p.cancelled&&p.date>=dateKey(start)&&p.date<dateKey(end));
+    const completed=fixedWeek.filter(p=>p.completed).length,total=fixedWeek.length,pct=total?Math.round(completed/total*100):0;
+    $('homeWeekProgressText').textContent=`${completed} / ${total}`;
+    $('homeWeekProgressBar').style.width=pct+'%';
+  }
+  function workoutCalendarMeta(p){
+    const status=p.completed?'Completed':'Scheduled';
+    if(p.programId){
+      const target=Number(p.distance||0)>0?`${Number(p.distance).toFixed(2)} km`:'By workout stages';
+      return `${p.type} · ${target} · ${status} · Fixed plan${p.notes?' · '+p.notes:''}`;
+    }
+    const stages=Array.isArray(p.customStages)?p.customStages:[];
+    const warm=stages.find(x=>x.name==='Warm-up');
+    const cool=stages.find(x=>x.name==='Cool-down');
+    const mins=x=>x?`${Math.round((x.target||0)/60)} min`:'None';
+    if(p.type==='Interval Training'){
+      const group=stages.find(x=>x.type==='repeat'),run=group?.stages?.[0],rest=group?.stages?.[1];
+      const target=x=>!x?'—':x.kind==='time'?formatClock(x.target):`${x.target>=1000?(x.target/1000)+' km':x.target+' m'}`;
+      return `Extra workout · ${status} · ${group?.repetitions||0} rounds · Run ${target(run)} · Rest ${target(rest)} · Warm-up ${mins(warm)} · Cool-down ${mins(cool)}${p.notes?' · '+p.notes:''}`;
+    }
+    const main=stages.find(x=>x.name==='Easy Run');
+    const target=main?(main.kind==='time'?formatClock(main.target):`${main.target>=1000?(main.target/1000).toFixed(2)+' km':main.target+' m'}`):'—';
+    return `Extra workout · Easy Run ${target} · ${status} · Warm-up ${mins(warm)} · Cool-down ${mins(cool)}${p.notes?' · '+p.notes:''}`;
+  }
+  function formatStageTarget(stage){
+    if(!stage)return '—';
+    const target=Number(stage.target)||0;
+    if(stage.kind==='time')return formatClock(target);
+    if(target>=1000)return `${Number.isInteger(target/1000)?(target/1000).toFixed(0):(target/1000).toFixed(2)} km`;
+    return `${Math.round(target)} m`;
+  }
+  function renderStageRows(container,stages){
+    if(!Array.isArray(stages)||!stages.length)return;
+    const list=document.createElement('div');list.className='selected-day-stage-list';
+    stages.forEach(stage=>{
+      if(stage.type==='repeat'){
+        const head=document.createElement('div');head.className='selected-day-stage';
+        const left=document.createElement('span');left.textContent=stage.name||'Intervals';
+        const right=document.createElement('span');right.textContent=`${stage.repetitions||1} Rounds`;
+        head.append(left,right);list.appendChild(head);
+        (stage.stages||[]).forEach(child=>{
+          const row=document.createElement('div');row.className='selected-day-stage';
+          const a=document.createElement('span');a.textContent=`↳ ${child.name||'Stage'}`;
+          const b=document.createElement('span');b.textContent=formatStageTarget(child);
+          row.append(a,b);list.appendChild(row);
+        });
+      }else{
+        const row=document.createElement('div');row.className='selected-day-stage';
+        const a=document.createElement('span');a.textContent=stage.name||'Stage';
+        const b=document.createElement('span');b.textContent=formatStageTarget(stage);
+        row.append(a,b);list.appendChild(row);
+      }
+    });
+    container.appendChild(list);
+  }
+  function deleteCalendarPlan(planId){
+    const plan=findWorkoutById(planId);if(!plan)return;
+    const fixed=!!plan.programId;
+    const message=fixed
+      ? `Remove “${plan.type||plan.title}” from the fixed-plan calendar? The original plan data will remain, and completed run records will not be deleted.`
+      : `Delete the extra workout “${plan.type||plan.title}”? Related run records will be kept.`;
+    if(!window.confirm(message))return;
+    if(fixed){plan.cancelled=true;plan.cancelledAt=new Date().toISOString();}
+    else data.extraWorkouts=data.extraWorkouts.filter(p=>p.id!==planId);
+    if(selectedCalendarWorkoutId===planId)selectedCalendarWorkoutId=null;
+    saveData();renderAll();renderCalendar();toast('Workout plan deleted');
+  }
+  function deleteCalendarRun(runId){
+    const record=data.runs.find(r=>r.id===runId);if(!record)return;
+    if(!window.confirm(`Delete the ${Number(record.distanceKm||0).toFixed(2)} km run from ${formatDate(record.date)}? This cannot be undone.`))return;
+    data.runs=data.runs.filter(r=>r.id!==runId);
+    if(record.planId){
+      const linked=findWorkoutById(record.planId);
+      if(linked)linked.completed=data.runs.some(r=>r.planId===record.planId);
+    }
+    saveData();renderAll();renderCalendar();toast('Run record deleted');
+  }
+  function renderSelectedDayDetails(){
+    const selected=localDateFromKey(selectedCalendarDate);
+    $('selectedDayTitle').textContent=selected.toLocaleDateString('en-AU',{month:'long',day:'numeric',weekday:'long'});
+    const plans=[
+      ...data.plans.filter(p=>p.programId===RUNNA_PLAN_ID&&!p.cancelled&&p.date===selectedCalendarDate),
+      ...data.extraWorkouts.filter(p=>p.date===selectedCalendarDate)
+    ];
+    const selectedPlan=plans.find(p=>p.id===selectedCalendarWorkoutId)||null;
+    const records=data.runs.filter(r=>dateKey(r.date)===selectedCalendarDate).sort((a,b)=>new Date(a.date)-new Date(b.date));
+    $('selectedDayCount').textContent='';
+    const panel=$('selectedDayPanel');panel.hidden=!selectedPlan&&!records.length;
+    const planHost=$('selectedDayPlans');planHost.innerHTML='';
+    const recordHost=$('selectedDayRuns');recordHost.innerHTML='';
+    if(selectedPlan){
+      const planHeading=document.createElement('div');planHeading.className='selected-day-group';
+      const planTitle=document.createElement('div');planTitle.className='selected-day-group-title';planTitle.textContent='Dosage';planHeading.appendChild(planTitle);
+      const card=document.createElement('article');card.className='selected-day-card';
+      const head=document.createElement('div');head.className='selected-day-card-head';
+      const titleWrap=document.createElement('div');
+      const title=document.createElement('strong');title.textContent=selectedPlan.type||selectedPlan.title||'Workout';
+      titleWrap.appendChild(title);
+      const del=document.createElement('button');del.type='button';del.className='small-btn delete';del.textContent='Delete Plan';del.addEventListener('click',()=>deleteCalendarPlan(selectedPlan.id));
+      head.append(titleWrap,del);card.appendChild(head);
+      renderStageRows(card,selectedPlan.customStages);
+      if(!selectedPlan.customStages?.length){const fallback=document.createElement('div');fallback.className='selected-day-note';fallback.textContent=workoutCalendarMeta(selectedPlan);card.appendChild(fallback);}
+      if(selectedPlan.notes&&!selectedPlan.programId){const note=document.createElement('div');note.className='selected-day-note';note.textContent=selectedPlan.notes;card.appendChild(note);}
+      planHeading.appendChild(card);planHost.appendChild(planHeading);
+    }
+    if(records.length){
+      const runHeading=document.createElement('div');runHeading.className='selected-day-group';
+      const runTitle=document.createElement('div');runTitle.className='selected-day-group-title';runTitle.textContent='Run Records';runHeading.appendChild(runTitle);
+      records.forEach(record=>{
+        const card=document.createElement('article');card.className='selected-day-card';
+        const head=document.createElement('div');head.className='selected-day-card-head';
+        const titleWrap=document.createElement('div');const title=document.createElement('strong');title.textContent=record.planTitle||'Free Run';
+        const meta=document.createElement('span');meta.textContent=new Date(record.date).toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit'});
+        titleWrap.append(title,meta);
+        const del=document.createElement('button');del.type='button';del.className='small-btn delete';del.textContent='Delete Record';del.addEventListener('click',()=>deleteCalendarRun(record.id));
+        head.append(titleWrap,del);card.appendChild(head);
+        const metrics=document.createElement('div');metrics.className='selected-day-record-metrics';
+        const metric=(label,value)=>{const box=document.createElement('div');const span=document.createElement('span');span.textContent=label;const strong=document.createElement('strong');strong.textContent=value;box.append(span,strong);metrics.appendChild(box);};
+        metric('DISTANCE',`${Number(record.distanceKm||0).toFixed(2)} km`);metric('TIME',formatClock(record.elapsed));metric('AVG PACE',`${formatPace(record.paceSec)} /km`);
+        card.appendChild(metrics);
+        if(record.rpe!=null){const note=document.createElement('div');note.className='selected-day-note';note.textContent=`RPE ${record.rpe}/10`;card.appendChild(note);}
+        if(record.note){const note=document.createElement('div');note.className='selected-day-note';note.textContent=record.note;card.appendChild(note);}
+        if(record.stages?.length)renderStageRows(card,record.stages);
+        runHeading.appendChild(card);
+      });
+      recordHost.appendChild(runHeading);
+    }
+  }
+
+  function renderCalendar(){
+    const year=calendarCursor.getFullYear(),month=calendarCursor.getMonth();
+    $('calendarMonthLabel').textContent=calendarCursor.toLocaleDateString('en-AU',{month:'long',year:'numeric'});
+    const grid=$('calendarGrid');grid.innerHTML='';
+    ['M','T','W','T','F','S','S'].forEach(label=>{const head=document.createElement('div');head.className='calendar-weekday';head.textContent=label;grid.appendChild(head);});
+    const first=new Date(year,month,1),offset=(first.getDay()+6)%7,daysInMonth=new Date(year,month+1,0).getDate();
+    const today=dateKey(new Date());
+    for(let i=0;i<offset;i++){const blank=document.createElement('div');blank.className='calendar-day empty';blank.setAttribute('aria-hidden','true');grid.appendChild(blank);}
+    for(let day=1;day<=daysInMonth;day++){
+      const d=new Date(year,month,day),key=dateKey(d);
+      const fixed=data.plans.filter(p=>p.programId===RUNNA_PLAN_ID&&!p.cancelled&&p.date===key),extras=data.extraWorkouts.filter(p=>p.date===key),runs=data.runs.filter(r=>dateKey(r.date)===key);
+      const hasPlan=fixed.length+extras.length>0,completed=fixed.some(p=>p.completed)||extras.some(p=>p.completed);
+      const btn=document.createElement('button');btn.type='button';btn.className='calendar-day'+(key===selectedCalendarDate?' selected':'')+(key===today?' today':'');
+      btn.setAttribute('aria-label',`${key}${hasPlan?' · workout planned':''}${runs.length?' · run recorded':''}`);
+      const dots=[];if(hasPlan)dots.push(completed?'completed':'planned');if(runs.length)dots.push('run');
+      btn.innerHTML=`<span>${day}</span><span class="day-dots">${dots.map(kind=>`<i class="day-dot ${kind}"></i>`).join('')}</span>`;
+      btn.addEventListener('click',()=>{selectedCalendarDate=key;selectedCalendarWorkoutId=null;renderCalendar();});grid.appendChild(btn);
+    }
+    const trailing=(7-((offset+daysInMonth)%7))%7;
+    for(let i=0;i<trailing;i++){const blank=document.createElement('div');blank.className='calendar-day empty';blank.setAttribute('aria-hidden','true');grid.appendChild(blank);}
+
+    const selected=localDateFromKey(selectedCalendarDate),week=weekStart(selected),weekEnd=new Date(week.getTime()+7*86400000);
+    const lastDay=new Date(weekEnd.getTime()-86400000);
+    $('calendarWeekRange').textContent=`${week.toLocaleDateString('en-AU',{day:'numeric',month:'short'})} – ${lastDay.toLocaleDateString('en-AU',{day:'numeric',month:'short'})}`;
+    const list=$('calendarWeekPlan');list.innerHTML='';
+    const weekdays=['MON','TUE','WED','THU','FRI','SAT','SUN'];let workoutRows=0;
+    for(let i=0;i<7;i++){
+      const d=new Date(week.getTime()+i*86400000),key=dateKey(d);
+      const fixed=data.plans.filter(p=>p.programId===RUNNA_PLAN_ID&&!p.cancelled&&p.date===key),extras=data.extraWorkouts.filter(p=>p.date===key);
+      const sessions=[...fixed,...extras];
+      if(!sessions.length)continue;
+      workoutRows++;
+      const row=document.createElement('div');row.className='calendar-week-row'+(key===selectedCalendarDate?' selected':'')+(key===today?' today':'');
+      const day=document.createElement('div');day.className='calendar-week-date';day.innerHTML=`<span>${weekdays[i]}</span><strong>${d.getDate()}</strong>`;
+      const body=document.createElement('div');body.className='calendar-week-body';
+      sessions.forEach(p=>{
+        const workout=document.createElement('button');workout.type='button';workout.className='calendar-week-workout'+(selectedCalendarWorkoutId===p.id?' selected':'');
+        workout.setAttribute('aria-label',`View ${p.type||p.title} dosage`);
+        const name=document.createElement('span');name.className='calendar-week-workout-name';name.textContent=p.type||p.title||'Workout';
+        const status=document.createElement('span');status.className='calendar-week-workout-status'+(p.completed?' completed':'');status.setAttribute('aria-label',p.completed?'Completed':'Scheduled');
+        const chevron=document.createElement('span');chevron.className='calendar-week-workout-chevron';chevron.textContent='›';
+        workout.append(name,status,chevron);
+        workout.addEventListener('click',()=>{
+          selectedCalendarDate=key;selectedCalendarWorkoutId=p.id;
+          if(d.getMonth()!==calendarCursor.getMonth()||d.getFullYear()!==calendarCursor.getFullYear())calendarCursor=new Date(d.getFullYear(),d.getMonth(),1);
+          renderCalendar();$('selectedDayPanel').scrollIntoView({behavior:'smooth',block:'nearest'});
+        });
+        body.appendChild(workout);
+      });
+      row.append(day,body);list.appendChild(row);
+    }
+    if(!workoutRows){const empty=document.createElement('div');empty.className='empty calendar-week-empty';empty.textContent='No workouts scheduled this week';list.appendChild(empty);}
+    renderSelectedDayDetails();
+  }
+
+  function renderAnalysis(){
+    const now=new Date(), since=new Date(now.getTime()-28*86400000), recent=data.runs.filter(r=>new Date(r.date)>=since);
+    const km=recent.reduce((a,r)=>a+r.distanceKm,0),sec=recent.reduce((a,r)=>a+r.elapsed,0);
+    $('analysisRuns').textContent=recent.length;$('analysisKm').textContent=km.toFixed(1)+' km';$('analysisPace').textContent=km?formatPace(sec/km):'--:--';
+    $('analysisFrequency').textContent=(recent.length/4).toFixed(1)+' / wk';
+    const priorFrom=new Date(now.getTime()-56*86400000),prior=data.runs.filter(r=>new Date(r.date)>=priorFrom&&new Date(r.date)<since),priorKm=prior.reduce((a,r)=>a+r.distanceKm,0);
+    $('analysisVolumeChange').textContent=priorKm?`${((km-priorKm)/priorKm*100>=0?'+':'')}${((km-priorKm)/priorKm*100).toFixed(0)}%`: (km?'New':'--');
+    $('analysisPaceChange').textContent='Compare like-for-like workouts';
+    const today=dateKey(now),pastPlans=data.plans.filter(p=>p.programId===RUNNA_PLAN_ID&&!p.cancelled&&p.date<=today),done=pastPlans.filter(p=>p.completed).length;
+    $('analysisAdherence').textContent=pastPlans.length?`${Math.round(done/pastPlans.length*100)}%`:'--';
+    const last=[...data.runs].sort((a,b)=>new Date(b.date)-new Date(a.date))[0], highRpe=data.runs.find(r=>r.rpe>=8||/RPE\s*8/i.test(r.note||''));
+    let insight=`You have recorded ${data.runs.length} runs covering ${data.runs.reduce((a,r)=>a+r.distanceKm,0).toFixed(1)} km. Compare pace across similar workout types, routes and perceived effort. Average pace from different run-walk ratios should not be treated as a direct measure of fitness change.`;
+    if(highRpe)insight+=` A recent workout had an RPE of about 8/10 (${formatDate(highRpe.date)}), which is harder than expected for an Easy Run. Keep your next easy run conversational and monitor next-day fatigue or discomfort.`;
+    if(last){
+      insight+=` Your latest run was on ${formatDate(last.date)}: ${last.distanceKm.toFixed(2)} km at an average pace of ${formatPace(last.paceSec)}/km.`;
+      const linked=last.planId?findWorkoutById(last.planId):null;
+      if(linked){const diff=last.distanceKm-Number(linked.distance||0);insight+=` ${linked.programId?'Fixed-plan':'Extra-workout'} target distance: ${Number(linked.distance||0).toFixed(2)} km; GPS distance difference: ${diff>=0?'+':''}${diff.toFixed(2)} km. For timed sessions or workouts with walking warm-ups and cool-downs, GPS distance includes those sections and is not the same as running-only distance.`;}
+      if(last.rpe!=null)insight+=` RPE: ${last.rpe}/10.`;
+      if(last.note)insight+=` Notes: ${last.note}.`;
+    }
+    $('analysisInsights').textContent=insight;
+    const weeks=[];for(let i=3;i>=0;i--){const start=weekStart(new Date(now.getTime()-i*7*86400000)),end=new Date(start.getTime()+7*86400000);const val=data.runs.filter(r=>new Date(r.date)>=start&&new Date(r.date)<end).reduce((a,r)=>a+r.distanceKm,0);weeks.push({label:`${start.getMonth()+1}/${start.getDate()}`,km:val});}
+    const max=Math.max(1,...weeks.map(w=>w.km));$('weeklyChart').innerHTML=`<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:9px;align-items:end;height:132px">${weeks.map(w=>`<div style="display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:6px"><span style="font-size:10px;color:var(--text)">${w.km.toFixed(1)}</span><div style="width:100%;max-width:42px;height:${Math.max(4,w.km/max*82)}px;background:var(--lime);border-radius:7px 7px 3px 3px"></div><span style="font-size:9px;color:var(--muted)">${w.label}</span></div>`).join('')}</div>`;
+  }
+  function renderAll(){renderHistory();renderSummary();renderAnalysis();renderCalendar();renderHome();renderRunTypeSelector();renderLap();}
+  function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'});}
+  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+
+
+  $('nextLapBtn').addEventListener('click',()=>requestNextLap());
+  $('prevLapBtn').addEventListener('click',retreatLap);
+  $('cancelNextLapBtn').addEventListener('click',()=>$('nextLapConfirmDialog').close());
+  $('confirmNextLapBtn').addEventListener('click',()=>{
+    const dialog=$('nextLapConfirmDialog');
+    const fromStage=Number(dialog.dataset.fromStage);
+    if(!run||!running||paused||run.stageIndex!==fromStage){dialog.close();toast('The current lap has changed.');return;}
+    dialog.close();
+    advanceLap(true);
+  });
+  $('nextLapConfirmDialog').addEventListener('close',()=>{
+    if(running&&!paused)checkLapProgress();
+  });
+  bindLapSwipe();
+  $('runTypeEasy').addEventListener('click',()=>selectRunType('Easy Run'));
+  $('runTypeInterval').addEventListener('click',()=>selectRunType('Interval Training'));
+  $('startBtn').addEventListener('click',()=>{if(run||selectedRunPlanId){startRun();return;}openRunSetupDialog();});
+  $('homeStartBtn').addEventListener('click',()=>{const today=dateKey(new Date());const p=data.plans.find(x=>x.programId===RUNNA_PLAN_ID&&!x.cancelled&&x.date===today&&!x.completed)||data.extraWorkouts.find(x=>x.date===today&&!x.completed);if(p){openRunForPlan(p,true);}else{selectedRunType='Easy Run';selectedRunPlanId=null;renderRunTypeSelector();renderLap();showView('runView');}});
+  $('homeCalendarBtn').addEventListener('click',()=>{const now=new Date();calendarCursor=new Date(now.getFullYear(),now.getMonth(),1);selectedCalendarDate=dateKey(now);renderCalendar();showView('planView');});
+  function shiftCalendarMonth(delta){const selected=localDateFromKey(selectedCalendarDate),next=new Date(calendarCursor.getFullYear(),calendarCursor.getMonth()+delta,1),last=new Date(next.getFullYear(),next.getMonth()+1,0).getDate();selectedCalendarDate=dateKey(new Date(next.getFullYear(),next.getMonth(),Math.min(selected.getDate(),last)));selectedCalendarWorkoutId=null;calendarCursor=next;renderCalendar();}
+  $('calendarPrev').addEventListener('click',()=>shiftCalendarMonth(-1));
+  $('calendarNext').addEventListener('click',()=>shiftCalendarMonth(1));
+  $('calendarToday').addEventListener('click',()=>{
+    const now=new Date();
+    calendarCursor=new Date(now.getFullYear(),now.getMonth(),1);
+    selectedCalendarDate=dateKey(now);
+    selectedCalendarWorkoutId=null;
+    renderCalendar();
+    $('calendarToday').setAttribute('aria-label',`Today, ${now.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'})}`);
+  });
+  $('voiceEnabled').checked=!!data.settings.voiceEnabled;
+  $('voiceEnabled').addEventListener('change',e=>{data.settings.voiceEnabled=e.target.checked;saveData();if(!e.target.checked){voiceQueue.length=0;if('speechSynthesis' in window)window.speechSynthesis.cancel();voiceBusy=false;}toast(e.target.checked?'Voice guidance enabled':'Voice guidance disabled');});
+  $('voiceTestBtn').addEventListener('click',()=>{if(!('speechSynthesis' in window)){toast('Voice guidance is not supported in this browser.');return;}const msg='STRIDE voice check. Two kilometres completed. Total time: twelve minutes thirty-five seconds. Current pace: six minutes forty-five seconds per kilometre. Average pace: seven minutes two seconds per kilometre.';const was=data.settings.voiceEnabled;data.settings.voiceEnabled=true;speakEnglish(msg);data.settings.voiceEnabled=was;toast('Voice test played');});
+  $('copyAnalysisBtn').addEventListener('click',async()=>{const payload={generatedAt:new Date().toISOString(),fixedPlans:data.plans,extraWorkouts:data.extraWorkouts,runs:data.runs,question:'Analyse training volume, the relationship between pace and RPE, plan adherence and recovery. Provide progressive recommendations for the next training phase.'};const txt=JSON.stringify(payload,null,2);try{await navigator.clipboard.writeText(txt);toast('Training data copied');}catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('Training data copied');}});
+  $('openChatGPTBtn').addEventListener('click',()=>window.open('https://chatgpt.com/','_blank','noopener'));$('pauseBtn').addEventListener('click',pauseRun);$('completedRunDone').addEventListener('click',closeCompletedRun);
+  const holdFinishButton=$('holdFinishBtn');let holdFinishTimer=null,holdFinishTriggered=false;
+  function cancelFinishHold(){if(holdFinishTimer){clearTimeout(holdFinishTimer);holdFinishTimer=null;}if(!holdFinishTriggered)holdFinishButton.classList.remove('holding');holdFinishButton.setAttribute('aria-pressed','false');}
+  function beginFinishHold(event){if(!run||!paused||holdFinishTimer)return;if(event?.button!==undefined&&event.button!==0)return;event?.preventDefault?.();holdFinishTriggered=false;holdFinishButton.classList.add('holding');holdFinishButton.setAttribute('aria-pressed','true');holdFinishTimer=setTimeout(()=>{holdFinishTimer=null;holdFinishTriggered=true;holdFinishButton.classList.remove('holding');holdFinishButton.classList.add('triggered');finishRun().finally(()=>holdFinishButton.classList.remove('triggered'));},1100);}
+  holdFinishButton.addEventListener('pointerdown',beginFinishHold);holdFinishButton.addEventListener('pointerup',cancelFinishHold);holdFinishButton.addEventListener('pointercancel',cancelFinishHold);holdFinishButton.addEventListener('pointerleave',cancelFinishHold);holdFinishButton.addEventListener('contextmenu',e=>e.preventDefault());
+  holdFinishButton.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){if(!e.repeat)beginFinishHold(e);}});holdFinishButton.addEventListener('keyup',e=>{if(e.key==='Enter'||e.key===' ')cancelFinishHold();});
+  holdFinishButton.addEventListener('click',e=>{if(!holdFinishTriggered){e.preventDefault();toast('Keep holding to finish and save.');}holdFinishTriggered=false;});
+  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>showView(t.dataset.view)));
+  document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.go)));
+  $('planDate').value=dateKey(new Date());
+  let intervalModeValues={distance:{run:'400',rest:'200'},time:{run:'30:00',rest:'02:00'}};
+  let easyModeValues={distance:'3000',time:'30:00'};
+
+  // Apple-style numeric wheel pickers. Hidden inputs remain the single source of truth,
+  // so the existing workout creation and localStorage formats stay unchanged.
+  const WHEEL_ITEM_HEIGHT=34;
+  const WHEEL_NUMBER_CONFIG={
+    easyWarmup:{min:0,max:60,step:1,unit:'min'},
+    easyCooldown:{min:0,max:60,step:1,unit:'min'},
+    intervalRepeatCount:{min:1,max:50,step:1,unit:'rounds'},
+    intervalWarmup:{min:0,max:60,step:1,unit:'min'},
+    intervalCooldown:{min:0,max:60,step:1,unit:'min'}
+  };
+  function buildWheelColumn(parent,values,selectedIndex,formatValue,ariaLabel,onPick,unitLabel=''){
+    const wrap=document.createElement('div');wrap.className='wheel-column-wrap';
+    const column=document.createElement('div');column.className='wheel-column';column.setAttribute('role','listbox');column.setAttribute('aria-label',ariaLabel);column.tabIndex=0;
+    const options=[];
+    values.forEach((value,index)=>{
+      const option=document.createElement('div');option.className='wheel-option';option.setAttribute('role','option');option.setAttribute('aria-selected',index===selectedIndex?'true':'false');option.textContent=formatValue(value);option.dataset.index=String(index);
+      option.addEventListener('click',()=>selectIndex(index,true,true));
+      column.appendChild(option);options.push(option);
+    });
+    let activeIndex=-1;
+    function selectIndex(next,scroll,notify){
+      next=Math.max(0,Math.min(values.length-1,next));
+      const changed=next!==activeIndex;activeIndex=next;
+      options.forEach((option,index)=>{const selected=index===activeIndex;option.classList.toggle('selected',selected);option.setAttribute('aria-selected',selected?'true':'false');});
+      if(scroll){column.scrollTo({top:next*WHEEL_ITEM_HEIGHT,behavior:'auto'});}
+      if(notify&&changed)onPick(values[next]);
+    }
+    column.addEventListener('scroll',()=>{
+      const next=Math.max(0,Math.min(values.length-1,Math.round(column.scrollTop/WHEEL_ITEM_HEIGHT)));
+      if(next!==activeIndex)selectIndex(next,false,true);
+    },{passive:true});
+    column.addEventListener('keydown',event=>{
+      let next=activeIndex;
+      if(event.key==='ArrowDown')next+=1;
+      else if(event.key==='ArrowUp')next-=1;
+      else if(event.key==='PageDown')next+=5;
+      else if(event.key==='PageUp')next-=5;
+      else if(event.key==='Home')next=0;
+      else if(event.key==='End')next=values.length-1;
+      else return;
+      event.preventDefault();selectIndex(next,true,true);
+    });
+    wrap.appendChild(column);
+    if(unitLabel){const unit=document.createElement('span');unit.className='wheel-unit';unit.textContent=unitLabel;wrap.appendChild(unit);}
+    parent.appendChild(wrap);
+    selectIndex(selectedIndex,true,false);
+    return {setValue(value){const index=values.indexOf(value);if(index>=0)selectIndex(index,true,false);},column};
+  }
+  function renderParamWheel(inputId,kind){
+    const input=$(inputId),picker=document.querySelector(`[data-wheel-for="${inputId}"]`);
+    if(!input||!picker)return;
+    picker.replaceChildren();picker.dataset.wheelKind=kind;picker.classList.toggle('wheel-time',kind==='time');
+    if(kind==='time'){
+      const match=String(input.value||'').match(/^(\d{1,3}):([0-5]\d)$/);
+      const minutes=Math.max(0,Math.min(180,match?Number(match[1]):30));
+      const seconds=match?Number(match[2]):0;
+      const minuteValues=Array.from({length:181},(_,i)=>i),secondValues=Array.from({length:60},(_,i)=>i);
+      const update=(m,s)=>{input.value=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;};
+      let currentMinutes=minutes,currentSeconds=seconds;
+      buildWheelColumn(picker,minuteValues,minutes,v=>String(v).padStart(2,'0'),'Minutes',v=>{currentMinutes=v;update(currentMinutes,currentSeconds);},'min');
+      buildWheelColumn(picker,secondValues,seconds,v=>String(v).padStart(2,'0'),'Seconds',v=>{currentSeconds=v;update(currentMinutes,currentSeconds);},'sec');
+      update(minutes,seconds);
+      return;
+    }
+    let config;
+    if(kind==='distance')config={min:50,max:30000,step:50,unit:'m'};
+    else config=WHEEL_NUMBER_CONFIG[inputId]||{min:0,max:60,step:1,unit:''};
+    const values=[];for(let value=config.min;value<=config.max;value+=config.step)values.push(value);
+    let current=Number(input.value);
+    if(!Number.isFinite(current))current=config.min;
+    current=Math.max(config.min,Math.min(config.max,Math.round((current-config.min)/config.step)*config.step+config.min));
+    const selectedIndex=Math.max(0,values.indexOf(current));
+    input.value=String(values[selectedIndex]);
+    buildWheelColumn(picker,values,selectedIndex,v=>String(v),inputId==='intervalRepeatCount'?'Rounds':kind==='distance'?'Distance in metres':`${config.unit} value`,v=>{input.value=String(v);},kind==='distance'?'m':config.unit==='rounds'?'':config.unit);
+  }
+  function refreshWorkoutWheels(){
+    renderParamWheel('easyRunTarget',$('createRunMode').value==='time'?'time':'distance');
+    renderParamWheel('intervalRunTarget',$('intervalRunMode').value==='time'?'time':'distance');
+    renderParamWheel('intervalRestTarget',$('intervalRunMode').value==='time'?'time':'distance');
+    ['easyWarmup','easyCooldown','intervalRepeatCount','intervalWarmup','intervalCooldown'].forEach(id=>renderParamWheel(id,'number'));
+  }
+  refreshWorkoutWheels();
+  function setCreatePlanType(type){
+    $('planType').value=type;
+    document.querySelectorAll('.plan-type-choice').forEach(b=>b.classList.toggle('active',b.dataset.planType===type));
+    $('easyRunFields').hidden=type!=='Easy Run';$('intervalFields').hidden=type!=='Interval Training';
+    // Rebuild after the selected section becomes visible so its wheels can scroll to the current values.
+    refreshWorkoutWheels();
+  }
+  function setCreateRunMode(mode){
+    const next=mode==='time'?'time':'distance';
+    const current=$('createRunMode').value;
+    if(current==='time') easyModeValues.time=$('easyRunTarget').value;
+    else easyModeValues.distance=$('easyRunTarget').value;
+    const oldIntMode=$('intervalRunMode').value;
+    if(oldIntMode==='time') intervalModeValues.time={run:$('intervalRunTarget').value,rest:$('intervalRestTarget').value};
+    else intervalModeValues.distance={run:$('intervalRunTarget').value,rest:$('intervalRestTarget').value};
+    $('createRunMode').value=next;$('intervalRunMode').value=next;
+    document.querySelectorAll('[data-run-mode]').forEach(b=>b.classList.toggle('active',b.dataset.runMode===next));
+    $('easyRunTargetLabel').textContent=next==='time'?'Run Time (mm:ss)':'Run Distance (m)';
+    $('intervalRunTargetLabel').textContent=next==='time'?'Run Time (mm:ss)':'Run Distance (m)';
+    $('intervalRestTargetLabel').textContent=next==='time'?'Rest Time (mm:ss)':'Rest Distance (m)';
+    $('easyRunTarget').inputMode=next==='time'?'text':'decimal';
+    $('intervalRunTarget').inputMode=next==='time'?'text':'decimal';
+    $('intervalRestTarget').inputMode=next==='time'?'text':'decimal';
+    $('easyRunTarget').placeholder=next==='time'?'30:00':'3000';
+    $('intervalRunTarget').placeholder=next==='time'?'30:00':'400';
+    $('intervalRestTarget').placeholder=next==='time'?'02:00':'200';
+    $('easyRunTarget').value=easyModeValues[next];
+    $('intervalRunTarget').value=intervalModeValues[next].run;
+    $('intervalRestTarget').value=intervalModeValues[next].rest;
+    renderParamWheel('easyRunTarget',next);
+    renderParamWheel('intervalRunTarget',next);
+    renderParamWheel('intervalRestTarget',next);
+  }
+  document.querySelectorAll('.plan-type-choice').forEach(b=>b.addEventListener('click',()=>setCreatePlanType(b.dataset.planType)));
+  document.querySelectorAll('[data-run-mode]').forEach(b=>b.addEventListener('click',()=>setCreateRunMode(b.dataset.runMode)));
+  function openRunSetupDialog(){
+    $('runCompletePanel').hidden=true;$('runHero').hidden=false;
+    $('planDate').value=dateKey(new Date());$('planNotes').value='';
+    $('createDialogTitle').textContent=`${selectedRunType} Setup`;
+    $('createPlanSubmit').textContent='Save & Start Run';
+    setCreatePlanType(selectedRunType);
+    setCreateRunMode($('createRunMode').value||'distance');
+    $('createPlanDialog').showModal();
+    // A hidden dialog has no scrollable layout; position all wheels after it is displayed.
+    refreshWorkoutWheels();
+  }
+  $('closeCreatePlan').addEventListener('click',()=>$('createPlanDialog').close());
+  $('cancelCreatePlan').addEventListener('click',()=>$('createPlanDialog').close());
+  setCreatePlanType('Easy Run');setCreateRunMode('distance');
+  $('planForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const type=$('planType').value,date=$('planDate').value,notes=$('planNotes').value.trim(),mode=$('createRunMode').value;
+    if(!date){toast('Choose a workout date.');return;}
+    let distance=0,customStages=[];
+    if(type==='Easy Run'){
+      const runTarget=mode==='time'?parseMmSs($('easyRunTarget').value):Number($('easyRunTarget').value);
+      if(!(runTarget>0&&Number.isFinite(runTarget))){toast(mode==='time'?'Enter Run Time as mm:ss, for example 30:00.':'Enter a valid Run Distance in metres.');return;}
+      const warm=Math.max(0,Math.min(60,Number($('easyWarmup').value)||0));
+      const cool=Math.max(0,Math.min(60,Number($('easyCooldown').value)||0));
+      if(warm)customStages.push({name:'Warm-up',kind:'time',target:warm*60,detail:`${warm}-minute warm-up`,cue:`Start a ${warm}-minute warm-up.`});
+      customStages.push({name:'Easy Run',kind:mode==='time'?'time':'distance',target:runTarget,detail:mode==='time'?`Easy Run ${formatClock(runTarget)}`:`Easy Run ${runTarget>=1000?(runTarget/1000).toFixed(2)+' km':runTarget+' m'}`,cue:'Start an easy run at a comfortable, conversational effort.'});
+      if(cool)customStages.push({name:'Cool-down',kind:'time',target:cool*60,detail:`${cool}-minute cool-down`,cue:`Start a ${cool}-minute walking cool-down.`});
+      distance=mode==='distance'?runTarget/1000:0;
+      easyModeValues[mode]=$('easyRunTarget').value;
+    } else {
+      const rounds=Number($('intervalRepeatCount').value);
+      const runTarget=mode==='time'?parseMmSs($('intervalRunTarget').value):Number($('intervalRunTarget').value);
+      const restTarget=mode==='time'?parseMmSs($('intervalRestTarget').value):Number($('intervalRestTarget').value);
+      if(!(runTarget>0&&restTarget>0&&Number.isFinite(runTarget)&&Number.isFinite(restTarget))){toast(mode==='time'?'Enter Run / Rest times as mm:ss, for example 30:00 and 02:00.':'Enter valid Run / Rest distances in metres.');return;}
+      if(!Number.isInteger(rounds)||rounds<1||rounds>50){toast('Rounds must be a whole number from 1 to 50.');return;}
+      const warm=Math.max(0,Math.min(60,Number($('intervalWarmup').value)||0));
+      const cool=Math.max(0,Math.min(60,Number($('intervalCooldown').value)||0));
+      const preset={runMode:mode,rounds,runTargetMetres:mode==='distance'?runTarget:0,restTargetMetres:mode==='distance'?restTarget:0,runTargetSeconds:mode==='time'?runTarget:0,restTargetSeconds:mode==='time'?restTarget:0,warmupMinutes:warm,cooldownMinutes:cool};
+      customStages=makeIntervalStages(preset);
+      distance=mode==='distance'?(runTarget*rounds/1000):0;
+      data.settings.intervalDefaults=preset;
+      intervalModeValues[mode]={run:$('intervalRunTarget').value,rest:$('intervalRestTarget').value};
+    }
+    const created={id:uid(),title:type,date,type,runMode:mode,distance,notes,completed:false,customStages,source:'Run page extra workout',createdAt:new Date().toISOString()};
+    data.extraWorkouts.push(created);saveData();$('createPlanDialog').close();
+    $('planForm').reset();$('planDate').value=dateKey(new Date());$('planNotes').value='';
+    $('easyRunTarget').value='3000';$('easyWarmup').value='0';$('easyCooldown').value='0';$('intervalRepeatCount').value='5';$('intervalWarmup').value='0';$('intervalCooldown').value='0';
+    easyModeValues={distance:'3000',time:'30:00'};intervalModeValues={distance:{run:'400',rest:'200'},time:{run:'30:00',rest:'02:00'}};
+    setCreateRunMode('distance');refreshWorkoutWheels();setCreatePlanType(selectedRunType);
+    selectRunType(created.type,created.id);renderAll();showView('runView');toast(`${created.title} added. Get ready to run.`);startRun();
+  });
+  $('manualAddBtn').addEventListener('click',()=>{
+    const now=new Date();
+    $('manualDate').value=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,16);
+    $('manualDistance').value='';$('manualTime').value='';$('manualNote').value='';
+    if(!$('manualDialog').open)$('manualDialog').showModal();
+  });
+  $('manualCancelBtn').addEventListener('click',()=>{if($('manualDialog').open)$('manualDialog').close('cancel');});
+  $('manualForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const dateValue=$('manualDate').value,km=Number($('manualDistance').value),mins=Number($('manualTime').value);
+    const date=dateValue?new Date(dateValue):null;
+    if(!dateValue||!date||Number.isNaN(date.getTime())){toast('Choose a valid date and time.');$('manualDate').focus();return;}
+    if(!(Number.isFinite(km)&&km>0&&km<=300)){toast('Enter a distance between 0.01 and 300 km.');$('manualDistance').focus();return;}
+    if(!(Number.isFinite(mins)&&mins>0&&mins<=2000)){toast('Enter a duration greater than 0 and no more than 2,000 minutes.');$('manualTime').focus();return;}
+    const elapsed=Math.round(mins*60);
+    data.runs.unshift({id:uid(),date:date.toISOString(),distanceKm:km,elapsed,paceSec:Math.round(elapsed/km),maxSpeed:0,planTitle:'Manual Run',planId:null,note:$('manualNote').value.trim(),source:'Manual'});
+    saveData();if($('manualDialog').open)$('manualDialog').close('saved');$('manualForm').reset();renderAll();toast('Manual run saved');
+  });
+  $('exportBtn').addEventListener('click',()=>{
+    const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),...data},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='stride-running-backup.json';a.click();URL.revokeObjectURL(url);toast('JSON backup exported');
+  });
+  document.addEventListener('visibilitychange',()=>{
+    if(document.visibilityState==='hidden'){syncElapsed();persistActiveRun(true);return;}
+    if(run&&running&&!paused){syncElapsed();updateMetrics();persistActiveRun();}
+  });
+  window.addEventListener('pagehide',()=>{syncElapsed();persistActiveRun(true);});
+  window.addEventListener('pageshow',()=>{if(run&&running&&!paused){syncElapsed();updateMetrics();}});
+  if(run){const linked=run.planId?findWorkoutById(run.planId):null;selectedRunType=linked?.type||(/interval/i.test(run.planTitle||'')?'Interval Training':'Easy Run');selectedRunPlanId=run.planId||null;}else{selectedRunPlanId=null;}
+  renderAll();resetMetrics();showView('homeView');
+  const backgroundNotice=$('backgroundNotice');
+  if(backgroundNotice){
+    backgroundNotice.hidden=false;
+    backgroundNotice.querySelector('div').textContent='Keep Safari open and the screen awake while running. iOS may pause GPS when the page is locked or sent to the background.';
+  }
+  if(run){paused=true;running=false;run.activeSince=null;$('startBtn').textContent='Resume Run';$('startBtn').disabled=false;renderRunTypeSelector();updateMetrics();renderLap();toast('Unfinished run restored. Tap Resume to restart GPS.');}
+  if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+})();</script>
+</body>
+</html>
