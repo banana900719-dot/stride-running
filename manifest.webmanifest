@@ -1,0 +1,11 @@
+{
+  "name": "STRIDE Running",
+  "short_name": "STRIDE",
+  "description": "Guided running workouts and training progress",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101411",
+  "theme_color": "#101411",
+  "lang": "zh-Hant"
+}
