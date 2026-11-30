@@ -1331,7 +1331,7 @@
   }
   const ACTIVE_RUN_KEY='stride-active-run-v1';
   let watchId = null, timerId = null, running = false, paused = false;
-  let finishingRun=false, lastActivePersistAt=0;
+  let finishingRun=false, lastActivePersistAt=0, resumingRun=false, backgroundPausedRun=false;
   function loadActiveRun(){
     try{const raw=localStorage.getItem(ACTIVE_RUN_KEY);if(!raw)return null;const saved=JSON.parse(raw);if(!saved||!saved.run||!Array.isArray(saved.run.points)||!Array.isArray(saved.run.stages))return null;saved.run.activeSince=null;return saved.run;}catch(e){return null;}
   }
@@ -1349,7 +1349,36 @@
     if(delta>0){run.elapsed+=delta;run.activeSince+=delta*1000;persistActiveRun();}
   }
   async function stopWatch(){
-    if(watchId!==null && navigator.geolocation){navigator.geolocation.clearWatch(watchId);watchId=null;}
+    if(watchId!==null && navigator.geolocation){try{navigator.geolocation.clearWatch(watchId);}catch(e){console.warn('Unable to clear GPS watch',e);}watchId=null;}
+  }
+  function startRunTimer(){
+    if(timerId===null)timerId=setInterval(()=>{if(running&&!paused){syncElapsed();updateMetrics();}},1000);
+  }
+  function stopRunTimer(){
+    if(timerId!==null){clearInterval(timerId);timerId=null;}
+  }
+  function setBackgroundNotice(message){
+    const notice=$('backgroundNotice');
+    if(notice){notice.hidden=false;const copy=notice.querySelector('div');if(copy)copy.textContent=message;}
+  }
+  function pauseRunForBackground(reason='background'){
+    if(!run)return;
+    if(running&&!paused){
+      syncElapsed();running=false;paused=true;run.activeSince=null;backgroundPausedRun=true;
+      stopRunTimer();void stopWatch();setGps('Paused · tap Resume','');
+      setBackgroundNotice('Run paused because STRIDE went into the background. Tap Resume to restart GPS tracking.');
+      renderRunControls();updateMetrics();
+    }
+    persistActiveRun(true);
+  }
+  function handleRunForeground(){
+    if(!run)return;
+    // Never assume an iOS Safari geolocation watch survived suspension or a BFCache restore.
+    if(running&&!paused)pauseRunForBackground('foreground-recovery');
+    else{
+      setGps('Paused · tap Resume','');renderRunControls();updateMetrics();
+      if(backgroundPausedRun)setBackgroundNotice('Run paused because STRIDE went into the background. Tap Resume to restart GPS tracking.');
+    }
   }
   let calendarCursor = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
   let selectedCalendarDate = dateKey(new Date());
@@ -1464,13 +1493,32 @@
     run.lastFixTime=point.t;
     updateMetrics();
   }
-  function onGeoError(err){ let msg='GPS signal lost'; if(err.code===1)msg='Location access denied. Allow location access in your browser settings.'; else if(err.code===2)msg='Unable to get a GPS signal'; else if(err.code===3)msg='GPS timed out. Move outdoors and try again.'; setGps(msg,'bad'); toast(msg); }
+  function onGeoError(err){
+    let msg='GPS signal lost';
+    if(err.code===1)msg='Location access denied. Allow location access in your browser settings.';
+    else if(err.code===2)msg='Unable to get a GPS signal. Move outdoors; pause and resume to retry.';
+    else if(err.code===3)msg='GPS timed out. If the signal does not recover, pause and resume to retry.';
+    setGps(msg,'bad');setBackgroundNotice(msg);toast(msg);
+    // Permission denial is terminal for this watch. Pause cleanly so elapsed time cannot drift.
+    if(err.code===1&&run&&running&&!paused){
+      syncElapsed();running=false;paused=true;run.activeSince=null;stopRunTimer();void stopWatch();
+      renderRunControls();updateMetrics();persistActiveRun(true);
+    }
+  }
   async function startWatch(){
-    if(!window.isSecureContext){ toast('GPS requires an HTTPS connection'); setGps('HTTPS required for location','bad'); return false; }
-    if(!('geolocation' in navigator)){ toast('This browser does not support GPS location.'); return false; }
+    if(!window.isSecureContext){toast('GPS requires an HTTPS connection');setGps('HTTPS required for location','bad');return false;}
+    if(!('geolocation' in navigator)){toast('This browser does not support GPS location.');return false;}
+    // Replace stale watches after iOS Safari suspends or restores a page.
+    await stopWatch();
     setGps('Acquiring GPS…');
-    watchId=navigator.geolocation.watchPosition(onPosition,onGeoError,{enableHighAccuracy:true,maximumAge:1000,timeout:20000});
-    return true;
+    try{
+      const nextWatchId=navigator.geolocation.watchPosition(onPosition,onGeoError,{enableHighAccuracy:true,maximumAge:1000,timeout:20000});
+      if(nextWatchId===null||nextWatchId===undefined){setGps('Unable to restart GPS. Tap Resume to retry.','bad');return false;}
+      watchId=nextWatchId;return true;
+    }catch(error){
+      watchId=null;const message=error?.message||'Unable to restart GPS. Check location permission and try again.';
+      setGps(message,'bad');setBackgroundNotice(message);toast(message);return false;
+    }
   }
   let selectedRunType='Easy Run';
   let selectedRunPlanId=null;
@@ -1623,7 +1671,7 @@
   function checkLapProgress(){if(!run?.stages?.length||!running||paused)return;if($('nextLapConfirmDialog')?.open){renderLap();return;}const st=run.stages[run.stageIndex];const done=st.kind==='time'?(run.elapsed-(run.stageStartElapsed||0))>=st.target:(run.distance-(run.stageStartDistance||0))>=st.target;if(done)advanceLap();else renderLap();}
 
   async function startRun(){
-    if(running) return;
+    if(running||resumingRun) return;
     const newlyPrepared=!run;
     if(!run){
       const plan=selectedRunPlanId?findWorkoutById(selectedRunPlanId):null;
@@ -1638,15 +1686,27 @@
       return;
     }
     pendingDirectRunDraft=null;
-    running=true;paused=false;run.activeSince=Date.now();renderRunTypeSelector();
-    if(timerId===null)timerId=setInterval(()=>{if(running&&!paused){syncElapsed();updateMetrics();}},1000);
+    running=true;paused=false;backgroundPausedRun=false;run.activeSince=Date.now();renderRunTypeSelector();
+    startRunTimer();setBackgroundNotice('Keep Safari open and the screen awake while running. iOS may pause GPS when the page is locked or sent to the background.');
     renderLap();persistActiveRun(true);if(run.stageIndex===0&&run.elapsed===0&&run.stages.length)speakEnglish(stageVoiceCue(run.stages[0]));toast('Run started. Have a great run!');
   }
   async function pauseRun(){
-    if(!run||!running)return;
-    if(!paused){syncElapsed();paused=true;run.activeSince=null;await stopWatch();setGps('Paused','');toast('Paused');}
-    else {if(!await startWatch())return;paused=false;run.activeSince=Date.now();toast('Resumed');}
-    renderRunControls();updateMetrics();persistActiveRun(true);
+    if(!run||resumingRun)return;
+    if(running&&!paused){
+      syncElapsed();running=false;paused=true;run.activeSince=null;await stopWatch();stopRunTimer();
+      setGps('Paused','');setBackgroundNotice('Run paused. Tap Resume when you are ready to continue.');toast('Paused');
+    }else{
+      // Restored sessions and backgrounded sessions are paused with running=false.
+      resumingRun=true;
+      try{
+        if(!await startWatch())return;
+        running=true;paused=false;backgroundPausedRun=false;run.activeSince=Date.now();
+        startRunTimer();setGps('Acquiring GPS…');
+        setBackgroundNotice('Keep Safari open and the screen awake while running. iOS may pause GPS when the page is locked or sent to the background.');
+        toast('Resumed');
+      }finally{resumingRun=false;}
+    }
+    renderRunControls();updateMetrics();renderLap();persistActiveRun(true);
   }
   let completedRouteMapInstance=null;
   let mapLibreLoadPromise=null;
@@ -1769,7 +1829,7 @@
     syncElapsed();finishingRun=true;running=false;paused=true;run.activeSince=null;persistActiveRun(true);
     if('speechSynthesis' in window) window.speechSynthesis.cancel();
     voiceQueue.length=0;voiceBusy=false;
-    await stopWatch();clearInterval(timerId);timerId=null;
+    await stopWatch();stopRunTimer();
     const isShort=run.distance<30||run.elapsed<10;
     if(isShort){
       const keep=await askShortRunDecision();
@@ -2568,19 +2628,21 @@
     const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),...data},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='stride-running-backup.json';a.click();URL.revokeObjectURL(url);toast('JSON backup exported');
   });
   document.addEventListener('visibilitychange',()=>{
-    if(document.visibilityState==='hidden'){syncElapsed();persistActiveRun(true);return;}
-    if(run&&running&&!paused){syncElapsed();updateMetrics();persistActiveRun();}
+    if(document.visibilityState==='hidden'){pauseRunForBackground('visibilitychange');return;}
+    handleRunForeground();
   });
-  window.addEventListener('pagehide',()=>{syncElapsed();persistActiveRun(true);});
-  window.addEventListener('pageshow',()=>{if(run&&running&&!paused){syncElapsed();updateMetrics();}});
+  window.addEventListener('pagehide',()=>pauseRunForBackground('pagehide'));
+  window.addEventListener('pageshow',()=>handleRunForeground());
+  document.addEventListener('freeze',()=>pauseRunForBackground('freeze'));
+  document.addEventListener('resume',()=>handleRunForeground());
   if(run){const linked=run.planId?findWorkoutById(run.planId):null;selectedRunType=linked?.type||(/interval/i.test(run.planTitle||'')?'Interval Training':'Easy Run');selectedRunPlanId=run.planId||null;}else{selectedRunPlanId=null;}
   renderAll();resetMetrics();showView('homeView');
   const backgroundNotice=$('backgroundNotice');
   if(backgroundNotice){
     backgroundNotice.hidden=false;
-    backgroundNotice.querySelector('div').textContent='Keep Safari open and the screen awake while running. iOS may pause GPS when the page is locked or sent to the background.';
+    backgroundNotice.querySelector('div').textContent='Keep Safari open and the screen awake while running. If you leave STRIDE, the run will pause and can be resumed when you return.';
   }
-  if(run){paused=true;running=false;run.activeSince=null;renderRunTypeSelector();updateMetrics();renderLap();showView('runView');toast('Unfinished run restored. Tap Resume to restart GPS.');}
+  if(run){paused=true;running=false;run.activeSince=null;backgroundPausedRun=true;stopRunTimer();void stopWatch();renderRunTypeSelector();updateMetrics();renderLap();setGps('Paused · tap Resume','');setBackgroundNotice('Unfinished run restored. Tap Resume to restart GPS tracking.');showView('runView');toast('Unfinished run restored. Tap Resume to continue.');}
   if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
 })();
 </script>
