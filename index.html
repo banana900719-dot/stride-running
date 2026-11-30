@@ -655,6 +655,153 @@
     @media(prefers-reduced-motion:reduce){.swipe-content{transition:none!important}}
 
 
+  
+    /* V7.13 — keep run setup in modal sheets and make the live run screen distraction-free. */
+    .run-page-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+    .run-page-heading .page-title{margin:0}
+    .run-exit-btn{min-height:44px;min-width:76px;padding:0 13px;border:1px solid var(--line);border-radius:13px;background:var(--panel);color:var(--text);font-size:13px;font-weight:750}
+    body.run-view-open .tabs{display:none!important}
+    body.run-view-open{padding-bottom:env(safe-area-inset-bottom)!important}
+    body.run-view-open .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+    .run-active .run-page-heading{margin-bottom:14px}
+    .run-active .run-exit-btn{display:none}
+    .planned-start-dialog,.short-run-dialog{width:min(100% - 28px,460px);max-width:460px;max-height:min(88dvh,720px);margin:auto;border:1px solid var(--line);border-radius:24px;background:#111316;color:var(--text);padding:22px;box-shadow:0 24px 80px rgba(0,0,0,.55)}
+    .planned-start-dialog::backdrop,.short-run-dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(7px)}
+    .planned-start-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+    .planned-start-head h2,.short-run-dialog h2{font-size:21px;line-height:1.2;letter-spacing:-.035em;margin:6px 0 0}
+    .planned-start-meta{font-size:12px;line-height:1.5;color:var(--muted);margin:8px 0 0}
+    .planned-start-stages{display:flex;flex-direction:column;gap:7px;margin-top:18px;max-height:48dvh;overflow:auto}
+    .planned-stage-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;border:1px solid var(--line);background:#191c20;border-radius:13px}
+    .planned-stage-main{min-width:0}.planned-stage-name{font-size:12px;font-weight:800}.planned-stage-detail{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.4}.planned-stage-value{font-size:12px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .planned-start-actions,.short-run-actions{display:grid;grid-template-columns:1fr 1.35fr;gap:9px;margin-top:18px}
+    .planned-start-actions .btn,.short-run-actions .btn{min-height:50px}
+    .short-run-dialog{text-align:center;padding:25px 22px 22px}
+    .short-run-symbol{width:42px;height:42px;display:grid;place-items:center;margin:0 auto 12px;border-radius:50%;background:rgba(255,159,10,.15);color:#ffb340;font-size:23px;font-weight:850}
+    .short-run-dialog .setup-eyebrow{color:#ffb340}
+    .short-run-dialog p{font-size:13px;line-height:1.6;color:var(--muted);margin:12px 0 0}
+    .short-run-actions{grid-template-columns:1fr 1fr}
+    .btn-danger{background:#ff453a;border:1px solid #ff453a;color:white;font-weight:800}
+    .btn-danger:active{background:#d92d25}
+    @media(max-width:380px){.planned-start-dialog,.short-run-dialog{width:100%;margin:auto auto 0;border-radius:24px 24px 0 0;padding:19px}.planned-start-stages{max-height:42dvh}}
+    @media(prefers-reduced-motion:reduce){.run-exit-btn{transition:none!important}}
+
+    /* V7.14 — three-destination navigation and independent personal dosage programs. */
+    .tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+    .calendar-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+    .calendar-title-row .page-title{margin:0}
+    .calendar-build-program{min-height:44px;padding:0 13px;font-size:12px;white-space:nowrap}
+    .my-programs-section{margin:10px 0 16px}
+    .my-programs-section>.section-head{margin:0 2px 9px}
+    .my-programs-list{display:flex;flex-direction:column;gap:9px}
+    .program-card{display:flex;align-items:center;gap:10px;padding:13px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+    .program-card-main{flex:1;min-width:0}
+    .program-card-name{font-size:13px;font-weight:800;overflow-wrap:anywhere}
+    .program-card-meta{font-size:10px;color:var(--muted);line-height:1.5;margin-top:4px}
+    .program-card-actions{display:flex;gap:6px;align-items:center}
+    .program-card-actions button{min-width:44px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text);font-size:11px;font-weight:750}
+    .program-card-actions .program-delete{color:var(--red)}
+    .program-progress-track{height:4px;border-radius:8px;background:#2c2c2e;overflow:hidden;margin-top:8px}
+    .program-progress-track span{display:block;height:100%;background:var(--accent);border-radius:8px}
+    .home-program-today{display:flex;flex-direction:column;gap:8px}
+    .program-schedule-fields{margin:0 0 14px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+    .program-schedule-fields[hidden]{display:none!important}
+    .program-schedule-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .program-schedule-fields .field label{display:block;color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:750;margin-bottom:7px}
+    .program-schedule-fields .field input,.program-schedule-fields .field select{width:100%;min-width:0;min-height:46px;padding:0 11px;background:var(--panel2);border:1px solid var(--line);border-radius:11px;color:var(--text);font-size:14px}
+    .program-repeat-toggle{display:flex;align-items:center;gap:10px;margin-top:13px;padding:10px 2px;cursor:pointer}
+    .program-repeat-toggle input{width:20px;height:20px;accent-color:var(--accent)}
+    .program-repeat-toggle strong{display:block;font-size:12px}
+    .program-repeat-toggle small{display:block;font-size:10px;color:var(--muted);margin-top:3px}
+    .program-repeat-options{border-top:1px solid var(--line);padding-top:12px;margin-top:3px}
+    .program-repeat-options[hidden]{display:none!important}
+    .program-day-picks{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:8px}
+    .program-day-picks label{min-width:0}
+    .program-day-picks input{position:absolute;opacity:0;pointer-events:none}
+    .program-day-picks span{display:grid;place-items:center;min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--muted);font-size:10px;font-weight:750}
+    .program-day-picks input:checked+span{background:rgba(255,122,61,.16);border-color:var(--accent);color:var(--accent)}
+    .program-day-picks input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+    .program-weeks-field{margin-top:12px;max-width:200px}
+    .program-start-btn{min-height:44px;padding:0 12px;border:1px solid var(--accent);border-radius:10px;background:rgba(255,122,61,.12);color:var(--accent);font-size:11px;font-weight:800;white-space:nowrap}
+    .selected-day-card-head .program-start-btn{margin-left:auto}
+    .start-running-btn{border-color:rgba(255,122,61,.45)!important;color:var(--accent)!important;background:rgba(255,122,61,.10)!important}
+    @media(max-width:380px){.calendar-title-row{align-items:flex-start}.calendar-build-program{font-size:11px;padding:0 10px}.program-card{gap:7px;padding:11px}.program-card-actions{gap:4px}.program-card-actions button{padding:0 8px}.program-day-picks{gap:3px}.program-day-picks span{font-size:9px;min-height:38px}.program-schedule-grid{grid-template-columns:1fr}}
+
+  
+    /* V7.15 — one Start Running hub for one-off workouts and longer programs. */
+    .home-today-actions{grid-template-columns:1fr!important}
+    .home-start-running-section{margin:15px 0 0;padding:0}
+    .start-running-hub-btn{min-height:58px!important;border-radius:18px!important;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px!important;font-weight:850;box-shadow:0 8px 24px rgba(255,122,61,.16)}
+    .start-running-plus{font-size:23px;font-weight:500;line-height:1}
+    .start-running-arrow{font-size:24px;font-weight:450;line-height:1;margin-left:2px}
+    .run-choice-dialog{width:min(92vw,470px);max-width:470px;max-height:min(86dvh,720px);margin:auto;padding:23px;border:1px solid var(--line);border-radius:26px;background:#12161C;color:var(--text);box-shadow:0 24px 80px rgba(0,0,0,.58)}
+    .run-choice-dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(7px)}
+    .run-choice-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
+    .run-choice-head h2{font-size:22px;line-height:1.18;letter-spacing:-.04em;margin:7px 0 0}
+    .run-choice-head p{font-size:12px;line-height:1.5;color:var(--muted);margin:8px 0 0}
+    .run-choice-options{display:flex;flex-direction:column;gap:9px}
+    .run-choice-card,.run-choice-program{width:100%;min-height:82px;display:flex;align-items:center;gap:13px;padding:13px;border:1px solid var(--line);border-radius:17px;background:var(--panel);color:var(--text);text-align:left;cursor:pointer;touch-action:manipulation}
+    .run-choice-card:active,.run-choice-program:active{background:var(--panel2);transform:scale(.99)}
+    .run-choice-icon,.run-choice-program-icon{width:46px;height:46px;min-width:46px;display:grid;place-items:center;border-radius:14px;background:var(--panel2);font-size:25px;font-weight:800}
+    .run-choice-icon-orange{color:var(--accent);background:rgba(255,122,61,.12)}
+    .run-choice-icon-blue{color:var(--map-accent,#69B7E3);background:rgba(105,183,227,.12)}
+    .run-choice-program-icon{color:var(--success,#42C58A);background:rgba(66,197,138,.12)}
+    .run-choice-copy{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0}
+    .run-choice-copy strong{font-size:14px;font-weight:800;line-height:1.25}
+    .run-choice-copy small{font-size:11px;line-height:1.45;color:var(--muted);font-weight:450}
+    .run-choice-chevron{font-size:24px;line-height:1;color:var(--muted);padding:0 3px}
+    .run-choice-program{min-height:76px;background:rgba(66,197,138,.045);border-color:rgba(66,197,138,.22)}
+    #createPlanDialog:not(.program-builder) .plan-type-choices{display:none!important}
+    #createPlanDialog.program-builder .plan-type-choices{display:grid!important}
+    @media(max-width:380px){
+      .run-choice-dialog{width:100%;max-height:90dvh;margin:auto auto 0;padding:20px 17px calc(18px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0}
+      .run-choice-head h2{font-size:21px}
+      .run-choice-card,.run-choice-program{min-height:78px;padding:11px;gap:10px}
+      .run-choice-icon,.run-choice-program-icon{width:42px;height:42px;min-width:42px}
+      .home-start-running-section{margin-top:13px}
+    }
+    @media(prefers-reduced-motion:reduce){.start-running-hub-btn,.run-choice-card,.run-choice-program{transition:none!important}}
+
+
+    /* V7.16 — primary Today action first; Calendar owns all ongoing programs. */
+    .home-start-running-section{margin:2px 0 22px!important;padding:0!important}
+    .start-running-hub-btn{width:100%;min-height:68px!important;display:flex!important;align-items:center;justify-content:space-between!important;gap:13px;padding:0 20px!important;border-radius:20px!important;font-size:17px!important;font-weight:850!important;box-shadow:0 10px 30px rgba(255,122,61,.20)!important}
+    .start-running-hub-btn>span:nth-child(2){flex:1;text-align:left;padding-left:2px}
+    .start-running-plus{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:rgba(18,12,9,.12);font-size:23px!important}
+    .start-running-arrow{font-size:27px!important;line-height:1;opacity:.75}
+    .home-today-section{margin-top:0}
+    .home-today-section .home-section-head{margin:0 2px 10px!important}
+    .home-today-section .home-today-card{margin:0}
+    .home-today-actions #homeStartBtn{min-height:50px!important}
+    .home-week-shell{margin-top:20px!important;margin-bottom:0!important}
+    .home-progress-section{margin-top:18px!important}
+    .home-progress-section>.section-head{display:none!important}
+    .calendar-title-row{margin:4px 0 13px!important}
+    .my-programs-section{margin:0 0 21px!important;padding:0!important}
+    .ongoing-plan-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 10px!important}
+    .ongoing-plan-head h2{font-size:18px!important;font-weight:780!important;letter-spacing:-.04em!important;margin:0!important}
+    .calendar-build-program{min-height:46px!important;padding:0 15px!important;border-radius:14px!important;font-size:12px!important;font-weight:800!important;white-space:nowrap}
+    .my-programs-list{display:flex;flex-direction:column;gap:9px}
+    .ongoing-plan-empty{margin:0!important;padding:12px 3px!important;border:0!important;background:transparent!important;border-radius:0!important;text-align:left!important;font-size:12px!important}
+    .program-card{min-height:74px;padding:12px 14px!important;border-radius:17px!important}
+    .program-card-actions button{min-height:44px;min-width:48px}
+    #calendar-shell-anchor{display:block;margin-top:0!important;padding:0!important;background:transparent!important;border:0!important}
+    #calendar-shell-anchor>.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 1px 13px!important}
+    #calendarMonthLabel{font-size:22px!important;font-weight:790!important;letter-spacing:-.045em}
+    #calendarGrid{row-gap:7px!important;column-gap:4px!important}
+    #calendarGrid .calendar-day{min-height:48px!important;border-radius:13px!important}
+    #selectedDayPanel{margin-top:17px!important;padding-top:15px!important;border-top:1px solid var(--line)!important}
+    #weekPlanSection{display:block;margin-top:22px!important;padding-top:16px;border-top:1px solid var(--line)}
+    #weekPlanSection .calendar-week-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 10px!important;padding:0!important;border:0!important}
+    #weekPlanSection .calendar-week-head h2{font-size:18px!important;font-weight:780!important;letter-spacing:-.04em}
+    #calendarWeekPlan{display:flex;flex-direction:column;gap:8px;padding-bottom:8px}
+    @media(max-width:380px){
+      .start-running-hub-btn{min-height:64px!important;padding:0 16px!important;font-size:16px!important}
+      .home-start-running-section{margin-bottom:18px!important}
+      .calendar-build-program{padding:0 11px!important;font-size:11px!important}
+      #calendarGrid .calendar-day{min-height:44px!important}
+    }
+    @media(prefers-reduced-motion:reduce){.start-running-hub-btn{transition:none!important}}
+
   </style>
 </head>
 <body>
@@ -669,10 +816,11 @@
 
   <main>
     <section class="view active" id="homeView">
-      <div class="home-week-shell">
-        <div class="home-week-head"><h1>THIS WEEK</h1><span id="homeWeekRange"></span></div>
-        <div class="home-week-days" id="homeWeekDays" aria-label="Monday to Sunday"></div>
-      </div>
+      <section class="home-start-running-section" aria-label="Start a running activity">
+        <button class="btn btn-primary wide start-running-hub-btn" id="homeStartRunningBtn" type="button" aria-haspopup="dialog" aria-controls="runChoiceDialog">
+          <span class="start-running-plus" aria-hidden="true">＋</span><span>Start Running</span><span class="start-running-arrow" aria-hidden="true">›</span>
+        </button>
+      </section>
 
       <section class="home-today-section">
         <div class="section-head home-section-head"><h2>Today's Plan</h2><span id="homeDateLabel"></span></div>
@@ -683,17 +831,18 @@
           <div class="home-highlight" id="homeTodayDistance">-- km</div>
           <div class="home-extra-summary" id="homeTodayExtraSummary" hidden></div>
           <div class="home-today-actions">
-            <button class="btn btn-primary wide" id="homeStartBtn" type="button">Start Today’s Plan</button>
-            <div class="home-secondary-actions">
-              <button class="btn btn-secondary" id="homeFreeRunBtn" type="button">Direct Run</button>
-              <button class="btn btn-secondary" id="homeCalendarBtn" type="button">Week Plan</button>
-            </div>
+            <button class="btn btn-secondary wide" id="homeStartBtn" type="button">Start Today’s Plan</button>
           </div>
         </div>
       </section>
 
+      <div class="home-week-shell">
+        <div class="home-week-head"><h1>THIS WEEK</h1><span id="homeWeekRange"></span></div>
+        <div class="home-week-days" id="homeWeekDays" aria-label="Monday to Sunday"></div>
+      </div>
+
       <section class="home-progress-section">
-        <div class="section-head home-section-head"><h2>This Week</h2></div>
+
         <div class="home-progress-card">
           <div class="home-progress-head"><span>Fixed plan</span><strong id="homeWeekProgressText">0 / 0</strong></div>
           <div class="progress-track"><div class="progress-fill" id="homeWeekProgressBar" style="width:0%"></div></div>
@@ -708,7 +857,7 @@
     </section>
 
     <section class="view" id="runView">
-      <h1 class="page-title">Run</h1>
+      <div class="run-page-heading"><h1 class="page-title">Run</h1><button class="run-exit-btn" id="runExitBtn" type="button">‹ Today</button></div>
       <div class="hero run-hero" id="runHero">
         <div class="hero-top">
           <div class="gps-status" aria-label="GPS status"><span class="dot" id="gpsDot"></span><span id="gpsText">GPS not started</span></div>
@@ -760,8 +909,12 @@
       </section>
     </section>
     <section class="view" id="planView">
-      <h1 class="page-title">Calendar</h1>
-      <div class="calendar-shell">
+      <div class="calendar-title-row"><h1 class="page-title">Calendar</h1></div>
+      <section class="my-programs-section" id="ongoingPlanSection" aria-labelledby="myProgramsTitle">
+        <div class="section-head ongoing-plan-head"><h2 id="myProgramsTitle">Ongoing Plan</h2><button class="btn btn-primary calendar-build-program" id="calendarBuildProgram" type="button">＋ Build Program</button></div>
+        <div id="myProgramsList" class="my-programs-list"></div>
+      </section>
+      <section class="calendar-shell" id="calendar-shell-anchor" aria-label="Monthly calendar and selected date">
         <div class="calendar-head">
           <div class="calendar-month" id="calendarMonthLabel">November 2026</div>
           <div class="calendar-head-actions">
@@ -771,16 +924,16 @@
         </div>
         <div class="calendar-grid" id="calendarGrid" aria-label="Training calendar"></div>
         <div class="calendar-legend"><span class="legend-item"><i class="day-dot"></i>Scheduled</span><span class="legend-item"><i class="day-dot completed"></i>Completed</span><span class="legend-item"><i class="day-dot run"></i>Run History</span></div>
-        <div class="calendar-week-head"><h2>Week Plan</h2><span id="calendarWeekRange"></span></div>
-        <div class="calendar-week-plan" id="calendarWeekPlan" aria-label="Week Plan"></div>
         <section class="selected-day-panel" id="selectedDayPanel" aria-live="polite">
           <div class="selected-day-head"><h2 id="selectedDayTitle">Selected Day</h2><span id="selectedDayCount"></span></div>
           <div id="selectedDayPlans"></div>
           <div id="selectedDayRuns"></div>
         </section>
-      </div>
-
-
+        <section class="calendar-week-section" id="weekPlanSection" aria-labelledby="weekPlanTitle">
+          <div class="calendar-week-head"><h2 id="weekPlanTitle">Week Plan</h2><span id="calendarWeekRange"></span></div>
+          <div class="calendar-week-plan" id="calendarWeekPlan" aria-label="Week Plan"></div>
+        </section>
+      </section>
     </section>
 
     <section class="view" id="progressView">
@@ -856,14 +1009,32 @@
 <nav class="tabs" aria-label="Main navigation">
   <button class="tab active" data-view="homeView"><span class="tab-icon">⌂</span><span>Today</span></button>
   <button class="tab" data-view="planView"><span class="tab-icon">▦</span><span>Calendar</span></button>
-  <button class="tab" data-view="runView"><span class="tab-icon">◉</span><span>Run</span></button>
   <button class="tab" data-view="progressView"><span class="tab-icon">▥</span><span>Progress</span></button>
 </nav>
 <div class="toast" id="toast" role="status"></div>
 
+<dialog id="runChoiceDialog" class="run-choice-dialog" aria-labelledby="runChoiceTitle">
+  <div class="run-choice-head">
+    <div><h2 id="runChoiceTitle">Start Running</h2></div>
+    <button class="dialog-close" id="closeRunChoice" type="button" aria-label="Close">×</button>
+  </div>
+  <div class="run-choice-options">
+    <button class="run-choice-card" type="button" data-run-choice="easy">
+      <span class="run-choice-icon run-choice-icon-orange" aria-hidden="true">↗</span>
+      <span class="run-choice-copy"><strong>Easy Run</strong></span>
+      <span class="run-choice-chevron" aria-hidden="true">›</span>
+    </button>
+    <button class="run-choice-card" type="button" data-run-choice="interval">
+      <span class="run-choice-icon run-choice-icon-blue" aria-hidden="true">≋</span>
+      <span class="run-choice-copy"><strong>Interval Training</strong></span>
+      <span class="run-choice-chevron" aria-hidden="true">›</span>
+    </button>
+  </div>
+</dialog>
+
 <dialog id="createPlanDialog" class="create-plan-dialog" aria-labelledby="createDialogTitle">
   <form id="planForm" autocomplete="off">
-    <div class="create-dialog-head"><div><div class="setup-eyebrow">WORKOUT SETUP</div><h2 id="createDialogTitle">Easy Run</h2></div><button class="dialog-close" id="closeCreatePlan" type="button" aria-label="Close">×</button></div>
+    <div class="create-dialog-head"><div><div class="setup-eyebrow" id="createDialogEyebrow">START RUNNING</div><h2 id="createDialogTitle">Easy Run</h2></div><button class="dialog-close" id="closeCreatePlan" type="button" aria-label="Close">×</button></div>
     <div class="plan-type-choices" role="group" aria-label="Choose workout type">
       <button class="plan-type-choice active" type="button" data-plan-type="Easy Run">Easy Run</button>
       <button class="plan-type-choice" type="button" data-plan-type="Interval Training">Intervals</button>
@@ -872,6 +1043,27 @@
     <input id="planDate" type="hidden" />
     <input id="planNotes" type="hidden" value="" />
     <input id="createRunMode" type="hidden" value="distance" />
+
+    <section id="programScheduleFields" class="program-schedule-fields" hidden>
+      <div class="program-schedule-grid">
+        <div class="field full"><label for="programNameInput">Program name</label><input id="programNameInput" type="text" maxlength="32" placeholder="e.g. Base building" autocomplete="off" disabled /></div>
+        <div class="field full"><label for="programStartDate">First workout date</label><input id="programStartDate" type="date" disabled /></div>
+      </div>
+      <label class="program-repeat-toggle"><input id="programRepeatWeekly" type="checkbox" disabled /><span><strong>Repeat weekly</strong><small>Schedule this dosage on selected days each week.</small></span></label>
+      <div id="programRepeatOptions" class="program-repeat-options" hidden>
+        <div class="setup-section-label">TRAINING DAYS</div>
+        <div class="program-day-picks" role="group" aria-label="Weekly training days">
+          <label><input type="checkbox" name="programWeekday" value="1" disabled /><span>Mon</span></label>
+          <label><input type="checkbox" name="programWeekday" value="2" disabled /><span>Tue</span></label>
+          <label><input type="checkbox" name="programWeekday" value="3" disabled /><span>Wed</span></label>
+          <label><input type="checkbox" name="programWeekday" value="4" disabled /><span>Thu</span></label>
+          <label><input type="checkbox" name="programWeekday" value="5" disabled /><span>Fri</span></label>
+          <label><input type="checkbox" name="programWeekday" value="6" disabled /><span>Sat</span></label>
+          <label><input type="checkbox" name="programWeekday" value="7" disabled /><span>Sun</span></label>
+        </div>
+        <div class="field program-weeks-field"><label for="programWeeks">Program length</label><select id="programWeeks" disabled><option value="2">2 weeks</option><option value="4" selected>4 weeks</option><option value="6">6 weeks</option><option value="8">8 weeks</option><option value="10">10 weeks</option><option value="12">12 weeks</option></select></div>
+      </div>
+    </section>
 
     <section class="template-section" aria-label="Saved workout templates">
       <div class="template-section-head"><span class="setup-section-label">MY TEMPLATES</span><div class="template-section-actions"><button class="text-action" id="manageTemplatesBtn" type="button" hidden>Manage</button><button class="text-action" id="saveTemplateBtn" type="button">＋ Save</button></div></div>
@@ -914,6 +1106,19 @@
     </section>
     <div class="create-dialog-actions"><button class="btn btn-secondary" id="cancelCreatePlan" type="button">Cancel</button><button class="btn btn-primary" id="createPlanSubmit" type="submit">Start Run</button></div>
   </form>
+</dialog>
+
+<dialog id="plannedStartDialog" class="planned-start-dialog" aria-labelledby="plannedStartTitle">
+  <div class="planned-start-head"><div><div class="setup-eyebrow">TODAY'S PLAN</div><h2 id="plannedStartTitle">Ready for today's workout?</h2><p id="plannedStartMeta" class="planned-start-meta"></p></div><button class="dialog-close" id="closePlannedStart" type="button" aria-label="Close">×</button></div>
+  <div id="plannedStartStages" class="planned-start-stages"></div>
+  <div class="planned-start-actions"><button class="btn btn-secondary" id="cancelPlannedStart" type="button">Cancel</button><button class="btn btn-primary" id="confirmPlannedStart" type="button">Start Today's Plan</button></div>
+</dialog>
+
+<dialog id="shortRunDialog" class="short-run-dialog" aria-labelledby="shortRunTitle">
+  <div class="short-run-symbol" aria-hidden="true">!</div>
+  <div class="setup-eyebrow">ACTIVITY CHECK</div><h2 id="shortRunTitle">This activity is very short</h2>
+  <p id="shortRunMessage">The recorded distance or duration is below the minimum. Would you like to discard this activity?</p>
+  <div class="short-run-actions"><button class="btn btn-secondary" id="keepShortRun" type="button">Save Activity</button><button class="btn btn-danger" id="discardShortRun" type="button">Discard Activity</button></div>
 </dialog>
 
 <dialog id="wheelPickerDialog" class="wheel-picker-dialog" aria-labelledby="activeWheelTitle">
@@ -1151,13 +1356,14 @@
   let selectedCalendarWorkoutId = null;
 
   function loadData(){
-    try { const d = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); return {plans:Array.isArray(d.plans)?d.plans:[], extraWorkouts:Array.isArray(d.extraWorkouts)?d.extraWorkouts:[], runs:Array.isArray(d.runs)?d.runs:[], settings: d.settings && typeof d.settings==='object' ? d.settings : {}}; }
-    catch(e){ return {plans:[],extraWorkouts:[],runs:[],settings:{}}; }
+    try { const d = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); return {plans:Array.isArray(d.plans)?d.plans:[], extraWorkouts:Array.isArray(d.extraWorkouts)?d.extraWorkouts:[], customPrograms:Array.isArray(d.customPrograms)?d.customPrograms:[], runs:Array.isArray(d.runs)?d.runs:[], settings: d.settings && typeof d.settings==='object' ? d.settings : {}}; }
+    catch(e){ return {plans:[],extraWorkouts:[],customPrograms:[],runs:[],settings:{}}; }
   }
   function saveData(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch(e){ toast('Storage is full. Export your data first.'); } }
   function uid(){ return (crypto.randomUUID ? crypto.randomUUID() : Date.now()+'-'+Math.random().toString(16).slice(2)); }
   // Keep the PDF plan immutable. Any sessions created by earlier app versions are migrated to the separate calendar-workout collection.
   data.extraWorkouts = Array.isArray(data.extraWorkouts) ? data.extraWorkouts : [];
+  data.customPrograms = Array.isArray(data.customPrograms) ? data.customPrograms : [];
   const legacyCustomWorkouts = data.plans.filter(p => !p.programId && p.source !== 'Runna PDF');
   legacyCustomWorkouts.forEach(p => { if (!data.extraWorkouts.some(x => x.id === p.id)) data.extraWorkouts.push(p); });
   data.plans = data.plans.filter(p => !!p.programId || p.source === 'Runna PDF');
@@ -1268,17 +1474,21 @@
   }
   let selectedRunType='Easy Run';
   let selectedRunPlanId=null;
+  let setupIntent='direct';
+  let pendingDirectRunDraft=null;
+  let shortRunChoiceResolver=null;
   function renderRunControls(){
     const hasRun=!!run;
     $('runView').classList.toggle('run-active',hasRun);
     $('runActiveMetrics').hidden=!hasRun;
     $('startBtn').hidden=hasRun;
-    $('startBtn').textContent=hasRun?'Resume Run':(selectedRunPlanId?'Start Planned Run':'Set Up Workout');
+    $('startBtn').textContent=hasRun?'Resume Run':(selectedRunPlanId?'Start Planned Run':'Start Run');
     $('pauseBtn').hidden=!hasRun;
     $('pauseBtn').disabled=!hasRun;
     $('pauseBtn').textContent=paused?'Resume':'Pause';
     $('holdFinishBtn').hidden=!hasRun||!paused;
     $('runTypeWrap').hidden=hasRun;
+    $('runExitBtn').hidden=hasRun;
   }
   function renderRunTypeSelector(){
     const easy=$('runTypeEasy'),interval=$('runTypeInterval');
@@ -1296,16 +1506,34 @@
     selectedRunPlanId=extra?extra.id:null;
     renderRunTypeSelector();renderLap();
   }
-  function openRunForPlan(plan,autoStart=false){
+  function stageTargetLabel(stage){
+    if(stage.kind==='time')return formatClock(stage.target);
+    const metres=Number(stage.target)||0;return metres>=1000?`${(metres/1000).toFixed(2).replace(/\.?0+$/,'')} km`:`${Math.round(metres)} m`;
+  }
+  function openRunForPlan(plan){
     if(!plan||plan.completed||plan.cancelled)return;
-    $('runCompletePanel').hidden=true;$('runHero').hidden=false;
-    if(plan.programId){
-      selectedRunType=plan.type;selectedRunPlanId=plan.id;renderRunTypeSelector();renderLap();
-    } else {
-      selectRunType(plan.type,plan.id);
-    }
-    showView('runView');
-    if(autoStart)startRun();else toast(plan.programId?'Today’s fixed workout loaded':'Calendar workout loaded');
+    selectedRunType=plan.type==='Interval Training'?'Interval Training':'Easy Run';
+    selectedRunPlanId=plan.id;pendingDirectRunDraft=null;
+    const stages=buildWorkoutStages(plan),host=$('plannedStartStages');host.replaceChildren();
+    $('plannedStartMeta').textContent=`${plan.type||'Workout'} · ${new Date(`${plan.date}T12:00:00`).toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'})}${plan.distance?` · ${Number(plan.distance).toFixed(2)} km running target`:''}`;
+    stages.forEach((stage,index)=>{
+      const row=document.createElement('div');row.className='planned-stage-row';
+      const main=document.createElement('div');main.className='planned-stage-main';
+      const name=document.createElement('div');name.className='planned-stage-name';name.textContent=stage.name||`Stage ${index+1}`;
+      const detail=document.createElement('div');detail.className='planned-stage-detail';detail.textContent=stage.detail||stage.cue||'';
+      main.append(name,detail);
+      const value=document.createElement('div');value.className='planned-stage-value';value.textContent=stageTargetLabel(stage);
+      row.append(main,value);host.appendChild(row);
+    });
+    $('plannedStartDialog').dataset.planId=plan.id;
+    $('plannedStartDialog').showModal();
+  }
+  function beginPlannedRun(){
+    const plan=findWorkoutById($('plannedStartDialog').dataset.planId);
+    if(!plan||plan.completed||plan.cancelled){$('plannedStartDialog').close();toast('This workout is no longer available.');return;}
+    selectedRunType=plan.type==='Interval Training'?'Interval Training':'Easy Run';selectedRunPlanId=plan.id;pendingDirectRunDraft=null;
+    $('plannedStartDialog').close();$('runCompletePanel').hidden=true;$('runHero').hidden=false;
+    showView('runView');startRun();
   }
 
   function buildWorkoutStages(plan){
@@ -1399,15 +1627,17 @@
     const newlyPrepared=!run;
     if(!run){
       const plan=selectedRunPlanId?findWorkoutById(selectedRunPlanId):null;
-      if(!plan || plan.completed || plan.cancelled){toast(`Set up today’s ${selectedRunType} first.`);return;}
-      const stages=buildWorkoutStages(plan);
+      const directDraft=pendingDirectRunDraft;
+      if(!directDraft&&(!plan||plan.completed||plan.cancelled)){toast(`Set up today’s ${selectedRunType} first.`);return;}
+      const stages=directDraft?buildWorkoutStages({customStages:directDraft.stages}):buildWorkoutStages(plan);
       if(!stages.length){toast('This workout has no usable stages. Please set it up again.');return;}
-      run={id:uid(),startTime:new Date().toISOString(),planId:plan.id,planTitle:plan.title,workoutCategory:plan.programId?'fixed':'extra',distance:0,elapsed:0,maxSpeed:0,points:[],lastSpeed:0,lastFixTime:0,lastAnnouncedKm:0,stages,stageIndex:0,stageStartDistance:0,stageStartElapsed:0,lapRecords:[]};
+      run={id:uid(),startTime:new Date().toISOString(),planId:directDraft?null:plan.id,planTitle:directDraft?directDraft.title:(plan.title||plan.programTitle||plan.type),workoutCategory:directDraft?'free':(plan.programId?'fixed':'extra'),distance:0,elapsed:0,maxSpeed:0,points:[],lastSpeed:0,lastFixTime:0,lastAnnouncedKm:0,stages,stageIndex:0,stageStartDistance:0,stageStartElapsed:0,lapRecords:[]};
     }
     if(!await startWatch()){
       if(newlyPrepared){run=null;persistActiveRun();renderRunTypeSelector();renderLap();}
       return;
     }
+    pendingDirectRunDraft=null;
     running=true;paused=false;run.activeSince=Date.now();renderRunTypeSelector();
     if(timerId===null)timerId=setInterval(()=>{if(running&&!paused){syncElapsed();updateMetrics();}},1000);
     renderLap();persistActiveRun(true);if(run.stageIndex===0&&run.elapsed===0&&run.stages.length)speakEnglish(stageVoiceCue(run.stages[0]));toast('Run started. Have a great run!');
@@ -1520,27 +1750,44 @@
     $('runCompletePanel').hidden=true;
     $('runHero').hidden=false;
     selectedRunPlanId=null;
-    renderRunTypeSelector();renderRunControls();renderLap();resetMetrics();
+    renderRunTypeSelector();renderRunControls();renderLap();resetMetrics();showView('homeView');
   }
 
+  function askShortRunDecision(){
+    const distance=(run.distance/1000).toFixed(2),duration=formatClock(run.elapsed);
+    $('shortRunMessage').textContent=`This activity recorded ${distance} km in ${duration}. Activities under 30 m or 10 seconds are treated as very short. Would you like to discard it or save it anyway?`;
+    $('shortRunDialog').showModal();
+    return new Promise(resolve=>{shortRunChoiceResolver=resolve;});
+  }
+  function resolveShortRunDecision(keep){
+    if(!shortRunChoiceResolver)return;
+    const resolve=shortRunChoiceResolver;shortRunChoiceResolver=null;
+    $('shortRunDialog').close();resolve(!!keep);
+  }
   async function finishRun(){
     if(!run||finishingRun)return;
-    syncElapsed();finishingRun=true;running=false;paused=false;run.activeSince=null;persistActiveRun(true);
+    syncElapsed();finishingRun=true;running=false;paused=true;run.activeSince=null;persistActiveRun(true);
     if('speechSynthesis' in window) window.speechSynthesis.cancel();
     voiceQueue.length=0;voiceBusy=false;
     await stopWatch();clearInterval(timerId);timerId=null;
+    const isShort=run.distance<30||run.elapsed<10;
+    if(isShort){
+      const keep=await askShortRunDecision();
+      if(!keep){
+        run=null;finishingRun=false;selectedRunPlanId=null;pendingDirectRunDraft=null;persistActiveRun();
+        renderRunTypeSelector();renderRunControls();setGps('GPS not started');resetMetrics();renderLap();renderAll();showView('homeView');toast('Activity discarded');return;
+      }
+    }
     let savedRun=null;
-    if(run.distance>=30 && run.elapsed>0){
-      const rpeInput=window.prompt('RPE for this run (0–10, optional). For example, 3 = easy and 8 = very hard.','');
-      const rpeValue=rpeInput===null||rpeInput.trim()===''?null:Math.max(0,Math.min(10,Number(rpeInput)));
-      const noteInput=window.prompt('How did you feel? Any symptoms or talk-test notes? (Optional)','');
-      const completedStages=(run.lapRecords||[]).concat(run.stageIndex<run.stages.length?[{name:run.stages[run.stageIndex].name,kind:run.stages[run.stageIndex].kind,distanceKm:(run.distance-run.stageStartDistance)/1000,elapsed:run.elapsed-run.stageStartElapsed}]:[]);
-      const routePoints=(run.points||[]).filter(p=>Number.isFinite(Number(p.lat))&&Number.isFinite(Number(p.lon))&&Math.abs(Number(p.lat))<=90&&Math.abs(Number(p.lon))<=180).map(p=>({lat:Number(p.lat),lon:Number(p.lon),t:Number(p.t)||0}));
-      const saved={id:run.id,date:run.startTime,distanceKm:run.distance/1000,elapsed:run.elapsed,paceSec:run.elapsed/(run.distance/1000),maxSpeed:run.maxSpeed,planTitle:run.planTitle,planId:run.planId,workoutCategory:run.workoutCategory||'extra',note:noteInput||'',source:'GPS',rpe:Number.isFinite(rpeValue)?rpeValue:null,stages:completedStages,routePoints};
-      data.runs.unshift(saved);savedRun=saved;
-      const p=findWorkoutById(run.planId);if(p)p.completed=true;
-      saveData();toast('Run saved.');
-    } else { toast('Run was too short to save.'); }
+    const rpeInput=window.prompt('RPE for this run (0–10, optional). For example, 3 = easy and 8 = very hard.','');
+    const rpeValue=rpeInput===null||rpeInput.trim()===''?null:Math.max(0,Math.min(10,Number(rpeInput)));
+    const noteInput=window.prompt('How did you feel? Any symptoms or talk-test notes? (Optional)','');
+    const completedStages=(run.lapRecords||[]).concat(run.stageIndex<run.stages.length?[{name:run.stages[run.stageIndex].name,kind:run.stages[run.stageIndex].kind,distanceKm:(run.distance-run.stageStartDistance)/1000,elapsed:run.elapsed-run.stageStartElapsed}]:[]);
+    const routePoints=(run.points||[]).filter(p=>Number.isFinite(Number(p.lat))&&Number.isFinite(Number(p.lon))&&Math.abs(Number(p.lat))<=90&&Math.abs(Number(p.lon))<=180).map(p=>({lat:Number(p.lat),lon:Number(p.lon),t:Number(p.t)||0}));
+    const saved={id:run.id,date:run.startTime,distanceKm:run.distance/1000,elapsed:run.elapsed,paceSec:run.distance>0?run.elapsed/(run.distance/1000):null,maxSpeed:run.maxSpeed,planTitle:run.planTitle,planId:run.planId,workoutCategory:run.workoutCategory||'free',note:noteInput||'',source:'GPS',rpe:Number.isFinite(rpeValue)?rpeValue:null,stages:completedStages,routePoints};
+    data.runs.unshift(saved);savedRun=saved;
+    const p=findWorkoutById(run.planId);if(p)p.completed=true;
+    saveData();toast('Run saved.');
     run=null;finishingRun=false;persistActiveRun();selectedRunPlanId=null;renderRunTypeSelector();renderRunControls();setGps('GPS not started');resetMetrics();renderLap();renderAll();
     if(savedRun)await showCompletedRun(savedRun);
   }
@@ -1638,15 +1885,14 @@
     }
 
     const fixedToday=data.plans.filter(p=>p.programId===RUNNA_PLAN_ID&&!p.cancelled&&p.date===today);
-    const extraToday=data.extraWorkouts.filter(p=>p.date===today);
     const todayRuns=data.runs.filter(r=>dateKey(r.date)===today);
-    const plan=fixedToday.find(p=>!p.completed)||extraToday.find(p=>!p.completed)||fixedToday[0]||extraToday[0]||null;
+    const plan=fixedToday.find(p=>!p.completed)||fixedToday[0]||null;
     const hasIncomplete=!!plan&&!plan.completed;
     $('homeTodayTitle').textContent=plan?plan.type:(todayRuns.length?'Run completed':'Rest day');
     $('homeTodaySource').textContent='';
     $('homeTodayMeta').textContent=plan
       ? (plan.programId?`Week ${plan.week||'—'} · Return to Running`:'Extra workout · Added to this week')
-      : (todayRuns.length?'You completed a run today.':'No fixed workout today. Take a rest day or add an extra run.');
+      : (todayRuns.length?'You completed a run today.':'No fixed workout today.');
     const mainStage=plan?.customStages?.find(s=>s.name==='Easy Run');
     const repeat=plan?.customStages?.find(s=>s.type==='repeat'),runStage=repeat?.stages?.[0];
     const target=plan?.programId?Number(plan.distance||0)>0?`${Number(plan.distance).toFixed(2)} km`:'Complete by stages'
@@ -1654,19 +1900,43 @@
       : runStage?(runStage.kind==='time'?formatClock(runStage.target):`${runStage.target>=1000?(runStage.target/1000).toFixed(2)+' km':runStage.target+' m'} × ${repeat.repetitions||1}`):'Extra workout';
     $('homeTodayDistance').textContent=plan?(plan.completed?'COMPLETED':target):(todayRuns.length?todayRuns.reduce((a,r)=>a+r.distanceKm,0).toFixed(2)+' km':'REST');
     $('homeTodayStatus').textContent=plan?(plan.completed?'COMPLETED':'PLANNED'):(todayRuns.length?'COMPLETED':'REST DAY');
-    $('homeTodayExtraSummary').hidden=extraToday.length===0;
-    $('homeTodayExtraSummary').textContent=extraToday.length?`${extraToday.length} extra workout(s) today` : '';
-    $('homeStartBtn').textContent=hasIncomplete?(plan.programId?'Start Today’s Plan':'Start Extra Workout'):(plan?'Today’s Plan Completed':'No Plan Today');
+    $('homeTodayExtraSummary').hidden=true;
+    $('homeTodayExtraSummary').textContent='';
+    $('homeStartBtn').textContent=hasIncomplete?'Start Today’s Plan':(plan?'Today’s Plan Completed':'No Fixed Plan Today');
     $('homeStartBtn').disabled=!hasIncomplete;
-    $('homeFreeRunBtn').disabled=!!run;
+    $('homeStartRunningBtn').disabled=!!run;
 
     const fixedWeek=data.plans.filter(p=>p.programId===RUNNA_PLAN_ID&&!p.cancelled&&p.date>=dateKey(start)&&p.date<dateKey(end));
     const completed=fixedWeek.filter(p=>p.completed).length,total=fixedWeek.length,pct=total?Math.round(completed/total*100):0;
     $('homeWeekProgressText').textContent=`${completed} / ${total}`;
     $('homeWeekProgressBar').style.width=pct+'%';
   }
+  function renderCustomPrograms(){
+    const host=$('myProgramsList');if(!host)return;host.replaceChildren();
+    if(!data.customPrograms.length){const empty=document.createElement('div');empty.className='empty ongoing-plan-empty';empty.textContent='No ongoing plans';host.appendChild(empty);return;}
+    data.customPrograms.slice().sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0)).forEach(program=>{
+      const sessions=data.extraWorkouts.filter(item=>item.customProgramId===program.id);
+      const completed=sessions.filter(item=>item.completed).length,total=sessions.length,pct=total?Math.round(completed/total*100):0;
+      const card=document.createElement('article');card.className='program-card';
+      const main=document.createElement('div');main.className='program-card-main';
+      const name=document.createElement('div');name.className='program-card-name';name.textContent=program.name||'My Program';
+      const meta=document.createElement('div');meta.className='program-card-meta';meta.textContent=`${program.type||'Workout'} · ${completed}/${total} sessions completed · ${program.weeks||1} week${Number(program.weeks||1)===1?'':'s'}`;
+      const track=document.createElement('div');track.className='program-progress-track';const fill=document.createElement('span');fill.style.width=pct+'%';track.appendChild(fill);main.append(name,meta,track);
+      const actions=document.createElement('div');actions.className='program-card-actions';
+      const view=document.createElement('button');view.type='button';view.textContent='View';view.addEventListener('click',()=>{const next=sessions.find(x=>!x.completed)||sessions[0];if(!next){toast('This program has no scheduled workouts.');return;}selectedCalendarDate=next.date;const d=localDateFromKey(next.date);calendarCursor=new Date(d.getFullYear(),d.getMonth(),1);selectedCalendarWorkoutId=next.id;renderCalendar();$('calendar-shell-anchor')?.scrollIntoView({behavior:'smooth',block:'start'});});
+      const del=document.createElement('button');del.type='button';del.className='program-delete';del.textContent='Delete';del.addEventListener('click',()=>{if(!window.confirm(`Delete “${program.name}” and all its scheduled workouts?`))return;const previousPrograms=data.customPrograms.slice(),previousSessions=data.extraWorkouts.filter(x=>x.customProgramId===program.id);data.customPrograms=data.customPrograms.filter(x=>x.id!==program.id);data.extraWorkouts=data.extraWorkouts.filter(x=>x.customProgramId!==program.id);saveData();renderAll();toastUndo('Program deleted',()=>{data.customPrograms=previousPrograms;data.extraWorkouts.push(...previousSessions);saveData();renderAll();toast('Program restored');});});
+      actions.append(view,del);card.append(main,actions);host.appendChild(card);
+    });
+  }
+
   function workoutCalendarMeta(p){
     const status=p.completed?'Completed':'Scheduled';
+    if(p.customProgramId){
+      const stages=Array.isArray(p.customStages)?p.customStages:[];
+      const target=stages.find(s=>s.name==='Easy Run')||stages.find(s=>s.type==='repeat')?.stages?.[0];
+      const dose=target?formatStageTarget(target):'By stages';
+      return `My Program · ${p.programTitle||p.title||'Custom dosage'} · ${p.type||'Workout'} · ${dose} · ${status}${p.notes?' · '+p.notes:''}`;
+    }
     if(p.programId){
       const target=Number(p.distance||0)>0?`${Number(p.distance).toFixed(2)} km`:'By workout stages';
       return `${p.type} · ${target} · ${status} · Fixed plan${p.notes?' · '+p.notes:''}`;
@@ -1746,13 +2016,14 @@
     const recordHost=$('selectedDayRuns');recordHost.innerHTML='';
     if(selectedPlan){
       const planHeading=document.createElement('div');planHeading.className='selected-day-group';
-      const planTitle=document.createElement('div');planTitle.className='selected-day-group-title';planTitle.textContent='Dosage';planHeading.appendChild(planTitle);
       const card=document.createElement('article');card.className='selected-day-card';
       const head=document.createElement('div');head.className='selected-day-card-head';
       const titleWrap=document.createElement('div');
-      const title=document.createElement('strong');title.textContent=selectedPlan.type||selectedPlan.title||'Workout';
+      const title=document.createElement('strong');title.textContent=selectedPlan.programTitle||selectedPlan.title||selectedPlan.type||'Workout';
       titleWrap.appendChild(title);
-      head.append(titleWrap);card.appendChild(head);
+      head.append(titleWrap);
+      if(!selectedPlan.completed&&!selectedPlan.cancelled){const start=document.createElement('button');start.type='button';start.className='program-start-btn';start.textContent='Start';start.disabled=!!run;start.addEventListener('click',()=>openRunForPlan(selectedPlan));head.appendChild(start);}
+      card.appendChild(head);
       renderStageRows(card,selectedPlan.customStages);
       if(!selectedPlan.customStages?.length){const fallback=document.createElement('div');fallback.className='selected-day-note';fallback.textContent=workoutCalendarMeta(selectedPlan);card.appendChild(fallback);}
       if(selectedPlan.notes&&!selectedPlan.programId){const note=document.createElement('div');note.className='selected-day-note';note.textContent=selectedPlan.notes;card.appendChild(note);}
@@ -1834,6 +2105,7 @@
     }
     if(!workoutRows){const empty=document.createElement('div');empty.className='empty calendar-week-empty';empty.textContent='No workouts scheduled this week';list.appendChild(empty);}
     renderSelectedDayDetails();
+    renderCustomPrograms();
   }
 
   function renderAnalysis(){
@@ -1852,7 +2124,7 @@
     if(last){
       insight+=` Your latest run was on ${formatDate(last.date)}: ${last.distanceKm.toFixed(2)} km at an average pace of ${formatPace(last.paceSec)}/km.`;
       const linked=last.planId?findWorkoutById(last.planId):null;
-      if(linked){const diff=last.distanceKm-Number(linked.distance||0);insight+=` ${linked.programId?'Fixed-plan':'Extra-workout'} target distance: ${Number(linked.distance||0).toFixed(2)} km; GPS distance difference: ${diff>=0?'+':''}${diff.toFixed(2)} km. For timed sessions or workouts with walking warm-ups and cool-downs, GPS distance includes those sections and is not the same as running-only distance.`;}
+      if(linked){const diff=last.distanceKm-Number(linked.distance||0);insight+=` ${linked.programId?'Fixed-plan':linked.customProgramId?'My Program':'Extra-workout'} target distance: ${Number(linked.distance||0).toFixed(2)} km; GPS distance difference: ${diff>=0?'+':''}${diff.toFixed(2)} km. For timed sessions or workouts with walking warm-ups and cool-downs, GPS distance includes those sections and is not the same as running-only distance.`;}
       if(last.rpe!=null)insight+=` RPE: ${last.rpe}/10.`;
       if(last.note)insight+=` Notes: ${last.note}.`;
     }
@@ -1878,7 +2150,7 @@
     const weeks=[];for(let i=3;i>=0;i--){const start=weekStart(new Date(now.getTime()-i*7*86400000)),end=new Date(start.getTime()+7*86400000);const val=data.runs.filter(r=>new Date(r.date)>=start&&new Date(r.date)<end).reduce((a,r)=>a+r.distanceKm,0);weeks.push({label:`${start.getMonth()+1}/${start.getDate()}`,km:val});}
     const max=Math.max(1,...weeks.map(w=>w.km));$('weeklyChart').innerHTML=`<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:9px;align-items:end;height:132px">${weeks.map(w=>`<div style="display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:6px"><span style="font-size:10px;color:var(--text)">${w.km.toFixed(1)}</span><div style="width:100%;max-width:42px;height:${Math.max(4,w.km/max*82)}px;background:var(--lime);border-radius:7px 7px 3px 3px"></div><span style="font-size:9px;color:var(--muted)">${w.label}</span></div>`).join('')}</div>`;
   }
-  function renderAll(){renderHistory();renderSummary();renderAnalysis();renderCalendar();renderHome();renderRunTypeSelector();renderLap();}
+  function renderAll(){renderHistory();renderSummary();renderAnalysis();renderCalendar();renderHome();renderRunTypeSelector();renderLap();renderCustomPrograms();}
   let previousViewBeforeCoach='homeView';
   function showView(id){
     const current=document.querySelector('.view.active')?.id;
@@ -1888,6 +2160,7 @@
     const coach=$('coachBtn');if(coach){const isCoach=id==='aiCoachView';coach.textContent=isCoach?'‹':'✦';coach.setAttribute('aria-label',isCoach?'Back from AI Coach':'Open AI Coach');coach.title=isCoach?'Back':'AI Coach';coach.classList.toggle('active',isCoach);}
     if(id==='aiCoachView')renderAnalysis();
     document.body.classList.toggle('coach-view-open',id==='aiCoachView');
+    document.body.classList.toggle('run-view-open',id==='runView');
     closeSwipeRows();window.scrollTo({top:0,behavior:'smooth'});
   }
   function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -1910,10 +2183,31 @@
   bindLapSwipe();
   $('runTypeEasy').addEventListener('click',()=>selectRunType('Easy Run'));
   $('runTypeInterval').addEventListener('click',()=>selectRunType('Interval Training'));
-  $('startBtn').addEventListener('click',()=>{if(run||selectedRunPlanId){startRun();return;}openRunSetupDialog();});
-  $('homeStartBtn').addEventListener('click',()=>{const today=dateKey(new Date());const p=data.plans.find(x=>x.programId===RUNNA_PLAN_ID&&!x.cancelled&&x.date===today&&!x.completed)||data.extraWorkouts.find(x=>x.date===today&&!x.completed);if(p)openRunForPlan(p,true);});
-  $('homeFreeRunBtn').addEventListener('click',()=>{if(run){showView('runView');toast('A run is already in progress.');return;}selectedRunType='Easy Run';selectedRunPlanId=null;renderRunTypeSelector();renderLap();showView('runView');openRunSetupDialog();});
-  $('homeCalendarBtn').addEventListener('click',()=>{const now=new Date();calendarCursor=new Date(now.getFullYear(),now.getMonth(),1);selectedCalendarDate=dateKey(now);renderCalendar();showView('planView');});
+  $('startBtn').addEventListener('click',()=>{if(run){startRun();return;}if(pendingDirectRunDraft){startRun();return;}openRunSetupDialog();});
+  $('runExitBtn').addEventListener('click',()=>{if(run){toast('Finish or pause your current run before leaving.');return;}showView('homeView');});
+  $('homeStartBtn').addEventListener('click',()=>{const today=dateKey(new Date());const p=data.plans.find(x=>x.programId===RUNNA_PLAN_ID&&!x.cancelled&&x.date===today&&!x.completed);if(p)openRunForPlan(p);});
+  function openRunChoiceDialog(){
+    if(run){showView('runView');toast('A run is already in progress.');return;}
+    $('runChoiceDialog').showModal();
+  }
+  function chooseRunEntry(choice){
+    $('runChoiceDialog').close();
+    window.requestAnimationFrame(()=>{
+      selectedRunType=choice==='interval'?'Interval Training':'Easy Run';
+      selectedRunPlanId=null;pendingDirectRunDraft=null;
+      renderRunTypeSelector();renderLap();openRunSetupDialog();
+    });
+  }
+  $('homeStartRunningBtn').addEventListener('click',openRunChoiceDialog);
+  $('closeRunChoice').addEventListener('click',()=>$('runChoiceDialog').close());
+  document.querySelectorAll('[data-run-choice]').forEach(button=>button.addEventListener('click',()=>chooseRunEntry(button.dataset.runChoice)));
+  $('calendarBuildProgram').addEventListener('click',openProgramSetupDialog);
+  $('closePlannedStart').addEventListener('click',()=>{$('plannedStartDialog').close();selectedRunPlanId=null;});
+  $('cancelPlannedStart').addEventListener('click',()=>{$('plannedStartDialog').close();selectedRunPlanId=null;});
+  $('confirmPlannedStart').addEventListener('click',beginPlannedRun);
+  $('shortRunDialog').addEventListener('cancel',event=>event.preventDefault());
+  $('keepShortRun').addEventListener('click',()=>resolveShortRunDecision(true));
+  $('discardShortRun').addEventListener('click',()=>resolveShortRunDecision(false));
   $('coachBtn').addEventListener('click',()=>{const current=document.querySelector('.view.active')?.id;if(current==='aiCoachView')showView(previousViewBeforeCoach||'homeView');else showView('aiCoachView');});
   function shiftCalendarMonth(delta){const selected=localDateFromKey(selectedCalendarDate),next=new Date(calendarCursor.getFullYear(),calendarCursor.getMonth()+delta,1),last=new Date(next.getFullYear(),next.getMonth()+1,0).getDate();selectedCalendarDate=dateKey(new Date(next.getFullYear(),next.getMonth(),Math.min(selected.getDate(),last)));selectedCalendarWorkoutId=null;calendarCursor=next;renderCalendar();}
   $('calendarPrev').addEventListener('click',()=>shiftCalendarMonth(-1));
@@ -1929,7 +2223,7 @@
   $('voiceEnabled').checked=!!data.settings.voiceEnabled;
   $('voiceEnabled').addEventListener('change',e=>{data.settings.voiceEnabled=e.target.checked;saveData();if(!e.target.checked){voiceQueue.length=0;if('speechSynthesis' in window)window.speechSynthesis.cancel();voiceBusy=false;}toast(e.target.checked?'Voice guidance enabled':'Voice guidance disabled');});
   $('voiceTestBtn').addEventListener('click',()=>{if(!('speechSynthesis' in window)){toast('Voice guidance is not supported in this browser.');return;}const msg='STRIDE voice check. Two kilometres completed. Total time: twelve minutes thirty-five seconds. Current pace: six minutes forty-five seconds per kilometre. Average pace: seven minutes two seconds per kilometre.';const was=data.settings.voiceEnabled;data.settings.voiceEnabled=true;speakEnglish(msg);data.settings.voiceEnabled=was;toast('Voice test played');});
-  $('copyAnalysisBtn').addEventListener('click',async()=>{const sorted=[...data.runs].sort((a,b)=>new Date(a.date)-new Date(b.date)),totalKm=sorted.reduce((sum,r)=>sum+Number(r.distanceKm||0),0),totalSeconds=sorted.reduce((sum,r)=>sum+Number(r.elapsed||0),0);const payload={app:'STRIDE',generatedAt:new Date().toISOString(),summary:{totalRuns:sorted.length,totalDistanceKm:Number(totalKm.toFixed(2)),totalDurationSeconds:totalSeconds,averagePaceSecPerKm:totalKm?Math.round(totalSeconds/totalKm):null},fixedPlans:data.plans,extraWorkouts:data.extraWorkouts,runs:data.runs,question:'Analyse training volume, the relationship between pace and RPE, plan adherence and recovery. Provide progressive recommendations for the next training phase. Flag any missing data and do not infer heart-rate or VO2max values.'};const txt=JSON.stringify(payload,null,2);try{await navigator.clipboard.writeText(txt);toast('Training data copied');}catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('Training data copied');}});
+  $('copyAnalysisBtn').addEventListener('click',async()=>{const sorted=[...data.runs].sort((a,b)=>new Date(a.date)-new Date(b.date)),totalKm=sorted.reduce((sum,r)=>sum+Number(r.distanceKm||0),0),totalSeconds=sorted.reduce((sum,r)=>sum+Number(r.elapsed||0),0);const payload={app:'STRIDE',generatedAt:new Date().toISOString(),summary:{totalRuns:sorted.length,totalDistanceKm:Number(totalKm.toFixed(2)),totalDurationSeconds:totalSeconds,averagePaceSecPerKm:totalKm?Math.round(totalSeconds/totalKm):null},fixedPlans:data.plans,customPrograms:data.customPrograms,extraWorkouts:data.extraWorkouts,runs:data.runs,question:'Analyse training volume, the relationship between pace and RPE, plan adherence and recovery. Provide progressive recommendations for the next training phase. Flag any missing data and do not infer heart-rate or VO2max values.'};const txt=JSON.stringify(payload,null,2);try{await navigator.clipboard.writeText(txt);toast('Training data copied');}catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('Training data copied');}});
   $('openChatGPTBtn').addEventListener('click',()=>window.open('https://chatgpt.com/','_blank','noopener'));$('pauseBtn').addEventListener('click',pauseRun);$('completedRunDone').addEventListener('click',closeCompletedRun);
   const holdFinishButton=$('holdFinishBtn');let holdFinishTimer=null,holdFinishTriggered=false;
   function cancelFinishHold(){if(holdFinishTimer){clearTimeout(holdFinishTimer);holdFinishTimer=null;}if(!holdFinishTriggered)holdFinishButton.classList.remove('holding');holdFinishButton.setAttribute('aria-pressed','false');}
@@ -2077,17 +2371,51 @@
   document.querySelectorAll('.plan-type-choice').forEach(b=>b.addEventListener('click',()=>setCreatePlanType(b.dataset.planType)));
   document.querySelectorAll('[data-run-mode]').forEach(b=>b.addEventListener('click',()=>setCreateRunMode(b.dataset.runMode)));
   function openRunSetupDialog(){
+    setSetupIntent('direct');
+    selectedRunPlanId=null;pendingDirectRunDraft=null;
     $('runCompletePanel').hidden=true;$('runHero').hidden=false;
     $('planDate').value=dateKey(new Date());$('planNotes').value='';
     $('createDialogTitle').textContent=selectedRunType;
-    $('createPlanSubmit').textContent='Start Run';
+    $('createPlanSubmit').textContent='Start Running';
     setCreatePlanType(selectedRunType);
     setCreateRunMode($('createRunMode').value||'distance');
     refreshParameterSummaries();renderWorkoutTemplates();
     $('createPlanDialog').showModal();
   }
-  $('closeCreatePlan').addEventListener('click',()=>$('createPlanDialog').close());
-  $('cancelCreatePlan').addEventListener('click',()=>$('createPlanDialog').close());
+  function setSetupIntent(intent){
+    setupIntent=intent==='program'?'program':'direct';
+    const fields=$('programScheduleFields'),isProgram=setupIntent==='program';
+    $('createPlanDialog').classList.toggle('program-builder',isProgram);
+    fields.hidden=!isProgram;
+    $('programNameInput').disabled=!isProgram;$('programNameInput').required=isProgram;
+    $('programStartDate').disabled=!isProgram;$('programStartDate').required=isProgram;
+    $('programRepeatWeekly').disabled=!isProgram;
+    $('programWeeks').disabled=!isProgram||!$('programRepeatWeekly').checked;
+    document.querySelectorAll('[name="programWeekday"]').forEach(input=>input.disabled=!isProgram||!$('programRepeatWeekly').checked);
+    $('programRepeatOptions').hidden=!isProgram||!$('programRepeatWeekly').checked;
+    $('createDialogEyebrow').textContent=isProgram?'MY PROGRAM':'START RUNNING';
+    $('createPlanSubmit').textContent=isProgram?'Add to Calendar':'Start Running';
+  }
+  function openProgramSetupDialog(){
+    if(run){toast('Finish or pause your current run before building a program.');return;}
+    selectedRunPlanId=null;pendingDirectRunDraft=null;selectedRunType='Easy Run';
+    $('planDate').value=dateKey(new Date());$('planNotes').value='';
+    $('programNameInput').value='';$('programStartDate').value=dateKey(new Date());
+    $('programRepeatWeekly').checked=false;$('programWeeks').value='4';
+    document.querySelectorAll('[name="programWeekday"]').forEach(input=>input.checked=false);
+    setSetupIntent('program');setCreatePlanType('Easy Run');setCreateRunMode($('createRunMode').value||'distance');
+    $('createDialogTitle').textContent='Build your dosage';
+    refreshParameterSummaries();renderWorkoutTemplates();$('createPlanDialog').showModal();
+  }
+  $('programRepeatWeekly').addEventListener('change',()=>{
+    const checked=$('programRepeatWeekly').checked;
+    $('programRepeatOptions').hidden=!checked;
+    $('programWeeks').disabled=!checked;
+    document.querySelectorAll('[name="programWeekday"]').forEach(input=>input.disabled=!checked);
+    if(checked&&!document.querySelector('[name="programWeekday"]:checked')){const today=((new Date().getDay()+6)%7)+1;const defaultDay=document.querySelector(`[name="programWeekday"][value="${today}"]`);if(defaultDay)defaultDay.checked=true;}
+  });
+  $('closeCreatePlan').addEventListener('click',()=>{$('createPlanDialog').close();setSetupIntent('direct');});
+  $('cancelCreatePlan').addEventListener('click',()=>{ $('createPlanDialog').close();setSetupIntent('direct'); });
   setCreatePlanType('Easy Run');setCreateRunMode('distance');refreshParameterSummaries();
 
   function workoutTemplateList(){
@@ -2155,7 +2483,7 @@
   });
   $('manageTemplatesBtn').addEventListener('click',()=>{renderManageTemplates();$('manageTemplatesDialog').showModal();});
   $('closeManageTemplates').addEventListener('click',()=>$('manageTemplatesDialog').close());
-  $('planForm').addEventListener('submit',e=>{
+  $('planForm').addEventListener('submit',async e=>{
     e.preventDefault();
     const type=$('planType').value,date=$('planDate').value||dateKey(new Date()),notes=$('planNotes').value.trim(),mode=$('createRunMode').value;
     $('planDate').value=date;
@@ -2184,13 +2512,39 @@
       data.settings.intervalDefaults=preset;
       intervalModeValues[mode]={run:$('intervalRunTarget').value,rest:$('intervalRestTarget').value};
     }
-    const created={id:uid(),title:type,date,type,runMode:mode,distance,notes,completed:false,customStages,source:'Run page extra workout',createdAt:new Date().toISOString()};
-    data.extraWorkouts.push(created);saveData();$('createPlanDialog').close();
+    selectedRunType=type;selectedRunPlanId=null;
+    if(setupIntent==='program'){
+      const name=$('programNameInput').value.trim(),startDate=$('programStartDate').value;
+      if(!name){toast('Enter a name for your program.');$('programNameInput').focus();return;}
+      if(!startDate||!/^\d{4}-\d{2}-\d{2}$/.test(startDate)){toast('Choose a valid first workout date.');$('programStartDate').focus();return;}
+      const repeat=$('programRepeatWeekly').checked,weeks=repeat?Number($('programWeeks').value):1;
+      const selectedDays=repeat?[...document.querySelectorAll('[name="programWeekday"]:checked')].map(input=>Number(input.value)):[];
+      if(repeat&&!selectedDays.length){toast('Choose at least one training day.');return;}
+      const start=localDateFromKey(startDate),dates=[];
+      if(!repeat)dates.push({date:startDate,week:1});
+      else{
+        const startWeekday=(start.getDay()+6)%7;
+        for(let week=0;week<weeks;week++){
+          selectedDays.forEach(day=>{const date=new Date(start);date.setDate(start.getDate()+((day-1-startWeekday+7)%7)+week*7);dates.push({date:dateKey(date),week:week+1});});
+        }
+      }
+      dates.sort((a,b)=>a.date.localeCompare(b.date));
+      const programId=uid(),template={type,mode,runTarget:type==='Easy Run'?$('easyRunTarget').value:$('intervalRunTarget').value,restTarget:type==='Interval Training'?$('intervalRestTarget').value:null,rounds:type==='Interval Training'?Number($('intervalRepeatCount').value):null,warmup:Number(type==='Easy Run'?$('easyWarmup').value:$('intervalWarmup').value)||0,cooldown:Number(type==='Easy Run'?$('easyCooldown').value:$('intervalCooldown').value)||0};
+      data.customPrograms.push({id:programId,name,startDate,weeks:repeat?weeks:1,repeatWeekly:repeat,days:repeat?selectedDays:[(start.getDay()+6)%7+1],type,template,createdAt:new Date().toISOString(),sessionCount:dates.length});
+      dates.forEach(item=>data.extraWorkouts.push({id:uid(),customProgramId:programId,programTitle:name,title:name,type,date:item.date,week:item.week,source:'Custom Program',completed:false,distance,customStages:JSON.parse(JSON.stringify(customStages)),notes:''}));
+      saveData();$('createPlanDialog').close();setSetupIntent('direct');
+      const first=dates[0];selectedCalendarDate=first.date;const firstDate=localDateFromKey(first.date);calendarCursor=new Date(firstDate.getFullYear(),firstDate.getMonth(),1);selectedCalendarWorkoutId=data.extraWorkouts.find(x=>x.customProgramId===programId&&x.date===first.date)?.id||null;
+      $('programNameInput').value='';$('programStartDate').value=dateKey(new Date());$('programRepeatWeekly').checked=false;$('programRepeatOptions').hidden=true;
+      data.settings.lastProgramTemplate=template;saveData();renderAll();showView('planView');
+      toast(`${dates.length} workout${dates.length===1?'':'s'} added to Calendar`);return;
+    }
+    pendingDirectRunDraft={title:`Start Running · ${type}`,type,stages:customStages};
+    $('createPlanDialog').close();setSetupIntent('direct');
     $('planForm').reset();$('planDate').value=dateKey(new Date());$('planNotes').value='';
     $('easyRunTarget').value='3000';$('easyWarmup').value='0';$('easyCooldown').value='0';$('intervalRepeatCount').value='5';$('intervalWarmup').value='0';$('intervalCooldown').value='0';
     easyModeValues={distance:'3000',time:'30:00'};intervalModeValues={distance:{run:'400',rest:'200'},time:{run:'30:00',rest:'02:00'}};
     setCreateRunMode('distance');refreshParameterSummaries();setCreatePlanType(selectedRunType);renderWorkoutTemplates();
-    selectRunType(created.type,created.id);renderAll();showView('runView');toast(`${created.title} added. Get ready to run.`);startRun();
+    renderAll();showView('runView');await startRun();
   });
   $('manualAddBtn').addEventListener('click',()=>{
     const now=new Date();
@@ -2226,8 +2580,9 @@
     backgroundNotice.hidden=false;
     backgroundNotice.querySelector('div').textContent='Keep Safari open and the screen awake while running. iOS may pause GPS when the page is locked or sent to the background.';
   }
-  if(run){paused=true;running=false;run.activeSince=null;$('startBtn').textContent='Resume Run';$('startBtn').disabled=false;renderRunTypeSelector();updateMetrics();renderLap();toast('Unfinished run restored. Tap Resume to restart GPS.');}
+  if(run){paused=true;running=false;run.activeSince=null;renderRunTypeSelector();updateMetrics();renderLap();showView('runView');toast('Unfinished run restored. Tap Resume to restart GPS.');}
   if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
-})();</script>
+})();
+</script>
 </body>
 </html>
