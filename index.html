@@ -545,6 +545,18 @@
     .template-empty{font-size:12px;color:var(--muted);padding:9px 0;min-height:40px;display:flex;align-items:center}
     .template-chip{flex:0 0 auto;min-height:44px;max-width:210px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);color:var(--text);font-size:12px;font-weight:720;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;touch-action:manipulation}
     .template-chip:active{border-color:var(--accent);background:rgba(255,122,61,.1)}
+    .suggested-interval-section{margin:0 0 13px;padding:0 0 11px;border-bottom:1px solid var(--line)}
+    .suggested-interval-section[hidden]{display:none!important}
+    .suggested-interval-heading{font-size:10px;letter-spacing:.12em;font-weight:800;color:var(--muted);margin:0 0 7px}
+    .suggested-interval-list{display:grid;grid-template-columns:1fr;gap:7px}
+    .suggested-interval-card:active{border-color:var(--accent);background:rgba(255,122,61,.08)}
+    .suggested-interval-card:focus-visible{outline:2px solid var(--map-accent);outline-offset:2px}
+    .suggested-interval-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .suggested-interval-card-head strong{font-size:12px;font-weight:780}
+    .suggested-interval-level{flex:0 0 auto;padding:3px 7px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--muted);font-size:9px;font-weight:750;letter-spacing:.04em;text-transform:uppercase}
+    .suggested-interval-dose{font-size:12px;font-weight:720;font-variant-numeric:tabular-nums}
+    .interval-template-guidance{margin:10px 0 0;padding:10px 11px;border-left:2px solid var(--accent);border-radius:0 9px 9px 0;background:rgba(255,122,61,.07);font-size:11px;line-height:1.45;color:var(--muted)}
+    .interval-template-guidance[hidden]{display:none!important}
     .create-params{padding:0!important;margin:0!important;background:transparent!important;border:0!important}
     .create-params[hidden]{display:none!important}
     .setting-panel{padding:0!important;margin:0 0 13px!important;border:0!important;background:transparent!important}
@@ -619,10 +631,11 @@
     .home-today-actions .btn:disabled{opacity:.44;filter:saturate(.55)}
     .home-section-head{margin-top:22px}
     .swipe-hint{margin:0 2px 8px;color:var(--muted);font-size:11px;line-height:1.45}
-    .swipe-row{position:relative;overflow:hidden;border-radius:18px;isolation:isolate;touch-action:pan-y;background:#FF453A}
+    .swipe-row{position:relative;overflow:hidden;border-radius:18px;isolation:isolate;touch-action:pan-y;background:transparent}
     .swipe-content{position:relative;z-index:2;transform:translateX(0);transition:transform .2s cubic-bezier(.2,.8,.2,1);will-change:transform}
-    .swipe-row.is-open .swipe-content,.swipe-row:focus-within .swipe-content{transform:translateX(-88px)}
-    .swipe-delete{position:absolute;z-index:1;top:0;right:0;bottom:0;width:88px;min-width:88px;border:0;border-radius:0;background:#FF453A;color:#fff;font-size:13px;font-weight:750;display:flex;align-items:center;justify-content:center;min-height:100%;touch-action:manipulation}
+    .swipe-row.is-open .swipe-content,.swipe-row.keyboard-open .swipe-content{transform:translateX(-88px)}
+    .swipe-delete{position:absolute;z-index:1;top:0;right:0;bottom:0;width:88px;min-width:88px;border:0;border-radius:0;background:#FF453A;color:#fff;font-size:13px;font-weight:750;display:flex;align-items:center;justify-content:center;min-height:100%;touch-action:manipulation;opacity:0;pointer-events:none;transition:opacity .18s ease}
+    .swipe-row.is-open .swipe-delete,.swipe-row.keyboard-open .swipe-delete{opacity:1;pointer-events:auto}
     .swipe-delete:active{background:#D92D25}
     .history-list .swipe-row{border:0}
     .history-list .run-item{margin:0;border-radius:18px!important;min-height:76px}
@@ -650,7 +663,7 @@
     .coach-export-card{margin-top:14px;padding:18px}
     .coach-export-card .btn{min-height:50px}
     .coach-export-card .footnote{font-size:11px}
-    .swipe-row:focus-within .swipe-delete{outline:2px solid #fff;outline-offset:-4px}
+    .swipe-row.keyboard-open .swipe-delete{outline:2px solid #fff;outline-offset:-4px}
     @media(max-width:380px){.home-secondary-actions{gap:7px}.home-secondary-actions .btn{font-size:12px;padding-left:8px;padding-right:8px}.coach-recent-metric{font-size:9px}}
     @media(prefers-reduced-motion:reduce){.swipe-content{transition:none!important}}
 
@@ -801,6 +814,97 @@
       #calendarGrid .calendar-day{min-height:44px!important}
     }
     @media(prefers-reduced-motion:reduce){.start-running-hub-btn{transition:none!important}}
+    .calendar-week-inline-details{margin:1px 4px 7px;padding:10px 11px 12px;border:1px solid var(--line);border-radius:13px;background:var(--panel2)}
+    .calendar-week-inline-header{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px}
+    .calendar-week-inline-details .selected-day-stage-list{margin-top:5px}
+    .calendar-week-inline-details .selected-day-stage:first-child{border-top:0}
+    .calendar-week-inline-details .program-start-btn{flex:none}
+    .running-lap-stage span:last-child{color:var(--success)!important;font-weight:800;font-variant-numeric:tabular-nums}
+    .run-history-entry{display:flex;flex-direction:column;gap:0}
+    .history-lap-details{padding:0 12px 10px;background:#111113;border-radius:0 0 17px 17px;color:var(--muted)}
+    .history-lap-details summary{font-size:10px;font-weight:750;cursor:pointer;list-style-position:inside;padding:5px 0}
+    .history-lap-details .selected-day-stage-list{margin-top:2px}
+    .completed-interval-breakdown{margin:14px 0;padding:13px 14px;border:1px solid var(--line);border-radius:15px;background:var(--panel2)}
+    .completed-interval-breakdown h3{margin:0 0 6px;font-size:13px}
+  
+    /* V7.20 — Calendar redesign: compact plan shelf, focused month grid and agenda timeline. */
+    .calendar-view{padding-bottom:18px}
+    .calendar-topbar{align-items:center!important;margin:3px 0 19px!important}
+    .calendar-title-block .page-title{font-size:32px!important;letter-spacing:-.06em!important;margin:0!important}
+    .calendar-topbar .calendar-today{min-width:68px;min-height:44px;border-radius:999px;background:rgba(255,122,61,.13);border-color:rgba(255,122,61,.42);font-size:12px;font-weight:800}
+    .my-programs-section{margin:0 0 23px!important}
+    .ongoing-plan-head{margin:0 1px 11px!important}
+    .ongoing-plan-head h2{font-size:17px!important;letter-spacing:-.035em!important}
+    .calendar-build-program{min-height:42px!important;padding:0 13px!important;border-radius:999px!important;font-size:11px!important}
+    .my-programs-list{display:flex!important;flex-direction:row!important;gap:10px!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:1px 1px 5px!important;margin:0 -1px;scrollbar-width:none}
+    .my-programs-list::-webkit-scrollbar{display:none}
+    .program-card{flex:0 0 min(84%,330px);min-width:0;min-height:86px!important;scroll-snap-align:start;padding:13px!important;border-radius:18px!important;gap:9px!important}
+    .program-card-name{font-size:13px!important}
+    .program-card-meta{font-size:10px!important;line-height:1.35!important}
+    .program-progress-track{height:4px!important;margin-top:9px!important}
+    .program-card-actions{flex-direction:row!important;gap:6px!important;flex-wrap:wrap;justify-content:flex-end}
+    .program-card-actions button{min-width:48px!important;min-height:44px!important;border-radius:11px!important;font-size:10px!important}
+    .ongoing-plan-empty{width:100%;padding:14px 14px!important;border:1px dashed #303945!important;border-radius:15px!important;background:#10141A!important;color:#929DAA!important}
+    #calendar-shell-anchor{display:flex!important;flex-direction:column;gap:17px;margin:0!important;padding:0!important;background:transparent!important;border:0!important}
+    .calendar-month-card{padding:17px 14px 13px;background:#11161D;border:1px solid #252E39;border-radius:23px}
+    .calendar-month-card .calendar-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 1px 15px!important}
+    .calendar-month{font-size:21px!important;font-weight:790!important;letter-spacing:-.05em!important}
+    .calendar-arrows{gap:6px!important}
+    .calendar-arrows button{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;border-radius:50%!important;background:#1C232C!important;border:1px solid #303A47!important;color:#F4F6F8!important;font-size:20px!important}
+    #calendarGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px 3px!important;margin:0!important}
+    #calendarGrid .calendar-weekday{padding:0 0 5px!important;color:#778391!important;font-size:9px!important;font-weight:800!important;letter-spacing:.08em!important}
+    #calendarGrid .calendar-day{min-width:0;min-height:48px!important;padding:5px 1px!important;gap:5px!important;border:1px solid transparent!important;border-radius:13px!important;background:transparent!important;color:#E9EDF2!important;font-size:13px!important;font-weight:700!important}
+    #calendarGrid .calendar-day:not(.empty):active{background:#222B35!important}
+    #calendarGrid .calendar-day.selected{background:#FF7A3D!important;border-color:#FF7A3D!important;box-shadow:none!important;color:#17100C!important}
+    #calendarGrid .calendar-day.today:not(.selected){border-color:rgba(255,122,61,.65)!important;color:#FF9A68!important}
+    #calendarGrid .calendar-day.today:before{display:none!important}
+    #calendarGrid .calendar-day .day-dots{display:flex;align-items:center;justify-content:center;gap:3px;height:5px}
+    #calendarGrid .day-dot{width:4px!important;height:4px!important;margin:0!important;border-radius:50%!important;background:#FF9A68!important}
+    #calendarGrid .day-dot.completed{background:#42C58A!important}
+    #calendarGrid .day-dot.run{background:#69B7E3!important}
+    #calendarGrid .calendar-day.selected .day-dot{background:#17100C!important;opacity:.75}
+    .calendar-month-card .calendar-legend{display:flex;justify-content:flex-start;gap:13px;margin:13px 2px 0!important;padding-top:11px;border-top:1px solid #252E39;color:#8994A1!important;font-size:10px!important}
+    .calendar-month-card .legend-item{gap:6px!important}
+    .calendar-month-card .day-dot{width:6px!important;height:6px!important}
+    .calendar-agenda-panel{margin:0!important;padding:15px 14px!important;border:1px solid #252E39!important;border-radius:20px!important;background:#0D1117!important}
+    .calendar-agenda-panel[hidden]{display:none!important}
+    .calendar-agenda-panel .selected-day-head{align-items:center;margin:0 1px 10px!important}
+    .calendar-agenda-panel .selected-day-head h2{font-size:16px!important;font-weight:780!important;letter-spacing:-.035em!important}
+    .calendar-agenda-panel .selected-day-group{margin-top:10px!important}
+    .calendar-agenda-panel .selected-day-card{margin-top:7px!important;padding:12px!important;border-radius:15px!important;background:#151B23!important;border-color:#28323E!important}
+    .calendar-agenda-panel .selected-day-stage{border-color:#28323E!important}
+    #weekPlanSection{display:block;margin:0!important;padding:17px 0 0!important;border-top:1px solid #252E39!important}
+    #weekPlanSection .calendar-week-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 11px!important;padding:0!important;border:0!important}
+    #weekPlanSection .calendar-week-head h2{margin:0!important;font-size:18px!important;font-weight:790!important;letter-spacing:-.045em!important}
+    #calendarWeekRange{color:#8994A1!important;font-size:10px!important;font-variant-numeric:tabular-nums}
+    #calendarWeekPlan{display:flex;flex-direction:column;gap:8px;padding-bottom:12px}
+    #calendarWeekPlan .calendar-week-row{display:grid!important;grid-template-columns:46px minmax(0,1fr);align-items:stretch;gap:9px!important;min-height:0!important;padding:9px!important;border-radius:17px!important;background:#11161D!important;border:1px solid #252E39!important}
+    #calendarWeekPlan .calendar-week-row.selected{border-color:rgba(255,122,61,.65)!important;background:#171A1F!important}
+    #calendarWeekPlan .calendar-week-row.today .calendar-week-date strong{color:#FF9A68!important}
+    #calendarWeekPlan .calendar-week-date{width:auto!important;min-width:0!important;align-self:stretch;justify-content:center;gap:3px!important;padding:7px 0;border-right:1px solid #28323E}
+    #calendarWeekPlan .calendar-week-date span{font-size:8px!important;letter-spacing:.1em!important;color:#8792A0!important}
+    #calendarWeekPlan .calendar-week-date strong{font-size:20px!important;font-weight:760!important;color:#F4F6F8!important}
+    #calendarWeekPlan .calendar-week-body{gap:3px!important;min-width:0}
+    #calendarWeekPlan .calendar-week-workout{min-height:44px!important;padding:7px 8px!important;border-radius:11px!important}
+    #calendarWeekPlan .calendar-week-workout-name{font-size:12px!important;font-weight:760!important}
+    #calendarWeekPlan .calendar-week-workout.selected{background:rgba(255,122,61,.13)!important;color:#FF9A68!important}
+    #calendarWeekPlan .calendar-week-workout-status{width:7px!important;height:7px!important}
+    #calendarWeekPlan .calendar-week-inline-details{margin:2px 3px 5px!important;padding:12px!important;border-radius:13px!important;background:#1A212A!important;border-color:#303B49!important}
+    #calendarWeekPlan .calendar-week-inline-header{font-size:12px!important}
+    #calendarWeekPlan .selected-day-stage-list{margin-top:8px!important}
+    #calendarWeekPlan .selected-day-stage{padding-top:8px!important;border-color:#303B49!important}
+    #calendarWeekPlan .program-start-btn{min-height:40px!important;border-radius:999px!important}
+    .calendar-week-empty{padding:17px!important;border-radius:15px!important;background:#11161D!important;border:1px dashed #303A47!important;color:#8994A1!important}
+    .calendar-view button:focus-visible{outline:2px solid #69B7E3!important;outline-offset:3px!important}
+    @media(max-width:380px){
+      .calendar-title-block .page-title{font-size:29px!important}
+      .calendar-month-card{padding:14px 10px 11px}
+      #calendarGrid{gap:3px 2px!important}
+      #calendarGrid .calendar-day{min-height:44px!important;border-radius:11px!important}
+      #calendarWeekPlan .calendar-week-row{grid-template-columns:42px minmax(0,1fr);gap:7px!important;padding:8px!important}
+      .program-card{flex-basis:88%}
+    }
+    @media(prefers-reduced-motion:reduce){.my-programs-list{scroll-behavior:auto!important;scroll-snap-type:none!important}}
 
   </style>
 </head>
@@ -898,6 +1002,10 @@
           <div><strong id="completedDuration">00:00</strong><label>Duration</label></div>
           <div><strong id="completedPace">--:--</strong><label>Average Pace</label></div>
         </div>
+        <section id="completedIntervalBreakdown" class="completed-interval-breakdown" hidden>
+          <h3>Running Laps</h3>
+          <div id="completedIntervalLaps"></div>
+        </section>
         <section class="completed-route-section" id="completedRouteSection" hidden>
           <div class="completed-route-heading">Route</div>
           <div id="completedRouteMap" class="completed-route-map" role="region" aria-label="Street map showing the completed GPS route" hidden></div>
@@ -908,23 +1016,27 @@
         <div class="completed-route-unavailable" id="completedRouteUnavailable" hidden>No GPS route was recorded for this run.</div>
       </section>
     </section>
-    <section class="view" id="planView">
-      <div class="calendar-title-row"><h1 class="page-title">Calendar</h1></div>
+    <section class="view calendar-view" id="planView">
+      <div class="calendar-title-row calendar-topbar">
+        <div class="calendar-title-block"><h1 class="page-title">Calendar</h1></div>
+        <button type="button" class="calendar-today" id="calendarToday" aria-label="Go to today">Today</button>
+      </div>
       <section class="my-programs-section" id="ongoingPlanSection" aria-labelledby="myProgramsTitle">
         <div class="section-head ongoing-plan-head"><h2 id="myProgramsTitle">Ongoing Plan</h2><button class="btn btn-primary calendar-build-program" id="calendarBuildProgram" type="button">＋ Build Program</button></div>
         <div id="myProgramsList" class="my-programs-list"></div>
       </section>
-      <section class="calendar-shell" id="calendar-shell-anchor" aria-label="Monthly calendar and selected date">
-        <div class="calendar-head">
-          <div class="calendar-month" id="calendarMonthLabel">November 2026</div>
-          <div class="calendar-head-actions">
-            <button type="button" class="calendar-today" id="calendarToday" aria-label="Go to today">Today</button>
-            <div class="calendar-arrows"><button type="button" id="calendarPrev" aria-label="Previous month">‹</button><button type="button" id="calendarNext" aria-label="Next month">›</button></div>
+      <section class="calendar-shell" id="calendar-shell-anchor" aria-label="Training calendar">
+        <section class="calendar-month-card" aria-label="Monthly overview">
+          <div class="calendar-head">
+            <div class="calendar-month" id="calendarMonthLabel">November 2026</div>
+            <div class="calendar-head-actions">
+              <div class="calendar-arrows"><button type="button" id="calendarPrev" aria-label="Previous month">‹</button><button type="button" id="calendarNext" aria-label="Next month">›</button></div>
+            </div>
           </div>
-        </div>
-        <div class="calendar-grid" id="calendarGrid" aria-label="Training calendar"></div>
-        <div class="calendar-legend"><span class="legend-item"><i class="day-dot"></i>Scheduled</span><span class="legend-item"><i class="day-dot completed"></i>Completed</span><span class="legend-item"><i class="day-dot run"></i>Run History</span></div>
-        <section class="selected-day-panel" id="selectedDayPanel" aria-live="polite">
+          <div class="calendar-grid" id="calendarGrid" aria-label="Training calendar"></div>
+          <div class="calendar-legend"><span class="legend-item"><i class="day-dot"></i>Scheduled</span><span class="legend-item"><i class="day-dot completed"></i>Completed</span><span class="legend-item"><i class="day-dot run"></i>Run history</span></div>
+        </section>
+        <section class="selected-day-panel calendar-agenda-panel" id="selectedDayPanel" aria-live="polite">
           <div class="selected-day-head"><h2 id="selectedDayTitle">Selected Day</h2><span id="selectedDayCount"></span></div>
           <div id="selectedDayPlans"></div>
           <div id="selectedDayRuns"></div>
@@ -1383,6 +1495,7 @@
   let calendarCursor = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
   let selectedCalendarDate = dateKey(new Date());
   let selectedCalendarWorkoutId = null;
+  let expandedWeekWorkoutId = null;
 
   function loadData(){
     try { const d = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); return {plans:Array.isArray(d.plans)?d.plans:[], extraWorkouts:Array.isArray(d.extraWorkouts)?d.extraWorkouts:[], customPrograms:Array.isArray(d.customPrograms)?d.customPrograms:[], runs:Array.isArray(d.runs)?d.runs:[], settings: d.settings && typeof d.settings==='object' ? d.settings : {}}; }
@@ -1424,26 +1537,79 @@
     const [m,sec]=pace.split(':').map(Number);
     return `${m} minutes ${sec} seconds`;
   }
-  const voiceQueue=[]; let voiceBusy=false;
-  function speakEnglish(text,priority='normal'){
-    if(!('speechSynthesis' in window) || !data.settings.voiceEnabled || !text) return;
+  const voiceQueue=[]; let voiceBusy=false,voiceGeneration=0,voiceWatchdog=null,voiceWaitTimer=null;
+  function stopVoicePlayback(){
+    voiceGeneration++;voiceQueue.length=0;voiceBusy=false;
+    if(voiceWatchdog){clearTimeout(voiceWatchdog);voiceWatchdog=null;}
+    if(voiceWaitTimer){clearTimeout(voiceWaitTimer);voiceWaitTimer=null;}
+    if(window.speechSynthesis){try{window.speechSynthesis.cancel();}catch(e){console.warn('Unable to cancel speech synthesis',e);}}
+  }
+  // iOS Safari can defer the speech voice list and may require audio to be
+  // primed in the original user gesture before GPS callbacks can speak.
+  function primeVoicePlayback(){
+    const synthesis=window.speechSynthesis,Utterance=window.SpeechSynthesisUtterance||window.webkitSpeechSynthesisUtterance;
+    if(!synthesis||!Utterance)return false;
     try{
-      if(priority==='urgent'){voiceQueue.length=0;window.speechSynthesis.cancel();voiceBusy=false;}
-      voiceQueue.push(text); if(!voiceBusy) playNextVoice();
-    }catch(e){ console.warn('Browser speech synthesis unavailable',e); }
+      if(typeof synthesis.resume==='function')synthesis.resume();
+      const prime=new Utterance(' ');prime.lang='en-AU';prime.volume=0;prime.rate=1;
+      prime.onend=()=>{};prime.onerror=()=>{};synthesis.speak(prime);return true;
+    }catch(error){console.warn('Unable to prime Australian English voice playback',error);return false;}
+  }
+  function speakEnglish(text,priority='normal',force=false){
+    if(!('speechSynthesis' in window)||!text||(!force&&!data.settings.voiceEnabled))return false;
+    try{
+      if(priority==='urgent')stopVoicePlayback();
+      voiceQueue.push({text:String(text),force,token:voiceGeneration,voiceWaits:0});
+      if(!voiceBusy&&!voiceWaitTimer)playNextVoice();
+      return true;
+    }catch(e){console.warn('Browser speech synthesis unavailable',e);return false;}
   }
   function playNextVoice(){
-    if(!voiceQueue.length || !data.settings.voiceEnabled){voiceBusy=false;return;}
-    if(!('speechSynthesis' in window)){voiceQueue.length=0;voiceBusy=false;return;}
+    if(voiceBusy||voiceWaitTimer)return;
+    const item=voiceQueue.shift();if(!item)return;
+    if(item.token!==voiceGeneration||(!item.force&&!data.settings.voiceEnabled)){playNextVoice();return;}
+    const synthesis=window.speechSynthesis;
+    const Utterance=window.SpeechSynthesisUtterance||window.webkitSpeechSynthesisUtterance;
+    if(!synthesis||!Utterance){voiceQueue.length=0;return;}
+    let voices=[];
+    try{voices=typeof synthesis.getVoices==='function'?synthesis.getVoices():[];}catch(error){console.warn('Unable to read speech voices',error);}
+    // Safari often returns an empty list during initial page load. Give it a
+    // short window to populate en-AU voices; then let the browser resolve the
+    // utterance's explicit en-AU language if no named voice is exposed.
+    if(!voices.length&&item.voiceWaits<8){
+      item.voiceWaits++;voiceQueue.unshift(item);
+      voiceWaitTimer=setTimeout(()=>{voiceWaitTimer=null;playNextVoice();},200);return;
+    }
     voiceBusy=true;
-    const utterance=new SpeechSynthesisUtterance(voiceQueue.shift());
-    utterance.lang='en-AU'; utterance.rate=0.92; utterance.pitch=0.98;
-    const voices=window.speechSynthesis.getVoices();
-    const englishVoice=voices.filter(v=>/^en[-_]AU/i.test(v.lang)).sort((a,b)=>String(b.name).localeCompare(String(a.name)))[0]||voices.find(v=>/^en[-_]GB/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));
-    if(englishVoice) utterance.voice=englishVoice;
-    utterance.onend=()=>{voiceBusy=false;playNextVoice();};
-    utterance.onerror=()=>{voiceBusy=false;playNextVoice();};
-    window.speechSynthesis.speak(utterance);
+    const generation=voiceGeneration,utterance=new Utterance(item.text);
+    utterance.lang='en-AU';utterance.rate=0.92;utterance.pitch=0.98;
+    const australian=voices.filter(v=>/^en[-_]AU(?:$|[-_])/i.test(String(v.lang||''))).sort((a,b)=>String(a.name).localeCompare(String(b.name)))[0];
+    if(australian)utterance.voice=australian;
+    let settled=false;
+    const settle=()=>{
+      if(settled)return;settled=true;
+      if(voiceWatchdog){clearTimeout(voiceWatchdog);voiceWatchdog=null;}
+      if(generation!==voiceGeneration)return;
+      voiceBusy=false;playNextVoice();
+    };
+    utterance.onend=settle;
+    utterance.onerror=event=>{console.warn('Speech synthesis error',event?.error||'unknown');if(item.force)toast('Voice playback failed. Check iPhone audio and speech settings.');settle();};
+    try{
+      if(typeof synthesis.resume==='function')synthesis.resume();
+      synthesis.speak(utterance);
+      voiceWatchdog=setTimeout(()=>{
+        if(settled||generation!==voiceGeneration)return;
+        console.warn('Speech synthesis did not complete before timeout');
+        try{synthesis.cancel();}catch(e){}
+        settle();
+      },30000);
+    }catch(e){console.warn('Unable to start speech synthesis',e);if(item.force)toast('Unable to start voice playback.');settle();}
+  }
+  if('speechSynthesis' in window){
+    const synthesis=window.speechSynthesis;
+    const onVoicesChanged=()=>{if(!voiceBusy&&voiceQueue.length){if(voiceWaitTimer){clearTimeout(voiceWaitTimer);voiceWaitTimer=null;}playNextVoice();}};
+    if(typeof synthesis.addEventListener==='function')synthesis.addEventListener('voiceschanged',onVoicesChanged);
+    else{const previous=synthesis.onvoiceschanged;synthesis.onvoiceschanged=event=>{if(typeof previous==='function')previous.call(synthesis,event);onVoicesChanged();};}
   }
   function announceKilometre(currentSpeed){
     if(!run || !running || paused || !data.settings.voiceEnabled) return;
@@ -1611,7 +1777,7 @@
     if(!stage){panel.hidden=true;return;}
     const elapsed=activeRun.elapsed-(activeRun.stageStartElapsed||0),dist=activeRun.distance-(activeRun.stageStartDistance||0),progress=stage.kind==='time'?elapsed/stage.target:dist/stage.target;
     const remaining=stage.kind==='time'?Math.max(0,stage.target-elapsed):Math.max(0,stage.target-dist);
-    $('lapHeading').textContent=stage.repIndex?`ROUND ${stage.repIndex} OF ${stage.repTotal}`:`LAP ${idx+1}`;$('lapCount').textContent=stage.repIndex?`Round ${stage.repIndex} of ${stage.repTotal}`:`${idx+1} / ${stages.length}`;$('lapType').textContent=stage.name.startsWith('Run')?'RUN':stage.name.startsWith('Rest')?'REST':stage.kind.toUpperCase();$('lapStage').textContent=stage.name;$('lapTarget').textContent=stage.detail;$('lapProgressBar').style.width=`${Math.min(100,Math.max(0,progress*100))}%`;
+    $('lapHeading').textContent=stage.repIndex?`ROUND ${stage.repIndex} OF ${stage.repTotal}`:`LAP ${idx+1}`;$('lapCount').textContent=stage.repIndex?`Round ${stage.repIndex} of ${stage.repTotal}`:`${idx+1} / ${stages.length}`;$('lapType').textContent=stage.intervalRole==='run'||stage.name.startsWith('Run')?'RUN':(stage.intervalRole==='recovery'||stage.intervalRole==='set-recovery'||stage.name.startsWith('Rest'))?'RECOVERY':stage.kind.toUpperCase();$('lapStage').textContent=stage.name;$('lapTarget').textContent=stage.detail;$('lapProgressBar').style.width=`${Math.min(100,Math.max(0,progress*100))}%`;
     $('lapProgressText').textContent=stage.kind==='time'?`${formatClock(elapsed)} / ${formatClock(stage.target)}`:`${dist<1000?Math.floor(dist)+' m':(dist/1000).toFixed(2)+' km'} / ${stage.target<1000?stage.target+' m':(stage.target/1000).toFixed(2)+' km'}`;
     $('lapRemaining').textContent=stage.kind==='time'?`${formatClock(remaining)} remaining`:`${remaining<1000?Math.ceil(remaining)+' m':(remaining/1000).toFixed(2)+' km'} remaining`;
     const next=stages[idx+1];$('lapNext').textContent=next?`Next · ${next.name} — ${next.detail}`:'Final stage';$('prevLapBtn').disabled=idx<=0;$('nextLapBtn').disabled=idx>=stages.length-1;
@@ -1624,13 +1790,27 @@
     }
     return stage.cue||`Start ${stage.name}.`;
   }
+  function isRunningIntervalStage(stage){return !!stage&&(stage.intervalRole==='run'||/^run(?:\s|$)/i.test(String(stage.name||'')));}
+  function completedStageRecord(stage,distanceKm,elapsed){
+    const record={name:stage?.name||'Stage',kind:stage?.kind||'time',distanceKm:Math.max(0,Number(distanceKm)||0),elapsed:Math.max(0,Number(elapsed)||0)};
+    ['intervalRole','trainingFocus','primaryEnergySystem','secondaryEnergyContribution','trainingObjective','intensityTarget','recoveryMode','setIndex','setTotal','repIndex','repTotal'].forEach(key=>{if(stage&&stage[key]!==undefined)record[key]=stage[key];});
+    if(isRunningIntervalStage(stage))record.paceSec=record.distanceKm>0&&record.elapsed>0?record.elapsed/record.distanceKm:null;
+    return record;
+  }
+  function savedStagePace(stage){
+    if(!isRunningIntervalStage(stage))return null;
+    const saved=Number(stage.paceSec);
+    if(Number.isFinite(saved)&&saved>0)return saved;
+    const km=Number(stage.distanceKm),elapsed=Number(stage.elapsed);
+    return km>0&&elapsed>0?elapsed/km:null;
+  }
   function advanceLap(manual=false){
     if(!run?.stages?.length)return;
     const previous=run.stages[run.stageIndex];
     if(!previous)return;
     run.lapRecords=run.lapRecords||[];
     if(run.stageIndex>=run.stages.length-1){speakEnglish('All workout stages complete. Great work.');finishRun();return;}
-    run.lapRecords.push({name:previous.name,kind:previous.kind,distanceKm:(run.distance-run.stageStartDistance)/1000,elapsed:run.elapsed-run.stageStartElapsed});
+    run.lapRecords.push(completedStageRecord(previous,(run.distance-run.stageStartDistance)/1000,run.elapsed-run.stageStartElapsed));
     run.stageIndex++;run.stageStartDistance=run.distance;run.stageStartElapsed=run.elapsed;renderLap();persistActiveRun(true);
     const stage=run.stages[run.stageIndex];speakEnglish(stageVoiceCue(stage));toast(stage.repIndex?`Round ${stage.repIndex} of ${stage.repTotal} · ${stage.name.split(' · ')[0]}`:`Starting ${stage.name}`);
   }
@@ -1788,6 +1968,7 @@
     $('completedDistance').textContent=Number(record.distanceKm||0).toFixed(2);
     $('completedDuration').textContent=formatClock(record.elapsed);
     $('completedPace').textContent=formatPace(record.paceSec);
+    const lapHost=$('completedIntervalLaps'),lapPanel=$('completedIntervalBreakdown');lapHost.replaceChildren();const runningLaps=(record.stages||[]).filter(stage=>isRunningIntervalStage(stage));lapPanel.hidden=!runningLaps.length;if(runningLaps.length){renderStageRows(lapHost,record.stages);}
     const points=Array.isArray(record.routePoints)?record.routePoints.filter(p=>Number.isFinite(Number(p.lat))&&Number.isFinite(Number(p.lon))&&Math.abs(Number(p.lat))<=90&&Math.abs(Number(p.lon))<=180):[];
     const hasRoute=points.length>=2;
     const map=$('completedRouteMap'),canvas=$('completedRouteCanvas'),status=$('completedRouteMapStatus');
@@ -1827,8 +2008,7 @@
   async function finishRun(){
     if(!run||finishingRun)return;
     syncElapsed();finishingRun=true;running=false;paused=true;run.activeSince=null;persistActiveRun(true);
-    if('speechSynthesis' in window) window.speechSynthesis.cancel();
-    voiceQueue.length=0;voiceBusy=false;
+    stopVoicePlayback();
     await stopWatch();stopRunTimer();
     const isShort=run.distance<30||run.elapsed<10;
     if(isShort){
@@ -1842,9 +2022,9 @@
     const rpeInput=window.prompt('RPE for this run (0–10, optional). For example, 3 = easy and 8 = very hard.','');
     const rpeValue=rpeInput===null||rpeInput.trim()===''?null:Math.max(0,Math.min(10,Number(rpeInput)));
     const noteInput=window.prompt('How did you feel? Any symptoms or talk-test notes? (Optional)','');
-    const completedStages=(run.lapRecords||[]).concat(run.stageIndex<run.stages.length?[{name:run.stages[run.stageIndex].name,kind:run.stages[run.stageIndex].kind,distanceKm:(run.distance-run.stageStartDistance)/1000,elapsed:run.elapsed-run.stageStartElapsed}]:[]);
+    const completedStages=(run.lapRecords||[]).concat(run.stageIndex<run.stages.length?[completedStageRecord(run.stages[run.stageIndex],(run.distance-run.stageStartDistance)/1000,run.elapsed-run.stageStartElapsed)]:[]);
     const routePoints=(run.points||[]).filter(p=>Number.isFinite(Number(p.lat))&&Number.isFinite(Number(p.lon))&&Math.abs(Number(p.lat))<=90&&Math.abs(Number(p.lon))<=180).map(p=>({lat:Number(p.lat),lon:Number(p.lon),t:Number(p.t)||0}));
-    const saved={id:run.id,date:run.startTime,distanceKm:run.distance/1000,elapsed:run.elapsed,paceSec:run.distance>0?run.elapsed/(run.distance/1000):null,maxSpeed:run.maxSpeed,planTitle:run.planTitle,planId:run.planId,workoutCategory:run.workoutCategory||'free',note:noteInput||'',source:'GPS',rpe:Number.isFinite(rpeValue)?rpeValue:null,stages:completedStages,routePoints};
+    const firstIntervalStage=(run.stages||[]).find(stage=>stage.trainingFocus);const saved={id:run.id,date:run.startTime,distanceKm:run.distance/1000,elapsed:run.elapsed,paceSec:run.distance>0?run.elapsed/(run.distance/1000):null,maxSpeed:run.maxSpeed,planTitle:run.planTitle,planId:run.planId,workoutCategory:run.workoutCategory||'free',trainingFocus:firstIntervalStage?.trainingFocus||null,primaryEnergySystem:firstIntervalStage?.primaryEnergySystem||null,trainingObjective:firstIntervalStage?.trainingObjective||null,secondaryEnergyContribution:firstIntervalStage?.secondaryEnergyContribution||null,intensityTarget:firstIntervalStage?.intensityTarget||null,note:noteInput||'',source:'GPS',rpe:Number.isFinite(rpeValue)?rpeValue:null,stages:completedStages,routePoints};
     data.runs.unshift(saved);savedRun=saved;
     const p=findWorkoutById(run.planId);if(p)p.completed=true;
     saveData();toast('Run saved.');
@@ -1884,6 +2064,8 @@
     const row=document.createElement('div');row.className='swipe-row';row.setAttribute('data-swipe-label',label);
     const action=document.createElement('button');action.type='button';action.className='swipe-delete';action.textContent='Delete';action.setAttribute('aria-label',`Delete ${label}`);action.setAttribute('title',`Delete ${label}`);
     action.addEventListener('click',event=>{event.stopPropagation();closeSwipeRows();onDelete();});
+    action.addEventListener('focus',()=>row.classList.add('keyboard-open'));
+    action.addEventListener('blur',()=>row.classList.remove('keyboard-open'));
     content.classList.add('swipe-content');row.append(content,action);
     let start=null;
     row.addEventListener('pointerdown',event=>{
@@ -1920,9 +2102,10 @@
     const totalKm=runs.reduce((s,r)=>s+r.distanceKm,0),totalTime=runs.reduce((s,r)=>s+r.elapsed,0);
     $('historyTotalKm').textContent=totalKm.toFixed(1);$('historyTotalRuns').textContent=runs.length;$('historyTotalTime').textContent=(totalTime/3600).toFixed(1)+'h';
     if(!runs.length){list.innerHTML='<div class="empty">No runs yet.<br>Record a GPS run or add one manually.</div>';return;}
-    runs.forEach(r=>{const item=document.createElement('div');item.className='run-item';item.innerHTML=`<div class="run-icon">↗</div><div class="item-main"><div class="item-title"></div><div class="item-meta"></div></div><div class="run-value"><strong>${r.distanceKm.toFixed(2)} km</strong><span>${formatPace(r.paceSec)} /km</span></div>`;
-      item.querySelector('.item-title').textContent=r.planTitle||'Free run';item.querySelector('.item-meta').textContent=`${formatDate(r.date)} · ${formatClock(r.elapsed)} · ${r.source||'Manual'}${r.note?' · '+r.note:''}`;
-      appendSwipeDelete(list,item,`${r.distanceKm.toFixed(2)} km run`,()=>removeRunRecord(r.id));
+    runs.forEach(r=>{const entry=document.createElement('div');entry.className='run-history-entry';const item=document.createElement('div');item.className='run-item';item.innerHTML=`<div class="run-icon">↗</div><div class="item-main"><div class="item-title"></div><div class="item-meta"></div></div><div class="run-value"><strong>${r.distanceKm.toFixed(2)} km</strong><span>${formatPace(r.paceSec)} /km</span></div>`;
+      item.querySelector('.item-title').textContent=r.planTitle||'Free run';item.querySelector('.item-meta').textContent=`${formatDate(r.date)} · ${formatClock(r.elapsed)} · ${r.source||'Manual'}${r.note?' · '+r.note:''}`;entry.appendChild(item);
+      const runningLaps=(r.stages||[]).filter(stage=>isRunningIntervalStage(stage));if(runningLaps.length){const details=document.createElement('details');details.className='history-lap-details';const summary=document.createElement('summary');summary.textContent=`Running laps · ${runningLaps.length}`;details.appendChild(summary);renderStageRows(details,r.stages);entry.appendChild(details);}
+      appendSwipeDelete(list,entry,`${r.distanceKm.toFixed(2)} km run`,()=>removeRunRecord(r.id));
     });
   }
   function renderSummary(){
@@ -1983,7 +2166,7 @@
       const meta=document.createElement('div');meta.className='program-card-meta';meta.textContent=`${program.type||'Workout'} · ${completed}/${total} sessions completed · ${program.weeks||1} week${Number(program.weeks||1)===1?'':'s'}`;
       const track=document.createElement('div');track.className='program-progress-track';const fill=document.createElement('span');fill.style.width=pct+'%';track.appendChild(fill);main.append(name,meta,track);
       const actions=document.createElement('div');actions.className='program-card-actions';
-      const view=document.createElement('button');view.type='button';view.textContent='View';view.addEventListener('click',()=>{const next=sessions.find(x=>!x.completed)||sessions[0];if(!next){toast('This program has no scheduled workouts.');return;}selectedCalendarDate=next.date;const d=localDateFromKey(next.date);calendarCursor=new Date(d.getFullYear(),d.getMonth(),1);selectedCalendarWorkoutId=next.id;renderCalendar();$('calendar-shell-anchor')?.scrollIntoView({behavior:'smooth',block:'start'});});
+      const view=document.createElement('button');view.type='button';view.textContent='View';view.addEventListener('click',()=>{const next=sessions.find(x=>!x.completed)||sessions[0];if(!next){toast('This program has no scheduled workouts.');return;}selectedCalendarDate=next.date;const d=localDateFromKey(next.date);calendarCursor=new Date(d.getFullYear(),d.getMonth(),1);selectedCalendarWorkoutId=next.id;expandedWeekWorkoutId=next.id;renderCalendar();$('calendar-shell-anchor')?.scrollIntoView({behavior:'smooth',block:'start'});});
       const del=document.createElement('button');del.type='button';del.className='program-delete';del.textContent='Delete';del.addEventListener('click',()=>{if(!window.confirm(`Delete “${program.name}” and all its scheduled workouts?`))return;const previousPrograms=data.customPrograms.slice(),previousSessions=data.extraWorkouts.filter(x=>x.customProgramId===program.id);data.customPrograms=data.customPrograms.filter(x=>x.id!==program.id);data.extraWorkouts=data.extraWorkouts.filter(x=>x.customProgramId!==program.id);saveData();renderAll();toastUndo('Program deleted',()=>{data.customPrograms=previousPrograms;data.extraWorkouts.push(...previousSessions);saveData();renderAll();toast('Program restored');});});
       actions.append(view,del);card.append(main,actions);host.appendChild(card);
     });
@@ -2024,40 +2207,38 @@
   function renderStageRows(container,stages){
     if(!Array.isArray(stages)||!stages.length)return;
     const list=document.createElement('div');list.className='selected-day-stage-list';
+    const append=(stage,prefix='')=>{
+      const row=document.createElement('div');row.className='selected-day-stage'+(isRunningIntervalStage(stage)?' running-lap-stage':'');
+      const a=document.createElement('span');a.textContent=`${prefix}${stage.name||'Stage'}`;
+      const b=document.createElement('span');const pace=savedStagePace(stage);
+      if(pace!==null)b.textContent=`${formatPace(pace)} /km`;
+      else if(Number.isFinite(Number(stage.elapsed))&&Number(stage.elapsed)>0)b.textContent=`${formatClock(stage.elapsed)} · ${Number(stage.distanceKm||0).toFixed(2)} km`;
+      else b.textContent=formatStageTarget(stage);
+      row.append(a,b);list.appendChild(row);
+    };
     stages.forEach(stage=>{
       if(stage.type==='repeat'){
         const head=document.createElement('div');head.className='selected-day-stage';
         const left=document.createElement('span');left.textContent=stage.name||'Intervals';
-        const right=document.createElement('span');right.textContent=`${stage.repetitions||1} Rounds`;
+        const right=document.createElement('span');right.textContent=`${stage.setTotal&&stage.setTotal>1?`Set ${stage.setIndex} · `:''}${stage.repetitions||1} reps`;
         head.append(left,right);list.appendChild(head);
-        (stage.stages||[]).forEach(child=>{
-          const row=document.createElement('div');row.className='selected-day-stage';
-          const a=document.createElement('span');a.textContent=`↳ ${child.name||'Stage'}`;
-          const b=document.createElement('span');b.textContent=formatStageTarget(child);
-          row.append(a,b);list.appendChild(row);
-        });
-      }else{
-        const row=document.createElement('div');row.className='selected-day-stage';
-        const a=document.createElement('span');a.textContent=stage.name||'Stage';
-        const b=document.createElement('span');b.textContent=formatStageTarget(stage);
-        row.append(a,b);list.appendChild(row);
-      }
+        (stage.stages||[]).forEach(child=>append(child,'↳ '));
+      }else append(stage);
     });
     container.appendChild(list);
   }
   function deleteCalendarPlan(planId){
     const plan=findWorkoutById(planId);if(!plan)return;
-    const fixed=!!plan.programId,collection=fixed?data.plans:data.extraWorkouts;
-    const index=collection.findIndex(item=>item.id===planId);if(index<0)return;
-    const previous={cancelled:plan.cancelled,cancelledAt:plan.cancelledAt},previousSelection=selectedCalendarWorkoutId;
-    if(fixed){plan.cancelled=true;plan.cancelledAt=new Date().toISOString();}
-    else collection.splice(index,1);
+    const previous={cancelled:!!plan.cancelled,selectedCalendarDate,selectedCalendarWorkoutId,expandedWeekWorkoutId};
+    if(plan.programId){plan.cancelled=true;}
+    else data.extraWorkouts=data.extraWorkouts.filter(item=>item.id!==planId);
     if(selectedCalendarWorkoutId===planId)selectedCalendarWorkoutId=null;
-    saveData();renderAll();renderCalendar();
-    toastUndo('Workout removed',()=>{
-      if(fixed){plan.cancelled=previous.cancelled;plan.cancelledAt=previous.cancelledAt;}
-      else collection.splice(Math.min(index,collection.length),0,plan);
-      selectedCalendarWorkoutId=previousSelection;saveData();renderAll();renderCalendar();toast('Workout restored');
+    if(expandedWeekWorkoutId===planId)expandedWeekWorkoutId=null;
+    saveData();renderCalendar();renderHome();toastUndo('Workout deleted',()=>{
+      if(plan.programId)plan.cancelled=previous.cancelled;
+      else if(!data.extraWorkouts.some(item=>item.id===planId))data.extraWorkouts.push(plan);
+      selectedCalendarDate=previous.selectedCalendarDate;selectedCalendarWorkoutId=previous.selectedCalendarWorkoutId;expandedWeekWorkoutId=previous.expandedWeekWorkoutId;
+      saveData();renderAll();toast('Workout restored');
     });
   }
   function deleteCalendarRun(runId){removeRunRecord(runId);renderCalendar();}
@@ -2068,7 +2249,7 @@
       ...data.plans.filter(p=>p.programId===RUNNA_PLAN_ID&&!p.cancelled&&p.date===selectedCalendarDate),
       ...data.extraWorkouts.filter(p=>p.date===selectedCalendarDate)
     ];
-    const selectedPlan=plans.find(p=>p.id===selectedCalendarWorkoutId)||null;
+    const selectedPlan=selectedCalendarWorkoutId===expandedWeekWorkoutId?null:(plans.find(p=>p.id===selectedCalendarWorkoutId)||null);
     const records=data.runs.filter(r=>dateKey(r.date)===selectedCalendarDate).sort((a,b)=>new Date(a.date)-new Date(b.date));
     $('selectedDayCount').textContent='';
     const panel=$('selectedDayPanel');panel.hidden=!selectedPlan&&!records.length;
@@ -2112,6 +2293,17 @@
     }
   }
 
+  function renderWeekWorkoutDetails(host,plan){
+    const panel=document.createElement('div');panel.className='calendar-week-inline-details';panel.setAttribute('aria-label',`${plan.type||plan.title||'Workout'} details`);
+    const header=document.createElement('div');header.className='calendar-week-inline-header';
+    const title=document.createElement('strong');title.textContent=plan.programTitle||plan.title||plan.type||'Workout';header.appendChild(title);
+    if(!plan.completed&&!plan.cancelled){const start=document.createElement('button');start.type='button';start.className='program-start-btn';start.textContent='Start';start.disabled=!!run;start.addEventListener('click',event=>{event.stopPropagation();openRunForPlan(plan);});header.appendChild(start);}
+    panel.appendChild(header);
+    if(Array.isArray(plan.customStages)&&plan.customStages.length)renderStageRows(panel,plan.customStages);
+    else{const meta=document.createElement('div');meta.className='selected-day-note';meta.textContent=workoutCalendarMeta(plan);panel.appendChild(meta);}
+    if(plan.notes&&!plan.programId){const note=document.createElement('div');note.className='selected-day-note';note.textContent=plan.notes;panel.appendChild(note);}
+    appendSwipeDelete(host,panel,`${plan.type||'workout'} plan`,()=>deleteCalendarPlan(plan.id));
+  }
   function renderCalendar(){
     const year=calendarCursor.getFullYear(),month=calendarCursor.getMonth();
     $('calendarMonthLabel').textContent=calendarCursor.toLocaleDateString('en-AU',{month:'long',year:'numeric'});
@@ -2128,7 +2320,7 @@
       btn.setAttribute('aria-label',`${key}${hasPlan?' · workout planned':''}${runs.length?' · run recorded':''}`);
       const dots=[];if(hasPlan)dots.push(completed?'completed':'planned');if(runs.length)dots.push('run');
       btn.innerHTML=`<span>${day}</span><span class="day-dots">${dots.map(kind=>`<i class="day-dot ${kind}"></i>`).join('')}</span>`;
-      btn.addEventListener('click',()=>{selectedCalendarDate=key;selectedCalendarWorkoutId=null;renderCalendar();});grid.appendChild(btn);
+      btn.addEventListener('click',()=>{selectedCalendarDate=key;selectedCalendarWorkoutId=null;expandedWeekWorkoutId=null;renderCalendar();});grid.appendChild(btn);
     }
     const trailing=(7-((offset+daysInMonth)%7))%7;
     for(let i=0;i<trailing;i++){const blank=document.createElement('div');blank.className='calendar-day empty';blank.setAttribute('aria-hidden','true');grid.appendChild(blank);}
@@ -2144,22 +2336,26 @@
       const sessions=[...fixed,...extras];
       if(!sessions.length)continue;
       workoutRows++;
-      const row=document.createElement('div');row.className='calendar-week-row'+(key===selectedCalendarDate?' selected':'')+(key===today?' today':'');
+      const row=document.createElement('div');row.className='calendar-week-row'+(key===selectedCalendarDate?' selected':'')+(key===today?' today':'')+(sessions.some(p=>p.id===expandedWeekWorkoutId)?' expanded':'');
       const day=document.createElement('div');day.className='calendar-week-date';day.innerHTML=`<span>${weekdays[i]}</span><strong>${d.getDate()}</strong>`;
       const body=document.createElement('div');body.className='calendar-week-body';
       sessions.forEach(p=>{
-        const workout=document.createElement('button');workout.type='button';workout.className='calendar-week-workout'+(selectedCalendarWorkoutId===p.id?' selected':'');
-        workout.setAttribute('aria-label',`View ${p.type||p.title} dosage`);
+        const expanded=expandedWeekWorkoutId===p.id;
+        const workout=document.createElement('button');workout.type='button';workout.className='calendar-week-workout'+(expanded?' selected':'');workout.setAttribute('aria-expanded',expanded?'true':'false');
+        workout.setAttribute('aria-label',`${expanded?'Hide':'View'} ${p.type||p.title} details`);
         const name=document.createElement('span');name.className='calendar-week-workout-name';name.textContent=p.type||p.title||'Workout';
         const status=document.createElement('span');status.className='calendar-week-workout-status'+(p.completed?' completed':'');status.setAttribute('aria-label',p.completed?'Completed':'Scheduled');
-        const chevron=document.createElement('span');chevron.className='calendar-week-workout-chevron';chevron.textContent='›';
+        const chevron=document.createElement('span');chevron.className='calendar-week-workout-chevron';chevron.textContent=expanded?'⌄':'›';
         workout.append(name,status,chevron);
         workout.addEventListener('click',()=>{
-          selectedCalendarDate=key;selectedCalendarWorkoutId=p.id;
+          selectedCalendarDate=key;
+          // Collapsing an inline item must not move its details into Selected Day.
+          selectedCalendarWorkoutId=expanded?null:p.id;
+          expandedWeekWorkoutId=expanded?null:p.id;
           if(d.getMonth()!==calendarCursor.getMonth()||d.getFullYear()!==calendarCursor.getFullYear())calendarCursor=new Date(d.getFullYear(),d.getMonth(),1);
-          renderCalendar();$('selectedDayPanel').scrollIntoView({behavior:'smooth',block:'nearest'});
+          renderCalendar();
         });
-        body.appendChild(workout);
+        body.appendChild(workout);if(expanded)renderWeekWorkoutDetails(body,p);
       });
       row.append(day,body);list.appendChild(row);
     }
@@ -2243,7 +2439,7 @@
   bindLapSwipe();
   $('runTypeEasy').addEventListener('click',()=>selectRunType('Easy Run'));
   $('runTypeInterval').addEventListener('click',()=>selectRunType('Interval Training'));
-  $('startBtn').addEventListener('click',()=>{if(run){startRun();return;}if(pendingDirectRunDraft){startRun();return;}openRunSetupDialog();});
+  $('startBtn').addEventListener('click',()=>{if(run){if(paused)primeVoicePlayback();startRun();return;}if(pendingDirectRunDraft){primeVoicePlayback();startRun();return;}openRunSetupDialog();});
   $('runExitBtn').addEventListener('click',()=>{if(run){toast('Finish or pause your current run before leaving.');return;}showView('homeView');});
   $('homeStartBtn').addEventListener('click',()=>{const today=dateKey(new Date());const p=data.plans.find(x=>x.programId===RUNNA_PLAN_ID&&!x.cancelled&&x.date===today&&!x.completed);if(p)openRunForPlan(p);});
   function openRunChoiceDialog(){
@@ -2264,27 +2460,27 @@
   $('calendarBuildProgram').addEventListener('click',openProgramSetupDialog);
   $('closePlannedStart').addEventListener('click',()=>{$('plannedStartDialog').close();selectedRunPlanId=null;});
   $('cancelPlannedStart').addEventListener('click',()=>{$('plannedStartDialog').close();selectedRunPlanId=null;});
-  $('confirmPlannedStart').addEventListener('click',beginPlannedRun);
+  $('confirmPlannedStart').addEventListener('click',()=>{primeVoicePlayback();beginPlannedRun();});
   $('shortRunDialog').addEventListener('cancel',event=>event.preventDefault());
   $('keepShortRun').addEventListener('click',()=>resolveShortRunDecision(true));
   $('discardShortRun').addEventListener('click',()=>resolveShortRunDecision(false));
   $('coachBtn').addEventListener('click',()=>{const current=document.querySelector('.view.active')?.id;if(current==='aiCoachView')showView(previousViewBeforeCoach||'homeView');else showView('aiCoachView');});
-  function shiftCalendarMonth(delta){const selected=localDateFromKey(selectedCalendarDate),next=new Date(calendarCursor.getFullYear(),calendarCursor.getMonth()+delta,1),last=new Date(next.getFullYear(),next.getMonth()+1,0).getDate();selectedCalendarDate=dateKey(new Date(next.getFullYear(),next.getMonth(),Math.min(selected.getDate(),last)));selectedCalendarWorkoutId=null;calendarCursor=next;renderCalendar();}
+  function shiftCalendarMonth(delta){const selected=localDateFromKey(selectedCalendarDate),next=new Date(calendarCursor.getFullYear(),calendarCursor.getMonth()+delta,1),last=new Date(next.getFullYear(),next.getMonth()+1,0).getDate();selectedCalendarDate=dateKey(new Date(next.getFullYear(),next.getMonth(),Math.min(selected.getDate(),last)));selectedCalendarWorkoutId=null;expandedWeekWorkoutId=null;calendarCursor=next;renderCalendar();}
   $('calendarPrev').addEventListener('click',()=>shiftCalendarMonth(-1));
   $('calendarNext').addEventListener('click',()=>shiftCalendarMonth(1));
   $('calendarToday').addEventListener('click',()=>{
     const now=new Date();
     calendarCursor=new Date(now.getFullYear(),now.getMonth(),1);
     selectedCalendarDate=dateKey(now);
-    selectedCalendarWorkoutId=null;
+    selectedCalendarWorkoutId=null;expandedWeekWorkoutId=null;
     renderCalendar();
     $('calendarToday').setAttribute('aria-label',`Today, ${now.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'})}`);
   });
   $('voiceEnabled').checked=!!data.settings.voiceEnabled;
-  $('voiceEnabled').addEventListener('change',e=>{data.settings.voiceEnabled=e.target.checked;saveData();if(!e.target.checked){voiceQueue.length=0;if('speechSynthesis' in window)window.speechSynthesis.cancel();voiceBusy=false;}toast(e.target.checked?'Voice guidance enabled':'Voice guidance disabled');});
-  $('voiceTestBtn').addEventListener('click',()=>{if(!('speechSynthesis' in window)){toast('Voice guidance is not supported in this browser.');return;}const msg='STRIDE voice check. Two kilometres completed. Total time: twelve minutes thirty-five seconds. Current pace: six minutes forty-five seconds per kilometre. Average pace: seven minutes two seconds per kilometre.';const was=data.settings.voiceEnabled;data.settings.voiceEnabled=true;speakEnglish(msg);data.settings.voiceEnabled=was;toast('Voice test played');});
+  $('voiceEnabled').addEventListener('change',e=>{data.settings.voiceEnabled=e.target.checked;saveData();if(!e.target.checked)stopVoicePlayback();toast(e.target.checked?'Voice guidance enabled':'Voice guidance disabled');});
+  $('voiceTestBtn').addEventListener('click',()=>{if(!('speechSynthesis' in window)){toast('Voice guidance is not supported in this browser.');return;}const msg='STRIDE voice check. Two kilometres completed. Total time: twelve minutes thirty-five seconds. Current pace: six minutes forty-five seconds per kilometre. Average pace: seven minutes two seconds per kilometre.';if(speakEnglish(msg,'urgent',true))toast('Voice test queued');else toast('Unable to start voice test');});
   $('copyAnalysisBtn').addEventListener('click',async()=>{const sorted=[...data.runs].sort((a,b)=>new Date(a.date)-new Date(b.date)),totalKm=sorted.reduce((sum,r)=>sum+Number(r.distanceKm||0),0),totalSeconds=sorted.reduce((sum,r)=>sum+Number(r.elapsed||0),0);const payload={app:'STRIDE',generatedAt:new Date().toISOString(),summary:{totalRuns:sorted.length,totalDistanceKm:Number(totalKm.toFixed(2)),totalDurationSeconds:totalSeconds,averagePaceSecPerKm:totalKm?Math.round(totalSeconds/totalKm):null},fixedPlans:data.plans,customPrograms:data.customPrograms,extraWorkouts:data.extraWorkouts,runs:data.runs,question:'Analyse training volume, the relationship between pace and RPE, plan adherence and recovery. Provide progressive recommendations for the next training phase. Flag any missing data and do not infer heart-rate or VO2max values.'};const txt=JSON.stringify(payload,null,2);try{await navigator.clipboard.writeText(txt);toast('Training data copied');}catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('Training data copied');}});
-  $('openChatGPTBtn').addEventListener('click',()=>window.open('https://chatgpt.com/','_blank','noopener'));$('pauseBtn').addEventListener('click',pauseRun);$('completedRunDone').addEventListener('click',closeCompletedRun);
+  $('openChatGPTBtn').addEventListener('click',()=>window.open('https://chatgpt.com/','_blank','noopener'));$('pauseBtn').addEventListener('click',()=>{if(paused)primeVoicePlayback();pauseRun();});$('completedRunDone').addEventListener('click',closeCompletedRun);
   const holdFinishButton=$('holdFinishBtn');let holdFinishTimer=null,holdFinishTriggered=false;
   function cancelFinishHold(){if(holdFinishTimer){clearTimeout(holdFinishTimer);holdFinishTimer=null;}if(!holdFinishTriggered)holdFinishButton.classList.remove('holding');holdFinishButton.setAttribute('aria-pressed','false');}
   function beginFinishHold(event){if(!run||!paused||holdFinishTimer)return;if(event?.button!==undefined&&event.button!==0)return;event?.preventDefault?.();holdFinishTriggered=false;holdFinishButton.classList.add('holding');holdFinishButton.setAttribute('aria-pressed','true');holdFinishTimer=setTimeout(()=>{holdFinishTimer=null;holdFinishTriggered=true;holdFinishButton.classList.remove('holding');holdFinishButton.classList.add('triggered');finishRun().finally(()=>holdFinishButton.classList.remove('triggered'));},1100);}
@@ -2544,7 +2740,7 @@
   $('manageTemplatesBtn').addEventListener('click',()=>{renderManageTemplates();$('manageTemplatesDialog').showModal();});
   $('closeManageTemplates').addEventListener('click',()=>$('manageTemplatesDialog').close());
   $('planForm').addEventListener('submit',async e=>{
-    e.preventDefault();
+    e.preventDefault();if(setupIntent==='direct')primeVoicePlayback();
     const type=$('planType').value,date=$('planDate').value||dateKey(new Date()),notes=$('planNotes').value.trim(),mode=$('createRunMode').value;
     $('planDate').value=date;
     let distance=0,customStages=[];
@@ -2589,11 +2785,11 @@
         }
       }
       dates.sort((a,b)=>a.date.localeCompare(b.date));
-      const programId=uid(),template={type,mode,runTarget:type==='Easy Run'?$('easyRunTarget').value:$('intervalRunTarget').value,restTarget:type==='Interval Training'?$('intervalRestTarget').value:null,rounds:type==='Interval Training'?Number($('intervalRepeatCount').value):null,warmup:Number(type==='Easy Run'?$('easyWarmup').value:$('intervalWarmup').value)||0,cooldown:Number(type==='Easy Run'?$('easyCooldown').value:$('intervalCooldown').value)||0};
+      const programId=uid(),template=captureWorkoutTemplate();
       data.customPrograms.push({id:programId,name,startDate,weeks:repeat?weeks:1,repeatWeekly:repeat,days:repeat?selectedDays:[(start.getDay()+6)%7+1],type,template,createdAt:new Date().toISOString(),sessionCount:dates.length});
       dates.forEach(item=>data.extraWorkouts.push({id:uid(),customProgramId:programId,programTitle:name,title:name,type,date:item.date,week:item.week,source:'Custom Program',completed:false,distance,customStages:JSON.parse(JSON.stringify(customStages)),notes:''}));
       saveData();$('createPlanDialog').close();setSetupIntent('direct');
-      const first=dates[0];selectedCalendarDate=first.date;const firstDate=localDateFromKey(first.date);calendarCursor=new Date(firstDate.getFullYear(),firstDate.getMonth(),1);selectedCalendarWorkoutId=data.extraWorkouts.find(x=>x.customProgramId===programId&&x.date===first.date)?.id||null;
+      const first=dates[0];selectedCalendarDate=first.date;const firstDate=localDateFromKey(first.date);calendarCursor=new Date(firstDate.getFullYear(),firstDate.getMonth(),1);selectedCalendarWorkoutId=data.extraWorkouts.find(x=>x.customProgramId===programId&&x.date===first.date)?.id||null;expandedWeekWorkoutId=selectedCalendarWorkoutId;
       $('programNameInput').value='';$('programStartDate').value=dateKey(new Date());$('programRepeatWeekly').checked=false;$('programRepeatOptions').hidden=true;
       data.settings.lastProgramTemplate=template;saveData();renderAll();showView('planView');
       toast(`${dates.length} workout${dates.length===1?'':'s'} added to Calendar`);return;
